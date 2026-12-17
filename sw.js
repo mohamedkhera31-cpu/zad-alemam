@@ -1,8 +1,8 @@
 /* Service Worker — زاد الإمام
    غيّر رقم VERSION عند نشر تحديث كبير ليُمسح الكاش القديم. */
-const VERSION = 'zad-v1';
+const VERSION = 'zad-v2';
 const CORE = [
-  './', './index.html', './tailwind.css', './manifest.json',
+  './', './index.html', './style.css', './app.js', './cloud.js', './tailwind.css', './manifest.json',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png',
   './imam-ethics-30nights.json', './pre-ramadan-50days.json',
   './nights-1-5-updated.json', './nights-6-10-updated.json', './nights-11-15-updated.json',

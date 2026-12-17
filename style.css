@@ -1,0 +1,103 @@
+        /* زخرفة هندسية إسلامية ناعمة جداً للخلفية */
+        .islamic-pattern {
+            background-image: radial-gradient(rgba(16, 185, 129, 0.08) 1px, transparent 1px),
+                              radial-gradient(rgba(14, 165, 233, 0.06) 1px, transparent 1px);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+        }
+        .dark .islamic-pattern {
+            background-image: radial-gradient(rgba(16, 185, 129, 0.06) 1px, transparent 1px),
+                              radial-gradient(rgba(251, 191, 36, 0.04) 1px, transparent 1px);
+        }
+
+        /* إخفاء شريط التمرير مع بقاء التمرير سلساً */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* الأقسام القابلة للطي */
+        .sec-details > summary { list-style: none; }
+        .sec-details > summary::-webkit-details-marker { display: none; }
+        .sec-details .sec-chevron { transition: transform .2s ease; }
+        .sec-details[open] > summary .sec-chevron { transform: rotate(180deg); }
+        .sec-details > summary:focus-visible { outline: 2px solid #10b981; outline-offset: 4px; border-radius: 12px; }
+
+        /* انتقالات ناعمة */
+        .fade-in { animation: fadeIn 0.25s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* أحجام الخط القابلة للتكبير في بطاقات الليالي */
+        .night-scale-sm { font-size: 0.92rem; }
+        .night-scale-md { font-size: 1rem; }
+        .night-scale-lg { font-size: 1.14rem; }
+        .night-scale-lg p, .night-scale-lg li, .night-scale-lg div[data-word] { font-size: 0.95rem !important; line-height: 1.85 !important; }
+        .night-scale-md div[data-word] { line-height: 1.7; }
+
+        /* تنسيق خاص للطباعة */
+        @media print {
+            body * { visibility: hidden; }
+            #print-area, #print-area * { visibility: visible; }
+            #print-area {
+                position: absolute;
+                right: 0;
+                top: 0;
+                width: 100%;
+                background: #fff !important;
+                color: #000 !important;
+                padding: 20px;
+            }
+        }
+
+/* ===== الهيدر والقائمة (المرحلة 1) ===== */
+.app-header { transition: transform .25s ease; }
+.app-header.is-hidden { transform: translateY(-100%); }
+.app-header-row { height: 56px; }
+.menu-btn { min-height: 44px; padding: 0 .875rem; }
+.app-menu { position: fixed; inset: 0; z-index: 60; }
+.app-menu.hidden { display: none; }
+.app-menu-backdrop { position: absolute; inset: 0; background: rgba(15, 23, 42, .35); }
+.app-menu-panel { position: absolute; top: 60px; left: 12px; width: 19rem; max-width: calc(100vw - 24px); border-radius: 1rem; padding: .5rem; }
+.menu-item { display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 48px; padding: .5rem .75rem; border-radius: .75rem; font-weight: 700; font-size: 1rem; text-align: right; }
+.menu-item .menu-sub { display: block; font-weight: 500; font-size: .875rem; line-height: 1.35; }
+.menu-item:focus-visible { outline: 2px solid #10b981; outline-offset: -2px; }
+
+/* الشريط السفلي للهاتف */
+.mnav-link { min-height: 56px; min-width: 44px; font-size: .875rem; line-height: 1.2; }
+.mnav-link svg { width: 1.375rem; height: 1.375rem; }
+.nav-link { min-height: 44px; }
+
+/* ===== الصفحة الرئيسية (المرحلة 2): الزر الكبير في كارت اليوم ===== */
+.btn-hero { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; padding: .75rem 1.25rem; border-radius: 1rem; background: #fff; color: #047857; font-weight: 800; font-size: 1.125rem; box-shadow: 0 1px 2px rgba(0,0,0,.08); transition: background .15s ease; }
+.btn-hero:hover { background: #f0fdf7; }
+.btn-hero:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* ===== Responsive (المرحلة 3) ===== */
+/* 1) أحجام اللمس: كل زر/قائمة/ملخص لا يقل عن 44×44 */
+button, select, summary, [role="button"], [role="menuitem"] { min-height: 44px; min-width: 44px; }
+input[type="text"], input[type="number"], input[type="email"], input[type="password"], input[type="search"] { min-height: 44px; }
+input[type="checkbox"], input[type="radio"] { width: 1.5rem; height: 1.5rem; }
+label.cursor-pointer { min-height: 44px; }
+.nav-link { min-height: 44px; }
+/* أزرار الأيقونات والإغلاق الصغيرة: نُبقي مظهرها ونوسّع منطقة اللمس */
+button[aria-label="إغلاق"] { display: inline-flex; align-items: center; justify-content: center; }
+
+/* 2) النص لا يقل عن 14px (كانت text-xs=12px وعناصر 10px/11px) */
+.text-xs, .sm\:text-xs, .text-\[10px\], .text-\[11px\] { font-size: .875rem !important; line-height: 1.45 !important; }
+.menu-item .menu-sub { font-size: .875rem; }
+.mnav-link { font-size: .875rem; }
+
+/* 3) هيدر أقل ارتفاعاً (56px بدل 102px على الهاتف) ويختفي عند النزول — انظر .app-header */
+body { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+@media (min-width: 1024px) { body { padding-bottom: 0; } }
+#mobile-nav { padding-bottom: env(safe-area-inset-bottom); }
+
+/* 4) منع التمرير الأفقي */
+html, body { max-width: 100%; overflow-x: hidden; }
+#app-content, #app-content > * { min-width: 0; }
+#app-content img, #app-content iframe, #app-content table { max-width: 100%; }
+#app-content pre, #app-content p, #app-content li, #app-content h2, #app-content h3, #app-content h4 { overflow-wrap: anywhere; }
+
+.app-header a { min-height: 44px; }
+a[target="_blank"].px-3 { min-height: 44px; display: inline-flex; align-items: center; }
