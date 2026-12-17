@@ -46,6 +46,13 @@
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+        /* الأقسام القابلة للطي */
+        .sec-details > summary { list-style: none; }
+        .sec-details > summary::-webkit-details-marker { display: none; }
+        .sec-details .sec-chevron { transition: transform .2s ease; }
+        .sec-details[open] > summary .sec-chevron { transform: rotate(180deg); }
+        .sec-details > summary:focus-visible { outline: 2px solid #10b981; outline-offset: 4px; border-radius: 12px; }
+
         /* انتقالات ناعمة */
         .fade-in { animation: fadeIn 0.25s ease-out forwards; }
         @keyframes fadeIn {
@@ -1531,14 +1538,117 @@
            5. العرض الرئيسي للصفحات
            ========================================================================== */
 
+
+        /* ==========================================================================
+           تبسيط التجربة: شروحات الصفحات + أقسام قابلة للطي
+           ========================================================================== */
+        const PAGE_INTROS = {
+            plan50: { title: 'ما هذه الصفحة؟', text: 'خطة من 50 يوماً قبل رمضان، لكل يوم مهمة صغيرة (درس مرئي أو بطاقة تأهيل مع مراجعة). افتح اليوم المميّز بلون «اليوم النشط»، أنجز مهمته، ثم اضغط «إتمام اليوم». إن فاتك يوم فارجع إليه من المربعات.' },
+            academy: { title: 'ما هذه الصفحة؟', text: 'بطاقات قصيرة تقرؤها لتتهيأ للإمامة (الصوت، القلوب، الفقه). اختر بطاقة، اقرأها، ثم اضغط «تمت القراءة» ليزيد تقدمك.' },
+            review: { title: 'ما هذه الصفحة؟', text: 'هنا تتابع حفظك: «خريطة الإتقان» تُظهر الأجزاء الثلاثين وما أتقنته منها، و«دفتر التثبيت» تسجّل فيه المواضع التي تتفلّت منك لتظهر لك للمراجعة في أوقاتها، و«المتشابهات» تقارن فيها الآيات المتشابهة.' },
+            ramadan: { title: 'كيف أستخدم ليالي رمضان؟', text: 'كل ليلة = جزء من القرآن. اقرأ «ملخص التفسير» أولاً، وافتح بقية الأقسام (غريب الألفاظ، أسباب النزول، الخاطرة، المسابقة) متى احتجتها. وعند الانتهاء اضغط «تسجيل إتمام قراءة الليلة».' },
+            awrad: { title: 'ما هذه الصفحة؟', text: 'ميزانك الخاص: أذكارك وورد يومك (سرّي ومحفوظ على جهازك فقط)، وعدّاد أذكار سريع، وتتبّع ختمتك الشخصية وختمة المحراب، وحلقة الأئمة الجماعية.' }
+        };
+
+        function introHtml(page) {
+            const cfg = PAGE_INTROS[page];
+            if (!cfg) return '';
+            const dismissed = !!(state.dismissedIntros && state.dismissedIntros[page]);
+            if (dismissed) {
+                return `<div class="mb-3"><button onclick="showIntro('${page}')" class="text-xs font-bold text-skysoft-600 dark:text-skysoft-100 hover:underline">؟ ما هذه الصفحة؟</button></div>`;
+            }
+            return `
+            <div class="mb-5 bg-skysoft-50 dark:bg-night-card border border-skysoft-100 dark:border-night-border rounded-2xl p-4 flex items-start gap-3">
+                <span class="shrink-0 w-7 h-7 rounded-full bg-skysoft-600 text-white flex items-center justify-center text-sm font-extrabold" aria-hidden="true">؟</span>
+                <div class="flex-1 min-w-0">
+                    <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">${cfg.title}</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mt-1">${cfg.text}</p>
+                </div>
+                <button onclick="dismissIntro('${page}')" class="shrink-0 px-3 py-1.5 rounded-lg bg-white dark:bg-night-soft border border-skysoft-100 dark:border-night-border text-xs font-bold text-skysoft-600 dark:text-skysoft-100">فهمت</button>
+            </div>`;
+        }
+        function dismissIntro(page) { if (!state.dismissedIntros) state.dismissedIntros = {}; state.dismissedIntros[page] = true; saveState(); renderApp(); }
+        function showIntro(page) { if (state.dismissedIntros) state.dismissedIntros[page] = false; saveState(); renderApp(); }
+        function dismissHomeGuide() { state.homeGuideDismissed = true; saveState(); renderApp(); }
+        function showHomeGuide() { state.homeGuideDismissed = false; saveState(); renderApp(); }
+
+        // كل قسم يُعرَّف بنص التعليق (HTML comment) الذي يسبقه في القالب
+        const SECTION_CONFIG = [
+            // ليالي رمضان
+            { match: 'البحث وشبكة الليالي الثلاثين', key: 'nightPicker', title: 'اختيار ليلة أخرى', hint: 'الانتقال بين الليالي الثلاثين أو البحث باسم السورة', open: false, hideSelector: 'h3' },
+            { match: 'صندوق تنبيهات دفتر التثبيت', key: 'nightAlerts', title: 'تنبيهاتك لهذه الليلة', hint: 'مواضع تتفلّت منك في هذا الجزء، ويمكنك إضافة تنبيه جديد', open: false, hideSelector: 'h4' },
+            { match: 'خلاصة التفسير الميسر', key: 'nightTafsir', title: 'ملخص التفسير', hint: 'معاني مقاطع هذا الجزء باختصار', open: true, hideSelector: 'h4' },
+            { match: 'غريب الكلمات مع بحث سريع', key: 'nightRare', title: 'غريب الألفاظ', hint: 'معاني الكلمات الصعبة، مع بحث سريع', open: false, hideSelector: 'h4' },
+            { match: 'أسباب النزول الصحيحة ومواطن التدبر', key: 'nightAsbab', title: 'أسباب النزول ومواطن التدبر', hint: 'سبب نزول الآيات، وأين تتأنّى في التلاوة', open: false },
+            { match: 'خُلُق الليلة', key: 'nightEthic', title: 'خُلُق الليلة', hint: 'خُلُق من آداب حملة القرآن تتأمله وتطبّقه', open: false },
+            { match: 'خاطرة التراويح الجاهزة', key: 'nightKhutbah', title: 'خاطرة التراويح', hint: 'كلمة قصيرة جاهزة تلقيها على المصلين', open: false },
+            { match: 'بنك مسابقة الليلة', key: 'nightQuiz', title: 'مسابقة الليلة', hint: 'أسئلة جاهزة تطرحها على المصلين', open: false },
+            // المراجعة
+            { match: 'حاسبة ميزان الإتقان الذاتي', key: 'revCalc', title: 'تقييم جزء (حاسبة الإتقان)', hint: 'سجّل عدد أخطائك في جزء معيّن ليُحسب مستوى إتقانك له', open: false },
+            { match: 'نموذج الإضافة السريعة', key: 'revAdd', title: 'إضافة موضع جديد للتثبيت', hint: 'سجّل موضعاً تتفلّت منه ليظهر لك للمراجعة', open: false },
+            { match: 'ركن المتشابهات بالعرض المتقابل', key: 'revSimilar', title: 'المتشابهات اللفظية', hint: 'آيات متشابهة معروضة جنباً إلى جنب', open: false, hideSelector: 'h3' },
+            // الأوراد
+            { match: 'نصوص وعدّاد الأذكار المختصر', key: 'awQuick', title: 'عدّاد الأذكار السريع', hint: 'اضغط على الذكر كلما قلته ليُحسب لك', open: false, hideSelector: 'h3' },
+            { match: 'خريطة الثبات الهادئة', key: 'awMap', title: 'خريطة الثبات (آخر 30 يوماً)', hint: 'مربعات تُظهر التزامك بأورادك', open: false },
+            // الخطة
+            { match: 'دليل الألوان', key: 'planLegend', title: 'ما معنى ألوان المربعات؟', hint: 'منجز، اليوم النشط، يوم فائت', open: false },
+            { match: 'بطاقة أكاديمية التأهيل المرتبطة باليوم', key: 'planCard', title: 'بطاقة التأهيل المرتبطة بهذا اليوم', hint: 'قراءة قصيرة مرتبطة بمهمة اليوم', open: false, hideSelector: 'h4' },
+            { match: 'ورد المراجعة اليومي ودفتر التثبيت', key: 'planReview', title: 'ورد المراجعة اليومي', hint: 'ما تراجعه اليوم ومواضع التثبيت', open: false },
+            // الأكاديمية
+            { match: 'مكتبة المصادر الموثوقة', key: 'acSources', title: 'مصادر موثوقة للاستزادة', hint: 'كتب ومراجع مرتبطة بهذا المسار', open: false, hideSelector: 'h3' },
+            // الرئيسية
+            { match: 'شريط وقفة المحاسبة السريعة', key: 'homeTips', title: 'وقفة محاسبة سريعة للقلب', hint: 'دقيقة قبل الصلاة وبعدها', open: false, hideSelector: '.sec-hide-title' }
+        ];
+
+        function enhanceSections(root) {
+            if (!root) return;
+            const walker = document.createTreeWalker(root, NodeFilter.SHOW_COMMENT);
+            const comments = [];
+            while (walker.nextNode()) comments.push(walker.currentNode);
+            comments.forEach(c => {
+                const text = c.nodeValue || '';
+                const cfg = SECTION_CONFIG.find(x => text.includes(x.match));
+                if (!cfg) return;
+                // أول عنصر بعد التعليق (قبل أي تعليق آخر)
+                let el = c.nextSibling;
+                while (el && el.nodeType !== 1) { if (el.nodeType === 8) return; el = el.nextSibling; }
+                if (!el || el.dataset.secDone) return;
+                el.dataset.secDone = '1';
+                const body = document.createElement('div');
+                body.className = 'sec-body mt-3';
+                while (el.firstChild) body.appendChild(el.firstChild);
+                if (cfg.hideSelector) {
+                    const h = body.querySelector(cfg.hideSelector);
+                    if (h) h.classList.add('hidden');
+                }
+                const det = document.createElement('details');
+                det.className = 'sec-details';
+                const sum = document.createElement('summary');
+                sum.className = 'flex items-center justify-between gap-3 cursor-pointer select-none';
+                sum.innerHTML = '<span class="min-w-0"><span class="block font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">' + esc(cfg.title) +
+                    '</span><span class="block text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5">' + esc(cfg.hint) +
+                    '</span></span><span class="sec-chevron shrink-0 w-7 h-7 rounded-full bg-slate-100 dark:bg-night-soft text-slate-500 flex items-center justify-center text-xs" aria-hidden="true">▾</span>';
+                det.appendChild(sum);
+                det.appendChild(body);
+                const saved = state.openSections ? state.openSections[cfg.key] : undefined;
+                det.open = saved === undefined ? !!cfg.open : !!saved;
+                det.addEventListener('toggle', () => {
+                    if (!state.openSections) state.openSections = {};
+                    if (state.openSections[cfg.key] !== det.open) { state.openSections[cfg.key] = det.open; saveState(); }
+                });
+                el.appendChild(det);
+            });
+        }
+
         function renderApp() {
             const container = document.getElementById('app-content');
             if (state.page === 'home') container.innerHTML = renderHomePage();
-            else if (state.page === 'plan50') container.innerHTML = renderPlan50Page();
-            else if (state.page === 'academy') container.innerHTML = renderAcademyPage();
-            else if (state.page === 'review') container.innerHTML = renderReviewPage();
-            else if (state.page === 'ramadan') container.innerHTML = renderRamadanPage();
-            else if (state.page === 'awrad') container.innerHTML = renderAwradPage();
+            else if (state.page === 'plan50') container.innerHTML = introHtml('plan50') + renderPlan50Page();
+            else if (state.page === 'academy') container.innerHTML = introHtml('academy') + renderAcademyPage();
+            else if (state.page === 'review') container.innerHTML = introHtml('review') + renderReviewPage();
+            else if (state.page === 'ramadan') container.innerHTML = introHtml('ramadan') + renderRamadanPage();
+            else if (state.page === 'awrad') container.innerHTML = introHtml('awrad') + renderAwradPage();
+            enhanceSections(container);
         }
 
         /* ---------- الصفحة 1: لوحة اليوم الذكية ---------- */
@@ -1586,6 +1696,30 @@
                     </div>
                 </div>
 
+                <!-- دليل البداية -->
+                ${!state.homeGuideDismissed ? `
+                <div class="bg-white dark:bg-night-card rounded-2xl border border-brand-200/80 dark:border-night-border p-4 sm:p-5 shadow-sm">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <h3 class="font-extrabold text-base text-slate-900 dark:text-white">ابدأ من هنا: كيف تستخدم زاد الإمام؟</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">ثلاث خطوات تكفيك، وكل شيء آخر اختياري.</p>
+                        </div>
+                        <button onclick="dismissHomeGuide()" class="shrink-0 px-3 py-1.5 rounded-lg bg-brand-50 dark:bg-night-soft border border-brand-200 dark:border-night-border text-xs font-bold text-brand-700 dark:text-brand-200">فهمت</button>
+                    </div>
+                    <ol class="mt-3 space-y-2 text-sm text-slate-700 dark:text-slate-200">
+                        <li class="flex gap-2.5"><span class="shrink-0 w-6 h-6 rounded-full bg-brand-600 text-white text-xs font-extrabold flex items-center justify-center">1</span><span>${isRamadan ? 'افتح <strong>بطاقة الليلة</strong> من الزر الأخضر في الأعلى واقرأ ملخصها.' : 'افتح <strong>درس اليوم</strong> من الزر الأخضر في بطاقة «اليوم من 50» ونفّذ مهمته.'}</span></li>
+                        <li class="flex gap-2.5"><span class="shrink-0 w-6 h-6 rounded-full bg-brand-600 text-white text-xs font-extrabold flex items-center justify-center">2</span><span>علّم <strong>مهامك اليومية</strong> في الأسفل كلما أنجزتها.</span></li>
+                        <li class="flex gap-2.5"><span class="shrink-0 w-6 h-6 rounded-full bg-brand-600 text-white text-xs font-extrabold flex items-center justify-center">3</span><span>${isRamadan ? 'للرجوع إلى مرحلة التحضير اضغط <strong>«الاستعداد»</strong> في أعلى الصفحة.' : 'عندما يبدأ رمضان اضغط <strong>«رمضان»</strong> في أعلى الصفحة لتظهر لك ليالي التراويح.'}</span></li>
+                    </ol>
+                    <div class="mt-3.5 pt-3 border-t border-slate-100 dark:border-night-border grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+                        <p><strong class="text-brand-700 dark:text-brand-200">الخطة:</strong> مهمة صغيرة لكل يوم على مدى 50 يوماً.</p>
+                        <p><strong class="text-brand-700 dark:text-brand-200">التأهيل:</strong> بطاقات تتعلمها (الصوت، القلوب، الفقه).</p>
+                        <p><strong class="text-brand-700 dark:text-brand-200">المراجعة:</strong> متابعة حفظك والمواضع التي تتفلّت منك.</p>
+                        <p><strong class="text-brand-700 dark:text-brand-200">رمضان:</strong> تفسير وخاطرة ومسابقة لكل ليلة.</p>
+                        <p><strong class="text-brand-700 dark:text-brand-200">الأوراد:</strong> أذكارك وختمتك الخاصة.</p>
+                    </div>
+                </div>` : `<div><button onclick="showHomeGuide()" class="text-xs font-bold text-brand-700 dark:text-brand-200 hover:underline">؟ كيف أستخدم التطبيق</button></div>`}
+
                 <!-- بطاقة اليوم الحالي من خطة الـ 50 يوماً -->
                 ${!isRamadan && currentPlanDay ? `
                 <div class="bg-white dark:bg-night-card rounded-2xl border border-brand-200/80 dark:border-night-border p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
@@ -1605,20 +1739,20 @@
                     </button>
                 </div>` : ''}
 
-                <!-- شريط وقفة المحاسبة السريعة -->
-                <div class="bg-goldsoft-50 dark:bg-night-card border border-goldsoft-200 dark:border-goldsoft-600/30 rounded-2xl p-4">
-                    <div class="flex items-center gap-2 font-extrabold text-goldsoft-600 dark:text-goldsoft-400 text-sm mb-2">
-                        <span>✦</span>
-                        <span>وقفة محاسبة سريعة للقلب (دقيقة قبل وبعد الصلاة)</span>
-                    </div>
-                    <div class="grid sm:grid-cols-3 gap-2.5 text-xs text-slate-700 dark:text-slate-300">
-                        <div class="bg-white/80 dark:bg-night-soft p-3 rounded-xl"><strong>قبل التكبير:</strong> أُجدد النية لله وحده وأسأله الإعانة.</div>
-                        <div class="bg-white/80 dark:bg-night-soft p-3 rounded-xl"><strong>أثناء التلاوة:</strong> إن شرد القلب أستعيذ سراً وأعود لمعنى الآية.</div>
-                        <div class="bg-white/80 dark:bg-night-soft p-3 rounded-xl"><strong>بعد التسليم:</strong> أستغفر ثلاثاً ولا أُعلّق قلبي بثناء الناس.</div>
+                <!-- مهام اليوم المتكيفة -->
+                <div class="bg-white dark:bg-night-card rounded-2xl border border-slate-200/80 dark:border-night-border p-5 shadow-sm">
+                    <h3 class="font-extrabold text-lg mb-3 text-slate-900 dark:text-white">مهامك العملية اليوم</h3>
+                    <div class="space-y-2.5">
+                        ${tasks.map(t => `
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-100 dark:border-night-border hover:bg-slate-50 dark:hover:bg-night-soft cursor-pointer transition-colors">
+                                <input type="checkbox" ${phaseTasks[t.id] ? 'checked' : ''} onchange="toggleDailyTask('${t.id}')" class="w-5 h-5 rounded accent-brand-600">
+                                <span class="text-sm font-medium ${phaseTasks[t.id] ? 'line-through text-slate-400' : 'text-slate-700 dark:text-slate-200'}">${t.label}</span>
+                            </label>
+                        `).join('')}
                     </div>
                 </div>
-
                 <!-- الإحصاءات الحية -->
+                <h3 class="font-extrabold text-base text-slate-900 dark:text-white -mb-2">تقدّمك حتى الآن</h3>
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                     <div onclick="navigateTo('academy')" class="cursor-pointer bg-white dark:bg-night-card p-4 rounded-2xl border border-slate-200/80 dark:border-night-border hover:border-brand-300 transition-colors">
                         <p class="text-xs text-slate-500 dark:text-slate-400 font-bold">أكاديمية التأهيل</p>
@@ -1642,18 +1776,19 @@
                     </div>
                 </div>
 
-                <!-- مهام اليوم المتكيفة -->
-                <div class="bg-white dark:bg-night-card rounded-2xl border border-slate-200/80 dark:border-night-border p-5 shadow-sm">
-                    <h3 class="font-extrabold text-lg mb-3 text-slate-900 dark:text-white">مهامك العملية اليوم</h3>
-                    <div class="space-y-2.5">
-                        ${tasks.map(t => `
-                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-100 dark:border-night-border hover:bg-slate-50 dark:hover:bg-night-soft cursor-pointer transition-colors">
-                                <input type="checkbox" ${phaseTasks[t.id] ? 'checked' : ''} onchange="toggleDailyTask('${t.id}')" class="w-5 h-5 rounded accent-brand-600">
-                                <span class="text-sm font-medium ${phaseTasks[t.id] ? 'line-through text-slate-400' : 'text-slate-700 dark:text-slate-200'}">${t.label}</span>
-                            </label>
-                        `).join('')}
+                <!-- شريط وقفة المحاسبة السريعة -->
+                <div class="bg-goldsoft-50 dark:bg-night-card border border-goldsoft-200 dark:border-goldsoft-600/30 rounded-2xl p-4">
+                    <div class="sec-hide-title flex items-center gap-2 font-extrabold text-goldsoft-600 dark:text-goldsoft-400 text-sm mb-2">
+                        <span>✦</span>
+                        <span>وقفة محاسبة سريعة للقلب (دقيقة قبل وبعد الصلاة)</span>
+                    </div>
+                    <div class="grid sm:grid-cols-3 gap-2.5 text-xs text-slate-700 dark:text-slate-300">
+                        <div class="bg-white/80 dark:bg-night-soft p-3 rounded-xl"><strong>قبل التكبير:</strong> أُجدد النية لله وحده وأسأله الإعانة.</div>
+                        <div class="bg-white/80 dark:bg-night-soft p-3 rounded-xl"><strong>أثناء التلاوة:</strong> إن شرد القلب أستعيذ سراً وأعود لمعنى الآية.</div>
+                        <div class="bg-white/80 dark:bg-night-soft p-3 rounded-xl"><strong>بعد التسليم:</strong> أستغفر ثلاثاً ولا أُعلّق قلبي بثناء الناس.</div>
                     </div>
                 </div>
+
             </div>`;
         }
 
@@ -2218,6 +2353,12 @@
 
             return `
             <div class="space-y-5">
+                <!-- شريط الليلة الحالية -->
+                <div class="bg-white dark:bg-night-card rounded-2xl border border-slate-200/80 dark:border-night-border p-3 flex items-center justify-between gap-2">
+                    <button onclick="selectNight(${Math.max(1, n - 1)})" ${n <= 1 ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-night-soft text-xs font-bold text-slate-700 dark:text-slate-200 disabled:opacity-40">السابقة</button>
+                    <span class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">الليلة ${n} من 30</span>
+                    <button onclick="selectNight(${Math.min(30, n + 1)})" ${n >= 30 ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold disabled:opacity-40">التالية</button>
+                </div>
                 <!-- البحث وشبكة الليالي الثلاثين -->
                 <div class="bg-white dark:bg-night-card rounded-2xl border border-slate-200/80 dark:border-night-border p-4 space-y-3">
                     <div class="flex flex-col sm:flex-row gap-2 sm:items-center justify-between">
