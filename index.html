@@ -4,6 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#059669">
+    <meta name="description" content="زاد الإمام: رفيق إمام التراويح والتهجد — خطة 50 يوماً للتأهيل، ليالي القيام الثلاثون، التفسير الموضوعي، ودفتر التثبيت والأوراد. يعمل على الجوال وبدون إنترنت.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:site_name" content="زاد الإمام">
+    <meta property="og:title" content="زاد الإمام — رفيق إمام التراويح والتهجد">
+    <meta property="og:description" content="خطة 50 يوماً للتأهيل، ليالي القيام الثلاثون، التفسير الموضوعي، ودفتر التثبيت والأوراد — لإمام التراويح والتهجد.">
+    <meta property="og:url" content="https://mohamedkhera31-cpu.github.io/zad-alemam/">
+    <meta property="og:image" content="https://mohamedkhera31-cpu.github.io/zad-alemam/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://mohamedkhera31-cpu.github.io/zad-alemam/og-image.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+    <link rel="apple-touch-icon" href="./icon-192.png">
     <link rel="manifest" href="./manifest.json">
     <title>زاد الإمام — رفيق إمام التراويح والتهجد</title>
 
@@ -12,52 +26,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- مكتبة Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Cairo', 'system-ui', '-apple-system', 'sans-serif'],
-                        quran: ['Amiri', 'serif'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#f0fdf7',
-                            100: '#dcfce9',
-                            200: '#bbf7d5',
-                            500: '#10b981',
-                            600: '#059669',
-                            700: '#047857',
-                            800: '#065f46',
-                            900: '#064e3b',
-                        },
-                        skysoft: {
-                            50: '#f0f9ff',
-                            100: '#e0f2fe',
-                            500: '#0ea5e9',
-                            600: '#0284c7',
-                        },
-                        goldsoft: {
-                            50: '#fffbeb',
-                            100: '#fef3c7',
-                            400: '#fbbf24',
-                            500: '#d97706',
-                            600: '#b45309',
-                        },
-                        night: {
-                            bg: '#0b141a',
-                            card: '#132028',
-                            border: '#1f323d',
-                            soft: '#182832',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- تنسيقات Tailwind مبنية مسبقاً (tailwind.css) بدل الـ CDN -->
+    <link rel="stylesheet" href="./tailwind.css">
 
     <style>
         /* زخرفة هندسية إسلامية ناعمة جداً للخلفية */
@@ -106,7 +76,7 @@
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-night-bg dark:text-slate-100 font-sans antialiased islamic-pattern min-h-screen flex flex-col overflow-x-hidden transition-colors duration-300 selection:bg-brand-200 selection:text-brand-900 pb-24 lg:pb-0">
+<body class="bg-slate-50 text-slate-800 dark:bg-night-bg dark:text-slate-100 font-sans antialiased islamic-pattern min-h-screen flex flex-col transition-colors duration-300 selection:bg-brand-200 selection:text-brand-900 pb-20 lg:pb-0">
 
     <!-- حاوية الإشعارات الخفيفة -->
     <div id="toast-container" class="fixed top-20 left-4 right-4 sm:left-6 sm:right-auto z-50 flex flex-col gap-2 pointer-events-none"></div>
@@ -116,48 +86,60 @@
 
     <!-- الشريط العلوي الذكي -->
     <header class="sticky top-0 z-40 bg-white/90 dark:bg-night-card/90 backdrop-blur-md border-b border-slate-200/80 dark:border-night-border transition-colors duration-300">
-        <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
             <!-- الشعار والوصف -->
-            <div class="flex items-center gap-2.5 min-w-0 cursor-pointer" onclick="navigateTo('home')">
-                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-brand-600 to-skysoft-600 flex items-center justify-center text-white shadow-sm shadow-brand-600/20 shrink-0">
-                    <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <div class="flex items-center gap-2.5 shrink-0 cursor-pointer" onclick="navigateTo('home')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-skysoft-600 flex items-center justify-center text-white shadow-sm shadow-brand-600/20">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M4 21h16"/><path d="M6 21V11a6 6 0 0 1 12 0v10"/><path d="M12 3v2"/><path d="M9 21v-5a3 3 0 0 1 6 0v5"/>
                     </svg>
                 </div>
-                <div class="leading-tight truncate">
-                    <h1 class="text-base sm:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">زاد الإمام</h1>
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">رفيق إمام التراويح والتهجد</p>
+                <div class="leading-tight">
+                    <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">زاد الإمام</h1>
+                    <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 hidden sm:block">رفيق إمام التراويح والتهجد</p>
                 </div>
             </div>
 
-            <!-- شريط علوي هادئ ونظيف: زر الوضع الليلي + زر الإعدادات والقائمة -->
-            <div class="flex items-center gap-2 shrink-0">
+            <!-- مفتاح التبديل بين المرحلتين -->
+            <div class="flex items-center bg-slate-100 dark:bg-night-soft p-1 rounded-xl border border-slate-200/70 dark:border-night-border">
+                <button id="btn-phase-pre" onclick="setPhase('pre_ramadan')" class="px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-brand-500 hidden sm:inline-block"></span>
+                    <span>الاستعداد</span>
+                </button>
+                <button id="btn-phase-ramadan" onclick="setPhase('ramadan')" class="px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-goldsoft-500 hidden sm:inline-block"></span>
+                    <span>رمضان</span>
+                </button>
+            </div>
+            <!-- أزرار المقترحات والإشراف والوضع الليلي والإعدادات -->
+            <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+                <button onclick="openSuggestionModal()" aria-label="مقترحات الأئمة" title="إرسال مقترح أو ملاحظة للمشرف" class="p-2 sm:p-2.5 rounded-xl bg-skysoft-50 hover:bg-skysoft-100 dark:bg-skysoft-600/20 dark:hover:bg-skysoft-600/30 text-skysoft-600 dark:text-skysoft-100 transition-colors">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </button>
+                <button onclick="openAdminAuthModal()" aria-label="لوحة الإشراف" title="لوحة الإشراف والمتابعة" class="p-2 sm:p-2.5 rounded-xl bg-goldsoft-50 hover:bg-goldsoft-100 dark:bg-goldsoft-600/20 dark:hover:bg-goldsoft-600/30 text-goldsoft-600 dark:text-goldsoft-400 transition-colors">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </button>
                 <button onclick="toggleDarkMode()" aria-label="تبديل الوضع الليلي" title="تبديل الوضع الليلي والنهاري" class="p-2 sm:p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-night-soft dark:hover:bg-slate-700/70 text-slate-600 dark:text-goldsoft-400 transition-colors">
                     <svg class="w-5 h-5 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
                     <svg class="w-5 h-5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
                 </button>
-                <button onclick="openSettingsModal()" aria-label="الإعدادات والمزيد" title="الإعدادات والمزيد" class="px-3 py-2 sm:py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-night-soft dark:hover:bg-slate-700/70 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5 text-xs font-bold">
-                    <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                    <span class="hidden sm:inline">الإعدادات</span>
+                <button onclick="openSettingsModal()" aria-label="الإعدادات والنسخ الاحتياطي" title="الإعدادات والنسخ الاحتياطي" class="p-2 sm:p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-night-soft dark:hover:bg-slate-700/70 text-slate-600 dark:text-slate-300 transition-colors">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                 </button>
             </div>
         </div>
     </header>
 
     <!-- الهيكل الرئيسي: شريط جانبي للحاسوب + منطقة المحتوى -->
-    <div class="max-w-6xl mx-auto w-full flex-1 flex flex-col lg:flex-row gap-5 px-3 sm:px-6 py-4 sm:py-6">
+    <div class="max-w-7xl mx-auto w-full flex-1 flex flex-col lg:flex-row gap-6 px-3 sm:px-6 py-5">
         <!-- الشريط الجانبي للحاسوب -->
-        <aside class="hidden lg:flex flex-col w-60 shrink-0 gap-3 sticky top-24 self-start">
-            <nav id="desktop-nav" class="bg-white dark:bg-night-card rounded-2xl border border-slate-200/80 dark:border-night-border p-2.5 flex flex-col gap-1.5 shadow-sm">
+        <aside class="hidden lg:flex flex-col w-64 shrink-0 gap-2 sticky top-24 self-start">
+            <nav id="desktop-nav" class="bg-white dark:bg-night-card rounded-2xl border border-slate-200/80 dark:border-night-border p-2.5 flex flex-col gap-1 shadow-sm">
                 <!-- تُبنى عبر جافاسكريبت -->
             </nav>
-            <div class="bg-gradient-to-br from-brand-50 to-skysoft-50 dark:from-night-card dark:to-night-soft rounded-2xl border border-brand-200/60 dark:border-night-border p-4 text-xs leading-relaxed text-slate-600 dark:text-slate-300 space-y-2">
-                <p class="font-bold text-brand-800 dark:text-brand-200">تذكير الإخلاص</p>
+            <div class="bg-gradient-to-br from-brand-50 to-skysoft-50 dark:from-night-card dark:to-night-soft rounded-2xl border border-brand-200/60 dark:border-night-border p-4 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                <p class="font-bold text-brand-800 dark:text-brand-200 mb-1">تذكير الإخلاص</p>
                 <p>اجعل مقصودك الأول من الوقوف في المحراب رضا الله تعالى وإبلاغ كلامه، لا انتظار ثناء الناس.</p>
-                <div class="pt-2 border-t border-brand-200/50 dark:border-night-border flex items-center justify-between text-[11px]">
-                    <button onclick="openSuggestionModal()" class="font-bold text-skysoft-600 dark:text-skysoft-100 hover:underline">إرسال مقترح</button>
-                    <button onclick="openAdminAuthModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">الإشراف</button>
-                </div>
             </div>
         </aside>
 
@@ -167,37 +149,30 @@
         </main>
     </div>
 
-    <!-- شريط التنقل السفلي للهواتف (4 تبويبات واضحة ومريحة) -->
-    <nav id="mobile-nav" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-night-card/95 backdrop-blur-md border-t border-slate-200 dark:border-night-border px-2 py-1.5 flex items-center justify-around gap-1 shadow-lg">
+    <!-- شريط التنقل السفلي للهواتف -->
+    <nav id="mobile-nav" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-night-card/95 backdrop-blur-md border-t border-slate-200 dark:border-night-border px-1 py-1.5 flex items-center justify-around shadow-lg">
         <!-- تُبنى عبر جافاسكريبت -->
     </nav>
 
     <!-- نافذة الإعدادات والنسخ الاحتياطي -->
-    <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
-        <div class="bg-white dark:bg-night-card w-full max-w-md rounded-2xl border border-slate-200 dark:border-night-border shadow-xl overflow-hidden fade-in my-auto max-h-[90vh] flex flex-col">
-            <div class="px-5 py-4 border-b border-slate-100 dark:border-night-border flex items-center justify-between shrink-0">
-                <h3 class="font-bold text-lg text-slate-900 dark:text-white">الإعدادات والمزيد</h3>
-                <button onclick="closeSettingsModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-night-soft text-slate-500">✕</button>
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-night-card w-full max-w-md rounded-2xl border border-slate-200 dark:border-night-border shadow-xl overflow-hidden fade-in">
+            <div class="px-5 py-4 border-b border-slate-100 dark:border-night-border flex items-center justify-between">
+                <h3 class="font-bold text-lg text-slate-900 dark:text-white">الإعدادات والنسخ الاحتياطي</h3>
+                <button aria-label="إغلاق" onclick="closeSettingsModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-night-soft text-slate-500">✕</button>
             </div>
-            <div class="p-5 space-y-4 text-sm overflow-y-auto">
-                <div>
-                    <label class="block font-bold mb-1.5 text-slate-700 dark:text-slate-200">المرحلة النشطة في الرئيسية</label>
-                    <div class="grid grid-cols-2 gap-2 bg-slate-100 dark:bg-night-soft p-1 rounded-xl">
-                        <button id="btn-phase-pre" onclick="setPhase('pre_ramadan')" class="py-2 rounded-lg text-xs font-bold transition-all">الاستعداد لرمضان</button>
-                        <button id="btn-phase-ramadan" onclick="setPhase('ramadan')" class="py-2 rounded-lg text-xs font-bold transition-all">أيام وليالي رمضان</button>
-                    </div>
-                </div>
+            <div class="p-5 space-y-4 text-sm">
                 <div>
                     <label class="block font-bold mb-1.5 text-slate-700 dark:text-slate-200">الكنية أو الاسم المختصر (يظهر لك فقط)</label>
                     <input id="setting-nickname" type="text" placeholder="مثال: أبو عبد الله" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft focus:outline-none focus:ring-2 focus:ring-brand-500">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block font-bold mb-1.5 text-xs text-slate-700 dark:text-slate-200">الأيام المتبقية (فارغ = تلقائي)</label>
+                        <label class="block font-bold mb-1.5 text-slate-700 dark:text-slate-200">الأيام المتبقية (اتركه فارغاً للتلقائي)</label>
                         <input id="setting-days-left" type="number" min="0" max="120" placeholder="تلقائي" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft focus:outline-none focus:ring-2 focus:ring-brand-500">
                     </div>
                     <div>
-                        <label class="block font-bold mb-1.5 text-xs text-slate-700 dark:text-slate-200">رقم الليلة في رمضان</label>
+                        <label class="block font-bold mb-1.5 text-slate-700 dark:text-slate-200">رقم الليلة في رمضان</label>
                         <input id="setting-current-night" type="number" min="1" max="30" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft focus:outline-none focus:ring-2 focus:ring-brand-500">
                     </div>
                 </div>
@@ -206,21 +181,14 @@
                 <hr class="border-slate-200 dark:border-night-border">
 
                 <div class="space-y-2.5">
-                    <p class="font-bold text-xs text-slate-700 dark:text-slate-200">النسخ الاحتياطي لبياناتك</p>
+                    <p class="font-bold text-slate-700 dark:text-slate-200">النسخ الاحتياطي لبياناتك (محفوظة على جهازك)</p>
                     <div class="grid grid-cols-2 gap-2.5">
-                        <button onclick="exportBackup()" class="py-2.5 px-3 rounded-xl bg-skysoft-50 hover:bg-skysoft-100 dark:bg-skysoft-600/20 text-skysoft-600 dark:text-skysoft-100 text-xs font-bold border border-skysoft-200 dark:border-skysoft-600/40 transition-colors">تصدير نسخة احتياطية</button>
-                        <label class="py-2.5 px-3 rounded-xl bg-brand-50 hover:bg-brand-100 dark:bg-brand-600/20 text-brand-700 dark:text-brand-200 text-xs font-bold border border-brand-200 dark:border-brand-600/40 text-center cursor-pointer transition-colors">
+                        <button onclick="exportBackup()" class="py-2.5 px-3 rounded-xl bg-skysoft-50 hover:bg-skysoft-100 dark:bg-skysoft-600/20 text-skysoft-600 dark:text-skysoft-100 font-bold border border-skysoft-200 dark:border-skysoft-600/40 transition-colors">تصدير نسخة احتياطية</button>
+                        <label class="py-2.5 px-3 rounded-xl bg-brand-50 hover:bg-brand-100 dark:bg-brand-600/20 text-brand-700 dark:text-brand-200 font-bold border border-brand-200 dark:border-brand-600/40 text-center cursor-pointer transition-colors">
                             استيراد نسخة
                             <input type="file" accept=".json" onchange="importBackup(event)" class="hidden">
                         </label>
                     </div>
-                </div>
-
-                <hr class="border-slate-200 dark:border-night-border">
-
-                <div class="grid grid-cols-2 gap-2.5">
-                    <button onclick="closeSettingsModal(); openSuggestionModal();" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-night-soft text-slate-700 dark:text-slate-200 text-xs font-bold transition-colors">إرسال مقترح أو ملاحظة</button>
-                    <button onclick="closeSettingsModal(); openAdminAuthModal();" class="py-2.5 px-3 rounded-xl bg-goldsoft-50 hover:bg-goldsoft-100 dark:bg-goldsoft-600/20 text-goldsoft-600 dark:text-goldsoft-400 text-xs font-bold border border-goldsoft-200 dark:border-goldsoft-600/40 transition-colors">لوحة الإشراف</button>
                 </div>
             </div>
         </div>
@@ -252,7 +220,7 @@
         <div class="bg-white dark:bg-night-card w-full max-w-md rounded-2xl border border-slate-200 dark:border-night-border shadow-xl overflow-hidden fade-in">
             <div class="px-5 py-4 border-b border-slate-100 dark:border-night-border flex items-center justify-between">
                 <h3 class="font-bold text-lg text-slate-900 dark:text-white">مقترحات وملاحظات الأئمة</h3>
-                <button onclick="closeSuggestionModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-night-soft text-slate-500">✕</button>
+                <button aria-label="إغلاق" onclick="closeSuggestionModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-night-soft text-slate-500">✕</button>
             </div>
             <div class="p-5 space-y-3.5 text-sm">
                 <p class="text-xs text-slate-500 dark:text-slate-400">شاركنا اقتراحك لتطوير المنصة أو أبلغ عن أي ملاحظة لتصل مباشرة إلى لوحة الإشراف.</p>
@@ -279,11 +247,12 @@
         <div class="bg-white dark:bg-night-card w-full max-w-sm rounded-2xl border border-slate-200 dark:border-night-border shadow-xl overflow-hidden fade-in p-6 space-y-4">
             <div class="flex items-center justify-between">
                 <h3 class="font-extrabold text-lg text-slate-900 dark:text-white">دخول لوحة الإشراف</h3>
-                <button onclick="closeAdminAuthModal()" class="p-1 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-night-soft">✕</button>
+                <button aria-label="إغلاق" onclick="closeAdminAuthModal()" class="p-1 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-night-soft">✕</button>
             </div>
-            <p class="text-xs text-slate-500 dark:text-slate-400">أدخل رمز المشرف لمتابعة الإحصاءات وإدارة روابط الدروس وصندوق المقترحات.</p>
-            <input id="admin-pin-input" type="password" inputmode="numeric" placeholder="أدخل رمز المشرف..." onkeydown="if(event.key==='Enter') verifyAdminPin()" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft text-center text-lg font-extrabold tracking-widest focus:outline-none focus:ring-2 focus:ring-brand-500">
-            <button onclick="verifyAdminPin()" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold">دخول اللوحة</button>
+            <p class="text-xs text-slate-500 dark:text-slate-400">سجّل دخول المشرف (البريد وكلمة المرور المسجّلين في Firebase) لمتابعة الإحصاءات وإدارة روابط الدروس وصندوق المقترحات.</p>
+            <input id="admin-email-input" type="email" autocomplete="username" dir="ltr" placeholder="البريد الإلكتروني للمشرف" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <input id="admin-pin-input" type="password" autocomplete="current-password" dir="ltr" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter') verifyAdminLogin()" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <button id="admin-login-btn" onclick="verifyAdminLogin()" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold disabled:opacity-60">دخول اللوحة</button>
         </div>
     </div>
 
@@ -1299,12 +1268,6 @@
             customKhutbahs: {},
             customNightNotes: {},
             ethicsDone: {},
-            onboardingDismissed: false,
-            prepSubTab: 'plan50',
-            myWorkSubTab: 'review',
-            nightDetailTab: 'tafsir',
-            showPlan50Grid: false,
-            showNightsGrid: false,
             tahajjudSurahs: ['البقرة (خواتيمها)', 'آل عمران', 'الأنعام'],
             doneInitiatives: {},
             awradLog: {}, // { 'YYYY-MM-DD': { morning, evening, sunnah, secret, sleep } }
@@ -1320,7 +1283,6 @@
             plan50Filter: 'all',      // all | video | missed | done
             plan50PhaseFilter: 'all', // all | 1..5
             videoServer: 'standard',  // standard (youtube.com) | nocookie (youtube-nocookie.com)
-            adminPin: '1448',
             videoOverrides: {},
             suggestions: [
                 { id: 's_demo_1', nickname: 'أبو عبد الرحمن', type: 'اقتراح تطويري', text: 'جزاكم الله خيراً، فكرة مربعات الـ 50 يوماً مع الفيديوهات المدمجة عملية جداً.', date: '2026-12-14', reviewed: false }
@@ -1347,7 +1309,15 @@
             }
         }
 
+        // تهريب النصوص قبل إدخالها في innerHTML (حماية من XSS)
+        function esc(v) {
+            return String(v === undefined || v === null ? '' : v)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
         let state = loadState();
+        delete state.adminPin; // لم يعد هناك رمز مشرف محلي: الدخول عبر Firebase Authentication
         var cloudConnected = false;
         var cloudTelemetryList = [];
         var cloudSuggestionsList = [];
@@ -1498,10 +1468,9 @@
 
         function navigateTo(page) {
             stopActiveVideo();
-            const route = normalizePageRoute(page);
-            state.page = route.page;
+            state.page = page;
             if (!state.sectionClicks) state.sectionClicks = { home: 0, plan50: 0, academy: 0, review: 0, ramadan: 0, awrad: 0 };
-            state.sectionClicks[route.clickKey] = (state.sectionClicks[route.clickKey] || 0) + 1;
+            state.sectionClicks[page] = (state.sectionClicks[page] || 0) + 1;
             syncSelfParticipant();
             saveState();
             scheduleTelemetrySync();
@@ -1529,130 +1498,47 @@
            4. التنقل (الحاسوب + الهاتف)
            ========================================================================== */
 
-                const NAV_ITEMS = [
-            { id: 'home', label: 'الرئيسية', shortLabel: 'الرئيسية', icon: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>' },
-            { id: 'prep', label: 'الاستعداد والتأهيل', shortLabel: 'الاستعداد', icon: '<rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>' },
+        const NAV_ITEMS = [
+            { id: 'home', label: 'لوحة اليوم', shortLabel: 'اليوم', icon: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>' },
+            { id: 'plan50', label: 'خطة 50 يوماً', shortLabel: 'الخطة', icon: '<rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>' },
+            { id: 'academy', label: 'أكاديمية التأهيل', shortLabel: 'التأهيل', icon: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>' },
+            { id: 'review', label: 'المراجعة والتثبيت', shortLabel: 'المراجعة', icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>' },
             { id: 'ramadan', label: 'ليالي رمضان', shortLabel: 'رمضان', icon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>' },
-            { id: 'mywork', label: 'حفظي وأورادي', shortLabel: 'حفظي', icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>' }
+            { id: 'awrad', label: 'الميزان والختمات', shortLabel: 'الأوراد', icon: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>' }
         ];
-
-        function normalizePageRoute(p) {
-            if (p === 'plan50') { state.prepSubTab = 'plan50'; return { page: 'prep', clickKey: 'plan50' }; }
-            if (p === 'academy') { state.prepSubTab = 'academy'; return { page: 'prep', clickKey: 'academy' }; }
-            if (p === 'review') { state.myWorkSubTab = 'review'; return { page: 'mywork', clickKey: 'review' }; }
-            if (p === 'awrad') { state.myWorkSubTab = 'awrad'; return { page: 'mywork', clickKey: 'awrad' }; }
-            if (p === 'prep') return { page: 'prep', clickKey: state.prepSubTab || 'plan50' };
-            if (p === 'mywork') return { page: 'mywork', clickKey: state.myWorkSubTab || 'review' };
-            if (p === 'ramadan') return { page: 'ramadan', clickKey: 'ramadan' };
-            return { page: 'home', clickKey: 'home' };
-        }
 
         function renderNavs() {
             const dNav = document.getElementById('desktop-nav');
             const mNav = document.getElementById('mobile-nav');
-            if (!dNav || !mNav) return;
-            const currentPage = normalizePageRoute(state.page).page;
             dNav.innerHTML = NAV_ITEMS.map(item => {
-                const active = currentPage === item.id;
-                return `<button onclick="navigateTo('${item.id}')" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-bold transition-all ${active ? 'bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-200 border border-brand-200/70 dark:border-brand-700/40' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-night-soft'}">
+                const active = state.page === item.id;
+                return `<button onclick="navigateTo('${item.id}')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition-all ${active ? 'bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-200 border border-brand-200/70 dark:border-brand-700/40' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-night-soft'}">
                     <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${item.icon}</svg>
                     <span>${item.label}</span>
                 </button>`;
             }).join('');
 
             mNav.innerHTML = NAV_ITEMS.map(item => {
-                const active = currentPage === item.id;
-                return `<button onclick="navigateTo('${item.id}')" class="flex-1 flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-xl text-[11px] font-extrabold transition-all ${active ? 'bg-brand-50 dark:bg-brand-900/35 text-brand-700 dark:text-brand-200' : 'text-slate-500 dark:text-slate-400'}">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${item.icon}</svg>
-                    <span>${item.shortLabel}</span>
+                const active = state.page === item.id;
+                return `<button onclick="navigateTo('${item.id}')" class="flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-xl text-[10px] font-bold transition-all ${active ? 'bg-brand-50 dark:bg-brand-900/35 text-brand-700 dark:text-brand-200' : 'text-slate-500 dark:text-slate-400'}">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${item.icon}</svg>
+                    <span class="truncate max-w-full">${item.shortLabel || item.label.split(' ')[0]}</span>
                 </button>`;
             }).join('');
         }
 
         /* ==========================================================================
-           5. العرض الرئيسي للصفحات (4 تبويبات واضحة بلا تشتيت)
+           5. العرض الرئيسي للصفحات
            ========================================================================== */
-
-        function setPrepSubTab(tab) {
-            stopActiveVideo();
-            state.prepSubTab = tab;
-            if (!state.sectionClicks) state.sectionClicks = {};
-            state.sectionClicks[tab] = (state.sectionClicks[tab] || 0) + 1;
-            saveState();
-            renderApp();
-        }
-
-        function setMyWorkSubTab(tab) {
-            state.myWorkSubTab = tab;
-            if (!state.sectionClicks) state.sectionClicks = {};
-            state.sectionClicks[tab] = (state.sectionClicks[tab] || 0) + 1;
-            saveState();
-            renderApp();
-        }
-
-        function setNightDetailTab(tab) {
-            state.nightDetailTab = tab;
-            saveState();
-            renderApp();
-        }
-
-        function togglePlan50Grid() {
-            state.showPlan50Grid = !state.showPlan50Grid;
-            saveState();
-            renderApp();
-        }
-
-        function toggleNightsGrid() {
-            state.showNightsGrid = !state.showNightsGrid;
-            saveState();
-            renderApp();
-        }
-
-        function dismissOnboarding() {
-            state.onboardingDismissed = true;
-            saveState();
-            renderApp();
-        }
-
-        function renderPrepPage() {
-            const sub = state.prepSubTab || 'plan50';
-            return `
-            <div class="space-y-4 fade-in">
-                <div class="bg-white dark:bg-night-card rounded-2xl border border-slate-200/80 dark:border-night-border p-1.5 grid grid-cols-2 gap-1.5 shadow-sm">
-                    <button onclick="setPrepSubTab('plan50')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${sub === 'plan50' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-night-soft'}">خطة الـ 50 يوماً</button>
-                    <button onclick="setPrepSubTab('academy')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${sub === 'academy' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-night-soft'}">أكاديمية التأهيل</button>
-                </div>
-                ${sub === 'plan50' ? renderPlan50Page() : renderAcademyPage()}
-            </div>`;
-        }
-
-        function renderMyWorkPage() {
-            const sub = state.myWorkSubTab || 'review';
-            return `
-            <div class="space-y-4 fade-in">
-                <div class="bg-white dark:bg-night-card rounded-2xl border border-slate-200/80 dark:border-night-border p-1.5 grid grid-cols-2 gap-1.5 shadow-sm">
-                    <button onclick="setMyWorkSubTab('review')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${sub === 'review' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-night-soft'}">المراجعة ودفتر التثبيت</button>
-                    <button onclick="setMyWorkSubTab('awrad')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${sub === 'awrad' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-night-soft'}">الميزان والختمات</button>
-                </div>
-                ${sub === 'review' ? renderReviewPage() : renderAwradPage()}
-            </div>`;
-        }
 
         function renderApp() {
             const container = document.getElementById('app-content');
-            const norm = normalizePageRoute(state.page).page;
-            state.page = norm;
-            if (norm === 'home') container.innerHTML = renderHomePage();
-            else if (norm === 'prep') container.innerHTML = renderPrepPage();
-            else if (norm === 'ramadan') container.innerHTML = renderRamadanPage();
-            else if (norm === 'mywork') container.innerHTML = renderMyWorkPage();
-            // Auto-scroll active chip into view smoothly
-            setTimeout(() => {
-                const activeChip = container.querySelector('[data-active-chip="true"]');
-                if (activeChip && activeChip.scrollIntoView) {
-                    activeChip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-                }
-            }, 60);
+            if (state.page === 'home') container.innerHTML = renderHomePage();
+            else if (state.page === 'plan50') container.innerHTML = renderPlan50Page();
+            else if (state.page === 'academy') container.innerHTML = renderAcademyPage();
+            else if (state.page === 'review') container.innerHTML = renderReviewPage();
+            else if (state.page === 'ramadan') container.innerHTML = renderRamadanPage();
+            else if (state.page === 'awrad') container.innerHTML = renderAwradPage();
         }
 
         /* ---------- الصفحة 1: لوحة اليوم الذكية ---------- */
@@ -1662,100 +1548,108 @@
             const reviewedJuz = Object.values(state.juzStatus).filter(j => j.reviewed).length;
             const dueRetention = state.retentionItems.filter(i => i.nextDate <= todayKey()).length;
             const plan50Done = Object.values(state.plan50Completed || {}).filter(Boolean).length;
-            const ethicsCount = Object.values(state.ethicsDone || {}).filter(Boolean).length;
             const currentPlanDay = getPlan50Days()[getCurrentPlanDayNumber() - 1];
             const isRamadan = state.phase === 'ramadan';
-            const nightData = NIGHTS_DATA[state.currentNight || 1];
-            const nightEthic = IMAM_ETHICS_30[state.currentNight || 1];
             const tasks = isRamadan
                 ? [
                     { id: 't1', label: `مراجعة تنبيهات دفتر التثبيت لليلة ${state.currentNight}` },
-                    { id: 't2', label: 'قراءة التفسير الميسر وغريب الكلمات قبل العشاء' },
-                    { id: 't3', label: 'التأمل في خُلُق الليلة وتحضير خاطرة التراويح' },
+                    { id: 't2', label: 'قراءة خلاصة التفسير الميسر وغريب الكلمات قبل العشاء' },
+                    { id: 't3', label: 'تحضير خاطرة التراويح وسؤال المسابقة للمسجد' },
                     { id: 't4', label: 'الترطيب بالماء الفاتر والإحماء الصوتي الهادئ قبل الصلاة' }
                 ]
                 : [
-                    { id: 't1', label: 'إتمام ورد اليوم من خطة الـ 50 يوماً' },
-                    { id: 't2', label: 'مراجعة المواضع المستحقة في دفتر التثبيت الذكي' },
-                    { id: 't3', label: 'قراءة بطاقة من أكاديمية التأهيل (الصوت / القلوب / الفقه)' },
+                    { id: 't1', label: 'إتمام ورد المراجعة المكثفة اليومي وتحديث خريطة الأجزاء' },
+                    { id: 't2', label: 'مراجعة المواضع المستحقة اليوم في دفتر التثبيت الذكي' },
+                    { id: 't3', label: 'قراءة بطاقة جديدة من أكاديمية التأهيل (الصوت / القلوب / الفقه)' },
                     { id: 't4', label: 'المحافظة على الأذكار وورد خلوة السرّ في الميزان اليومي' }
                 ];
 
             const phaseTasks = state.dailyTasks[state.phase] || {};
-            const doneTasks = tasks.filter(t => phaseTasks[t.id]).length;
 
             return `
-            <div class="space-y-4 sm:space-y-5 fade-in">
-                <!-- بطاقة ترحيب إرشادية مبسطة للزائر الجديد فقط -->
-                ${!state.onboardingDismissed ? `
-                <div class="bg-skysoft-50/90 dark:bg-night-card border border-skysoft-200 dark:border-skysoft-600/40 rounded-2xl p-4 sm:p-5 space-y-3">
-                    <div class="flex items-start justify-between gap-2">
-                        <h3 class="font-extrabold text-sm sm:text-base text-skysoft-600 dark:text-skysoft-100">مرحباً بك في «زاد الإمام» — كيف تستخدم المنصة في ٣ خطوات؟</h3>
-                        <button onclick="dismissOnboarding()" class="text-slate-400 hover:text-slate-600 text-xs font-bold shrink-0">✕</button>
-                    </div>
-                    <div class="grid sm:grid-cols-3 gap-2.5 text-xs text-slate-700 dark:text-slate-300">
-                        <div class="bg-white/90 dark:bg-night-soft p-3 rounded-xl"><strong>١. الاستعداد:</strong> خطة 50 يوماً بدروس مرئية مدمجة وبطاقات تأهيل للصوت والقلب والفقه.</div>
-                        <div class="bg-white/90 dark:bg-night-soft p-3 rounded-xl"><strong>٢. ليالي رمضان:</strong> الـ 30 جزءاً بتفسير ميسر وغريب ألفاظ وخُلق يومي وخاطرة ومسابقة.</div>
-                        <div class="bg-white/90 dark:bg-night-soft p-3 rounded-xl"><strong>٣. حفظي وأورادي:</strong> دفتر التثبيت الذكي للمتشابهات وميزانك اليومي السري.</div>
-                    </div>
-                    <button onclick="dismissOnboarding()" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-skysoft-600 hover:bg-skysoft-500 text-white font-bold text-xs">فهمتُ، ابدأ الآن ✓</button>
-                </div>` : ''}
-
-                <!-- بطاقة الترحيب والخطوة الأهم الآن -->
-                <div class="bg-gradient-to-l from-brand-700 via-brand-600 to-skysoft-600 rounded-3xl p-5 sm:p-6 text-white shadow-md space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold">
-                            ${isRamadan ? `ليالي رمضان — الليلة ${state.currentNight}` : `الاستعداد لرمضان — ${formatArabicDaysLeft(getEffectiveDaysLeft())}`}
-                        </span>
-                        <button onclick="setPhase('${isRamadan ? 'pre_ramadan' : 'ramadan'}')" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 text-[11px] font-bold transition-colors">
-                            التبديل لوضع ${isRamadan ? 'الاستعداد' : 'رمضان'} ⇄
-                        </button>
-                    </div>
-                    <div>
-                        <h2 class="text-xl sm:text-3xl font-extrabold">حيّاك الله، ${state.nickname}</h2>
-                        <p class="text-white/90 text-xs sm:text-sm mt-1 leading-relaxed">
-                            ${isRamadan
-                                ? (nightData ? `ورد الليلة: ${nightData.surahs}${nightEthic ? ' • خُلُق الليلة: ' + nightEthic.title : ''}` : 'أعانك الله على إمامة التراويح والتهجد، وفتح عليك في التلاوة والتدبر.')
-                                : (currentPlanDay ? `اليوم ${currentPlanDay.dayNumber} من 50: ${currentPlanDay.video ? currentPlanDay.video.title : currentPlanDay.reviewTask}` : 'استثمر هذه الأيام في إتقان الحفظ وتهيئة الصوت والقلب للمحراب.')}
-                        </p>
-                    </div>
-                    <div class="flex flex-wrap gap-2.5 pt-1">
-                        <button onclick="${isRamadan ? `selectNight(${state.currentNight || 1}); navigateTo('ramadan')` : `openPlanDayFromHome(${currentPlanDay ? currentPlanDay.dayNumber : 1})`}" class="px-5 py-2.5 rounded-xl bg-white text-brand-700 font-extrabold text-xs sm:text-sm hover:bg-brand-50 transition-colors shadow-sm">
-                            ${isRamadan ? `افتح بطاقة الليلة ${state.currentNight} ◀` : `ابدأ اليوم ${currentPlanDay ? currentPlanDay.dayNumber : 1} الآن ◀`}
-                        </button>
-                        <button onclick="navigateTo('ramadan')" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm transition-colors">
-                            تصفّح الأجزاء الـ 30
+            <div class="space-y-5 fade-in">
+                <!-- بطاقة الترحيب والمرحلة -->
+                <div class="bg-gradient-to-l from-brand-700 via-brand-600 to-skysoft-600 rounded-3xl p-5 sm:p-7 text-white shadow-md relative overflow-hidden">
+                    <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold mb-2">
+                                ${isRamadan ? `مرحلة رمضان — الليلة ${state.currentNight}` : `مرحلة الاستعداد — ${formatArabicDaysLeft(getEffectiveDaysLeft())}`}
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold">حيّاك الله، ${esc(state.nickname)}</h2>
+                            <p class="text-white/85 text-sm mt-1">
+                                ${isRamadan ? 'أعانك الله على إمامة التراويح والتهجد، وفتح عليك في التلاوة والتدبر.' : 'استثمر هذه الأيام في إتقان الحفظ، وتهيئة الصوت، وتصفية القلب للمحراب.'}
+                            </p>
+                        </div>
+                        <button onclick="navigateTo('${isRamadan ? 'ramadan' : 'plan50'}')" class="shrink-0 px-5 py-3 rounded-2xl bg-white text-brand-700 font-extrabold text-sm hover:bg-brand-50 transition-colors shadow-sm">
+                            ${isRamadan ? `افتح بطاقة الليلة ${state.currentNight}` : 'افتح خطة الـ 50 يوماً'}
                         </button>
                     </div>
                 </div>
 
-                <!-- مؤشرات التقدم السريعة (3 بطاقات مريحة بدلاً من التزاحم) -->
-                <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
-                    <button onclick="navigateTo('plan50')" class="text-right bg-white dark:bg-night-card p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 dark:border-night-border hover:border-brand-300 transition-colors">
-                        <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-bold">خطة 50 يوماً</p>
-                        <p class="text-lg sm:text-2xl font-extrabold text-brand-600 dark:text-brand-200 mt-0.5">${plan50Done}<span class="text-xs font-bold text-slate-400"> / 50</span></p>
+                <!-- بطاقة اليوم الحالي من خطة الـ 50 يوماً -->
+                ${!isRamadan && currentPlanDay ? `
+                <div class="bg-white dark:bg-night-card rounded-2xl border border-brand-200/80 dark:border-night-border p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-200 text-xs font-extrabold">اليوم ${currentPlanDay.dayNumber} من 50</span>
+                            <span class="text-xs text-slate-500 dark:text-slate-400">${currentPlanDay.weekday} — ${currentPlanDay.date}</span>
+                            <span class="text-xs font-bold text-skysoft-600 dark:text-skysoft-100">${currentPlanDay.phaseTitle}</span>
+                        </div>
+                        <h3 class="font-extrabold text-base text-slate-900 dark:text-white">
+                            ${currentPlanDay.video ? `درس مرئي: ${currentPlanDay.video.title}` : (currentPlanDay.cardId ? `بطاقة تأهيل: ${findAcademyCardById(currentPlanDay.cardId)?.title || ''}` : 'يوم مراجعة مكثفة وتثبيت للأوراد')}
+                        </h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-300">${currentPlanDay.reviewTask}</p>
+                    </div>
+                    <button onclick="openPlanDayFromHome(${currentPlanDay.dayNumber})" class="shrink-0 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs">
+                        ${currentPlanDay.video ? 'مشاهدة الدرس وإتمام اليوم ◀' : 'فتح بطاقة اليوم ◀'}
                     </button>
-                    <button onclick="navigateTo('review')" class="text-right bg-white dark:bg-night-card p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 dark:border-night-border hover:border-skysoft-300 transition-colors">
-                        <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-bold">الأجزاء المتقنة</p>
-                        <p class="text-lg sm:text-2xl font-extrabold text-skysoft-600 dark:text-skysoft-100 mt-0.5">${reviewedJuz}<span class="text-xs font-bold text-slate-400"> / 30</span></p>
-                    </button>
-                    <button onclick="navigateTo('${isRamadan ? 'ramadan' : 'academy'}')" class="text-right bg-white dark:bg-night-card p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 dark:border-night-border hover:border-goldsoft-400 transition-colors">
-                        <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-bold">${isRamadan ? 'أخلاق مطبّقة' : 'تثبيت اليوم'}</p>
-                        <p class="text-lg sm:text-2xl font-extrabold text-goldsoft-600 dark:text-goldsoft-400 mt-0.5">${isRamadan ? `${ethicsCount}<span class="text-xs font-bold text-slate-400"> / 30</span>` : dueRetention}</p>
-                    </button>
+                </div>` : ''}
+
+                <!-- شريط وقفة المحاسبة السريعة -->
+                <div class="bg-goldsoft-50 dark:bg-night-card border border-goldsoft-200 dark:border-goldsoft-600/30 rounded-2xl p-4">
+                    <div class="flex items-center gap-2 font-extrabold text-goldsoft-600 dark:text-goldsoft-400 text-sm mb-2">
+                        <span>✦</span>
+                        <span>وقفة محاسبة سريعة للقلب (دقيقة قبل وبعد الصلاة)</span>
+                    </div>
+                    <div class="grid sm:grid-cols-3 gap-2.5 text-xs text-slate-700 dark:text-slate-300">
+                        <div class="bg-white/80 dark:bg-night-soft p-3 rounded-xl"><strong>قبل التكبير:</strong> أُجدد النية لله وحده وأسأله الإعانة.</div>
+                        <div class="bg-white/80 dark:bg-night-soft p-3 rounded-xl"><strong>أثناء التلاوة:</strong> إن شرد القلب أستعيذ سراً وأعود لمعنى الآية.</div>
+                        <div class="bg-white/80 dark:bg-night-soft p-3 rounded-xl"><strong>بعد التسليم:</strong> أستغفر ثلاثاً ولا أُعلّق قلبي بثناء الناس.</div>
+                    </div>
+                </div>
+
+                <!-- الإحصاءات الحية -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                    <div onclick="navigateTo('academy')" class="cursor-pointer bg-white dark:bg-night-card p-4 rounded-2xl border border-slate-200/80 dark:border-night-border hover:border-brand-300 transition-colors">
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-bold">أكاديمية التأهيل</p>
+                        <p class="text-2xl font-extrabold text-brand-600 dark:text-brand-200 mt-1">${readCards} / ${totalCards}</p>
+                        <p class="text-[11px] text-slate-400 mt-0.5">بطاقة مقروءة</p>
+                    </div>
+                    <div onclick="navigateTo('review')" class="cursor-pointer bg-white dark:bg-night-card p-4 rounded-2xl border border-slate-200/80 dark:border-night-border hover:border-skysoft-300 transition-colors">
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-bold">الأجزاء المراجعة</p>
+                        <p class="text-2xl font-extrabold text-skysoft-600 dark:text-skysoft-100 mt-1">${reviewedJuz} / 30</p>
+                        <p class="text-[11px] text-slate-400 mt-0.5">في خريطة الإتقان</p>
+                    </div>
+                    <div onclick="navigateTo('review')" class="cursor-pointer bg-white dark:bg-night-card p-4 rounded-2xl border border-slate-200/80 dark:border-night-border hover:border-goldsoft-400 transition-colors">
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-bold">مواضع التثبيت اليوم</p>
+                        <p class="text-2xl font-extrabold text-goldsoft-600 dark:text-goldsoft-400 mt-1">${dueRetention}</p>
+                        <p class="text-[11px] text-slate-400 mt-0.5">مستحقة للمراجعة الآن</p>
+                    </div>
+                    <div onclick="navigateTo('awrad')" class="cursor-pointer bg-white dark:bg-night-card p-4 rounded-2xl border border-slate-200/80 dark:border-night-border hover:border-brand-300 transition-colors">
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-bold">خطة الـ 50 يوماً</p>
+                        <p class="text-2xl font-extrabold text-brand-600 dark:text-brand-200 mt-1">${plan50Done} / 50</p>
+                        <p class="text-[11px] text-slate-400 mt-0.5">يوم تأهيلي منجز</p>
+                    </div>
                 </div>
 
                 <!-- مهام اليوم المتكيفة -->
-                <div class="bg-white dark:bg-night-card rounded-2xl border border-slate-200/80 dark:border-night-border p-4 sm:p-5 shadow-sm">
-                    <div class="flex items-center justify-between mb-3">
-                        <h3 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white">مهامك اليوم</h3>
-                        <span class="text-xs font-bold text-brand-600 dark:text-brand-200">${doneTasks} / ${tasks.length}</span>
-                    </div>
-                    <div class="space-y-2">
+                <div class="bg-white dark:bg-night-card rounded-2xl border border-slate-200/80 dark:border-night-border p-5 shadow-sm">
+                    <h3 class="font-extrabold text-lg mb-3 text-slate-900 dark:text-white">مهامك العملية اليوم</h3>
+                    <div class="space-y-2.5">
                         ${tasks.map(t => `
                             <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-100 dark:border-night-border hover:bg-slate-50 dark:hover:bg-night-soft cursor-pointer transition-colors">
-                                <input type="checkbox" ${phaseTasks[t.id] ? 'checked' : ''} onchange="toggleDailyTask('${t.id}')" class="w-5 h-5 rounded accent-brand-600 shrink-0">
-                                <span class="text-xs sm:text-sm font-medium leading-relaxed ${phaseTasks[t.id] ? 'line-through text-slate-400' : 'text-slate-700 dark:text-slate-200'}">${t.label}</span>
+                                <input type="checkbox" ${phaseTasks[t.id] ? 'checked' : ''} onchange="toggleDailyTask('${t.id}')" class="w-5 h-5 rounded accent-brand-600">
+                                <span class="text-sm font-medium ${phaseTasks[t.id] ? 'line-through text-slate-400' : 'text-slate-700 dark:text-slate-200'}">${t.label}</span>
                             </label>
                         `).join('')}
                     </div>
@@ -1800,65 +1694,75 @@
             const selNote = state.plan50Notes[selDay.dayNumber] || '';
 
             return `
-            <div class="space-y-4 fade-in">
-                <!-- شريط اختيار اليوم الأفقي السلس + خيار عرض الجدول كاملاً -->
-                <div class="bg-white dark:bg-night-card rounded-2xl border border-slate-200/80 dark:border-night-border p-4 space-y-3 shadow-sm">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="space-y-5 fade-in">
+                <!-- الترويسة وشريط التقدم -->
+                <div class="bg-white dark:bg-night-card rounded-2xl border border-slate-200/80 dark:border-night-border p-5 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
-                            <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">خطة الـ 50 يوماً</h2>
-                            <p class="text-[11px] text-slate-500 dark:text-slate-400">المنجز: ${doneCount}/50 • الدروس المرئية: ${watchedCount}/20${missedCount > 0 ? ` • فائتة: ${missedCount}` : ''}</p>
+                            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">خطة التأهيل اليومية (50 يوماً قبل رمضان)</h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">من السبت 19 ديسمبر 2026 حتى السبت 6 فبراير 2027 — انقر على أي يوم للعودة إليه أو إتمامه.</p>
                         </div>
-                        <button onclick="togglePlan50Grid()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-night-soft text-slate-700 dark:text-slate-200 text-xs font-bold transition-colors">
-                            ${state.showPlan50Grid ? 'إخفاء الجدول ▴' : 'عرض جدول الـ 50 يوماً ▾'}
-                        </button>
+                        <div class="flex flex-wrap gap-2 text-xs font-bold">
+                            <span class="px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-200">المنجز: ${doneCount} / 50</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-skysoft-50 dark:bg-skysoft-600/20 text-skysoft-600 dark:text-skysoft-100">الدروس المرئية: ${watchedCount} / 20</span>
+                            ${missedCount > 0 ? `<span class="px-3 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300">فائتة: ${missedCount}</span>` : ''}
+                        </div>
                     </div>
 
-                    <div class="w-full h-2 bg-slate-100 dark:bg-night-soft rounded-full overflow-hidden">
+                    <div class="w-full h-2.5 bg-slate-100 dark:bg-night-soft rounded-full overflow-hidden">
                         <div class="h-full bg-gradient-to-l from-brand-500 to-skysoft-500 transition-all duration-300" style="width:${(doneCount / 50) * 100}%"></div>
                     </div>
 
-                    <!-- شريط تمرير أفقي خفيف للأيام -->
-                    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
-                        ${days.map(d => {
+                    <!-- أزرار التصفية -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <div class="flex flex-wrap gap-1.5">
+                            ${[
+                                ['all', 'الكل (50)'],
+                                ['video', 'دروس مرئية (20)'],
+                                ['missed', 'أيام فائتة'],
+                                ['done', 'منجزة']
+                            ].map(([k, lbl]) => `
+                                <button onclick="setPlan50Filter('${k}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${state.plan50Filter === k ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-night-soft text-slate-600 dark:text-slate-300'}">${lbl}</button>
+                            `).join('')}
+                        </div>
+                        <select onchange="setPlan50PhaseFilter(this.value)" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft text-xs font-bold">
+                            <option value="all" ${state.plan50PhaseFilter === 'all' ? 'selected' : ''}>جميع المراحل الخمس</option>
+                            ${PLAN_50_PHASES.map(p => `<option value="${p.id}" ${Number(state.plan50PhaseFilter) === p.id ? 'selected' : ''}>${p.title}</option>`).join('')}
+                        </select>
+                    </div>
+
+                    <!-- شبكة المربعات التفاعلية (1 إلى 50) -->
+                    <div class="grid grid-cols-5 sm:grid-cols-10 gap-2 pt-1">
+                        ${filteredDays.map(d => {
                             const isDone = !!state.plan50Completed[d.dayNumber];
+                            const isToday = d.dayNumber === activeDayNum;
+                            const isMissed = d.date < todayIso && !isDone;
                             const isSel = d.dayNumber === selNum;
-                            const chipCls = isSel
-                                ? 'bg-brand-600 text-white border-brand-600 shadow-sm'
-                                : (isDone
-                                    ? 'bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-200 border-brand-200 dark:border-brand-700/50'
-                                    : 'bg-slate-50 dark:bg-night-soft text-slate-600 dark:text-slate-300 border-slate-200 dark:border-night-border');
-                            return `<button data-active-chip="${isSel ? 'true' : 'false'}" onclick="selectPlan50Day(${d.dayNumber})" class="shrink-0 px-3 py-2 rounded-xl border text-xs font-extrabold transition-all ${chipCls}">يوم ${d.dayNumber}${isDone ? ' ✓' : (d.video ? ' ▶' : '')}</button>`;
+
+                            let boxCls = 'bg-slate-50 dark:bg-night-soft text-slate-600 dark:text-slate-300 border-slate-200 dark:border-night-border';
+                            if (isDone) boxCls = 'bg-brand-100 dark:bg-brand-900/40 text-brand-800 dark:text-brand-200 border-brand-300 dark:border-brand-700';
+                            else if (isToday) boxCls = 'bg-skysoft-100 dark:bg-skysoft-600/30 text-skysoft-700 dark:text-skysoft-100 border-skysoft-400';
+                            else if (isMissed) boxCls = 'bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-300 border-amber-300 dark:border-amber-700/50';
+
+                            return `
+                            <button onclick="selectPlan50Day(${d.dayNumber})" class="relative p-2 rounded-xl border text-center transition-all hover:scale-105 ${boxCls} ${isSel ? 'ring-2 ring-brand-600 ring-offset-1 dark:ring-offset-night-card' : ''}">
+                                <div class="text-xs font-extrabold">${d.dayNumber}</div>
+                                <div class="text-[10px] opacity-80 flex items-center justify-center gap-0.5 mt-0.5">
+                                    ${isDone ? '<span>✓</span>' : ''}
+                                    ${d.video ? '<span title="درس مرئي">▶</span>' : (d.cardId ? '<span title="بطاقة تأهيل">❖</span>' : '<span>•</span>')}
+                                </div>
+                            </button>`;
                         }).join('')}
                     </div>
 
-                    <!-- الجدول الكامل القابل للفتح عند الحاجة -->
-                    ${state.showPlan50Grid ? `
-                    <div class="pt-2 border-t border-slate-100 dark:border-night-border space-y-3">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <div class="flex flex-wrap gap-1.5">
-                                ${[['all', 'الكل'], ['video', 'مرئية'], ['missed', 'فائتة'], ['done', 'منجزة']].map(([k, lbl]) => `
-                                    <button onclick="setPlan50Filter('${k}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${state.plan50Filter === k ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-night-soft text-slate-600 dark:text-slate-300'}">${lbl}</button>
-                                `).join('')}
-                            </div>
-                            <select onchange="setPlan50PhaseFilter(this.value)" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft text-[11px] font-bold max-w-full">
-                                <option value="all" ${state.plan50PhaseFilter === 'all' ? 'selected' : ''}>جميع المراحل الخمس</option>
-                                ${PLAN_50_PHASES.map(p => `<option value="${p.id}" ${Number(state.plan50PhaseFilter) === p.id ? 'selected' : ''}>${p.title}</option>`).join('')}
-                            </select>
-                        </div>
-                        <div class="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
-                            ${filteredDays.map(d => {
-                                const isDone = !!state.plan50Completed[d.dayNumber];
-                                const isToday = d.dayNumber === activeDayNum;
-                                const isMissed = d.date < todayIso && !isDone;
-                                const isSel = d.dayNumber === selNum;
-                                let boxCls = 'bg-slate-50 dark:bg-night-soft text-slate-600 dark:text-slate-300 border-slate-200 dark:border-night-border';
-                                if (isDone) boxCls = 'bg-brand-100 dark:bg-brand-900/40 text-brand-800 dark:text-brand-200 border-brand-300 dark:border-brand-700';
-                                else if (isToday) boxCls = 'bg-skysoft-100 dark:bg-skysoft-600/30 text-skysoft-700 dark:text-skysoft-100 border-skysoft-400';
-                                else if (isMissed) boxCls = 'bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-300 border-amber-300 dark:border-amber-700/50';
-                                return `<button onclick="selectPlan50Day(${d.dayNumber})" class="p-1.5 rounded-xl border text-center text-xs font-extrabold ${boxCls} ${isSel ? 'ring-2 ring-brand-600' : ''}">${d.dayNumber}</button>`;
-                            }).join('')}
-                        </div>
-                    </div>` : ''}
+                    <!-- دليل الألوان -->
+                    <div class="flex flex-wrap gap-3 text-[11px] text-slate-500 dark:text-slate-400 pt-1">
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-brand-200 inline-block"></span> منجز</span>
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-skysoft-200 inline-block"></span> اليوم النشط</span>
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-200 inline-block"></span> يوم فائت للعودة</span>
+                        <span class="flex items-center gap-1">▶ درس مرئي مدمج</span>
+                        <span class="flex items-center gap-1">❖ بطاقة تأهيل</span>
+                    </div>
                 </div>
 
                 <!-- بطاقة اليوم المختار الكاملة -->
@@ -2201,7 +2105,7 @@
                                 <div class="flex items-center gap-1.5 shrink-0">
                                     <button onclick="reviewRetentionItem('${item.id}', true)" class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold">أتقنته ✓</button>
                                     <button onclick="reviewRetentionItem('${item.id}', false)" class="px-3 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 dark:bg-rose-900/40 text-rose-700 dark:text-rose-200 text-xs font-bold">ترددت ↺</button>
-                                    <button onclick="deleteRetentionItem('${item.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500">✕</button>
+                                    <button aria-label="إغلاق" onclick="deleteRetentionItem('${item.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500">✕</button>
                                 </div>
                             </div>
                         `).join('')}
@@ -2309,55 +2213,59 @@
         function renderRamadanNightsTab() {
             const n = state.selectedNight || 1;
             const data = NIGHTS_DATA[n];
+            const nightAlerts = state.retentionItems.filter(i => Number(i.juz) === n);
             const customNote = state.customNightNotes[n] || '';
-            const ethicsDoneCount = Object.values(state.ethicsDone || {}).filter(Boolean).length;
 
             return `
-            <div class="space-y-4">
-                <!-- شريط اختيار الليلة الأفقي السلس + زر فتح جدول الـ 30 ليلة -->
-                <div class="bg-white dark:bg-night-card rounded-2xl border border-slate-200/80 dark:border-night-border p-4 space-y-3 shadow-sm">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                            <h3 class="font-extrabold text-base text-slate-900 dark:text-white">ليالي التراويح (30 جزءاً)</h3>
-                            <p class="text-[11px] text-slate-500 dark:text-slate-400">الأخلاق المطبّقة: ${ethicsDoneCount} / 30 • اضغط على أي ليلة للتنقل السريع</p>
+            <div class="space-y-5">
+                <!-- البحث وشبكة الليالي الثلاثين -->
+                <div class="bg-white dark:bg-night-card rounded-2xl border border-slate-200/80 dark:border-night-border p-4 space-y-3">
+                    <div class="flex flex-col sm:flex-row gap-2 sm:items-center justify-between">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h3 class="font-extrabold text-base text-slate-900 dark:text-white">اختر الليلة والجزء (${Object.keys(NIGHTS_DATA).length} / 30 جزءاً — الأخلاق المطبّقة: ${Object.values(state.ethicsDone || {}).filter(Boolean).length} / 30)</h3>
+                            <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-skysoft-50 hover:bg-skysoft-100 dark:bg-skysoft-600/20 text-skysoft-600 dark:text-skysoft-100 border border-skysoft-200 dark:border-skysoft-600/40 text-[11px] font-bold">
+                                + استيراد ملفات أجزاء (JSON)
+                                <input type="file" accept=".json" multiple onchange="handleLocalBatchFiles(event)" class="hidden">
+                            </label>
                         </div>
-                        <div class="flex items-center gap-1.5">
-                            <button onclick="selectNight(${Math.max(1, n - 1)})" ${n === 1 ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-night-soft text-xs font-bold disabled:opacity-40">السابقة</button>
-                            <button onclick="selectNight(${Math.min(30, n + 1)})" ${n === 30 ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-night-soft text-xs font-bold disabled:opacity-40">التالية</button>
-                            <button onclick="toggleNightsGrid()" class="px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-200 border border-brand-200/70 dark:border-brand-700/40 text-xs font-bold">
-                                ${state.showNightsGrid ? 'إخفاء الجدول ▴' : 'كل الليالي ▾'}
-                            </button>
-                        </div>
+                        <input id="night-search" oninput="filterNightsGrid(this.value)" type="text" placeholder="ابحث برقم الجزء أو السورة (مثال: المائدة، 6)..." class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft text-xs sm:w-72 focus:outline-none focus:ring-2 focus:ring-brand-500">
                     </div>
-
-                    <!-- شريط تمرير أفقي خفيف لليالي -->
-                    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
+                    <div id="nights-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
                         ${Array.from({ length: 30 }, (_, i) => {
                             const num = i + 1;
+                            const hasFull = !!NIGHTS_DATA[num];
                             const active = num === n;
-                            const doneEth = !!(state.ethicsDone && state.ethicsDone[num]);
-                            return `<button data-active-chip="${active ? 'true' : 'false'}" onclick="selectNight(${num})" class="shrink-0 px-3 py-2 rounded-xl text-xs font-extrabold border transition-all ${active ? 'bg-brand-600 text-white border-brand-600 shadow-sm' : 'bg-slate-50 dark:bg-night-soft text-slate-700 dark:text-slate-200 border-slate-200 dark:border-night-border'}">ليلة ${num}${doneEth ? ' ✦' : ''}</button>`;
+                            const surahMeta = hasFull ? NIGHTS_DATA[num].surahs : '';
+                            return `
+                            <button data-search="${num} ${surahMeta}" onclick="selectNight(${num})" class="p-2 rounded-xl text-xs font-extrabold border transition-all ${active ? 'bg-brand-600 text-white border-brand-600 shadow-sm' : (hasFull ? 'bg-brand-50/70 dark:bg-brand-900/20 text-brand-800 dark:text-brand-200 border-brand-200 dark:border-brand-700/40' : 'bg-slate-50 dark:bg-night-soft text-slate-500 dark:text-slate-400 border-slate-200 dark:border-night-border')}">
+                                ليلة ${num}
+                            </button>`;
                         }).join('')}
                     </div>
+                </div>
 
-                    <!-- شبكة الـ 30 ليلة مع البحث (تُفتح عند الطلب) -->
-                    ${state.showNightsGrid ? `
-                    <div class="pt-2 border-t border-slate-100 dark:border-night-border space-y-2.5">
-                        <input id="night-search" oninput="filterNightsGrid(this.value)" type="text" placeholder="ابحث برقم الجزء أو السورة (مثال: يوسف، 15)..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
-                        <div id="nights-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
-                            ${Array.from({ length: 30 }, (_, i) => {
-                                const num = i + 1;
-                                const active = num === n;
-                                const surahMeta = NIGHTS_DATA[num] ? NIGHTS_DATA[num].surahs : '';
-                                return `<button data-search="${num} ${surahMeta}" onclick="selectNight(${num}); state.showNightsGrid=false; saveState(); renderApp();" class="p-2 rounded-xl text-xs font-extrabold border transition-all ${active ? 'bg-brand-600 text-white border-brand-600' : 'bg-brand-50/60 dark:bg-night-soft text-brand-800 dark:text-brand-200 border-brand-200/70 dark:border-night-border'}">ليلة ${num}</button>`;
-                            }).join('')}
+                <!-- صندوق تنبيهات دفتر التثبيت المرتبط تلقائياً -->
+                <div class="bg-goldsoft-50 dark:bg-night-card border border-goldsoft-200 dark:border-goldsoft-600/40 rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <h4 class="font-extrabold text-sm text-goldsoft-600 dark:text-goldsoft-400">تنبيهاتك الخاصة لليلة ${n} (مجلوبة تلقائياً من دفتر التثبيت)</h4>
+                        <span class="text-xs font-bold text-slate-500">${nightAlerts.length} تنبيه</span>
+                    </div>
+                    ${nightAlerts.length > 0 ? `
+                        <div class="space-y-1.5">
+                            ${nightAlerts.map(a => `<div class="p-2.5 rounded-xl bg-white/80 dark:bg-night-soft text-xs"><strong>${a.surah}:</strong> ${a.hint}</div>`).join('')}
                         </div>
-                    </div>` : ''}
+                    ` : '<p class="text-xs text-slate-500 dark:text-slate-400">لا توجد مواضع متفلتة مسجلة لهذا الجزء حتى الآن.</p>'}
+                    <div class="flex flex-col sm:flex-row gap-2 pt-1">
+                        <input id="quick-ret-surah" type="text" placeholder="السورة والآية" class="px-3 py-2 rounded-xl border border-goldsoft-200 dark:border-night-border bg-white dark:bg-night-soft text-xs sm:w-44">
+                        <input id="quick-ret-hint" type="text" placeholder="أضف تنبيهاً سريعاً لهذا الجزء..." class="flex-1 px-3 py-2 rounded-xl border border-goldsoft-200 dark:border-night-border bg-white dark:bg-night-soft text-xs">
+                        <button onclick="addQuickNightAlert(${n})" class="px-4 py-2 rounded-xl bg-goldsoft-600 hover:bg-goldsoft-500 text-white text-xs font-bold">إضافة تنبيه +</button>
+                    </div>
                 </div>
 
                 ${data ? renderFullNightCard(data) : `
                     <div class="bg-white dark:bg-night-card rounded-2xl border border-slate-200/80 dark:border-night-border p-6 text-center space-y-3">
                         <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">الليلة ${n} — الجزء ${n}</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">يمكنك تدوين ملاحظاتك وتنبيهاتك الخاصة لهذا الجزء هنا.</p>
                         <textarea onchange="saveCustomNightNote(${n}, this.value)" rows="4" placeholder="دوّن هنا فوائدك أو خاطرتك الخاصة للجزء ${n}..." class="w-full p-3.5 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">${customNote}</textarea>
                     </div>
                 `}
@@ -2375,147 +2283,78 @@
                 ? d.reflections
                 : ['تلاوة متأنية مع استحضار معاني المقاطع الموضوعية وغريب الألفاظ.'];
             const quiz = Array.isArray(d.quiz) ? d.quiz : [];
-            const nightAlerts = state.retentionItems.filter(i => Number(i.juz) === d.nightNumber);
-            const eth = IMAM_ETHICS_30[d.nightNumber];
-            const ethDone = !!(state.ethicsDone && state.ethicsDone[d.nightNumber]);
 
             const fScale = state.nightFontScale || 'md';
-            const activeTab = state.nightDetailTab || 'tafsir';
-
             return `
             <div class="space-y-4 night-scale-${fScale}">
-                <!-- بطاقة ترويسة الليلة + التبويبات الأربعة المنظّمة -->
-                <div class="bg-white dark:bg-night-card rounded-2xl border border-slate-200/80 dark:border-night-border p-4 sm:p-5 space-y-4 shadow-sm">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div class="min-w-0">
-                            <h3 class="text-lg sm:text-xl font-extrabold text-brand-700 dark:text-brand-200">${d.title}</h3>
-                            <p class="text-xs font-bold text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">${d.surahs}</p>
+                <!-- ترويسة الليلة ومقاصد السور -->
+                <div class="bg-white dark:bg-night-card rounded-2xl border border-slate-200/80 dark:border-night-border p-5 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-night-border pb-3">
+                        <div>
+                            <h3 class="text-xl font-extrabold text-brand-700 dark:text-brand-200">${d.title}</h3>
+                            <p class="text-xs font-bold text-slate-500 dark:text-slate-400 mt-0.5">السور: ${d.surahs}</p>
                         </div>
-                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <div class="flex flex-wrap items-center gap-2">
                             <div class="flex items-center bg-slate-100 dark:bg-night-soft rounded-xl p-0.5 border border-slate-200/70 dark:border-night-border" title="حجم خط القراءة">
                                 <button onclick="setNightFontScale('sm')" class="px-2 py-1 rounded-lg text-[11px] font-bold ${fScale === 'sm' ? 'bg-white dark:bg-night-card text-brand-700 dark:text-brand-200 shadow-sm' : 'text-slate-500'}">أ-</button>
                                 <button onclick="setNightFontScale('md')" class="px-2 py-1 rounded-lg text-xs font-bold ${fScale === 'md' ? 'bg-white dark:bg-night-card text-brand-700 dark:text-brand-200 shadow-sm' : 'text-slate-500'}">أ</button>
                                 <button onclick="setNightFontScale('lg')" class="px-2 py-1 rounded-lg text-sm font-bold ${fScale === 'lg' ? 'bg-white dark:bg-night-card text-brand-700 dark:text-brand-200 shadow-sm' : 'text-slate-500'}">أ+</button>
                             </div>
-                            <button onclick="markMihrabNightDone(${d.nightNumber})" class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold">أتممتُ قراءة الليلة ✓</button>
+                            <button onclick="markMihrabNightDone(${d.nightNumber})" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold">تسجيل إتمام قراءة الليلة ✓</button>
                         </div>
                     </div>
 
-                    <!-- 4 تبويبات واضحة داخل الليلة تمنع التوهان والتمرير الطويل -->
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-slate-100 dark:bg-night-soft p-1.5 rounded-xl">
-                        ${[
-                            ['tafsir', 'التفسير والغريب'],
-                            ['ethics', 'الخُلق والخاطرة'],
-                            ['asbab', 'النزول والتدبر'],
-                            ['quiz', `المسابقة وتنبيهاتي${nightAlerts.length ? ' (' + nightAlerts.length + ')' : ''}`]
-                        ].map(([k, lbl]) => `
-                            <button onclick="setNightDetailTab('${k}')" class="py-2 px-2 rounded-lg text-xs font-extrabold transition-all ${activeTab === k ? 'bg-white dark:bg-night-card text-brand-700 dark:text-brand-200 shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'}">${lbl}</button>
-                        `).join('')}
-                    </div>
-
-                    <!-- تبويب 1: التفسير والغريب -->
-                    ${activeTab === 'tafsir' ? `
-                    <div class="space-y-4 pt-1 fade-in">
-                        ${objectives.length ? `
-                        <div class="grid sm:grid-cols-2 gap-2.5">
-                            ${objectives.map(o => `
-                                <div class="p-3.5 rounded-xl bg-brand-50/60 dark:bg-night-soft border border-brand-100 dark:border-night-border">
-                                    <span class="text-xs font-extrabold text-brand-700 dark:text-brand-200 block mb-1">مقصد ${o.surah}</span>
-                                    <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">${o.text}</p>
-                                </div>
-                            `).join('')}
-                        </div>` : ''}
-
-                        <div>
-                            <h4 class="font-extrabold text-sm text-slate-900 dark:text-white mb-2">المقاطع الموضوعية للتفسير الميسر</h4>
-                            ${d.tafsirSections ? `
-                                <div class="space-y-2">
-                                    ${d.tafsirSections.map(sec => `
-                                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-night-soft border border-slate-100 dark:border-night-border">
-                                            <div class="flex flex-wrap items-center gap-2 mb-1">
-                                                <span class="px-2 py-0.5 rounded-lg bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-200 text-[11px] font-extrabold">${sec.range}</span>
-                                                <strong class="text-xs sm:text-sm text-slate-900 dark:text-white">${sec.topic}</strong>
-                                            </div>
-                                            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${sec.summary}</p>
-                                        </div>
-                                    `).join('')}
-                                </div>
-                            ` : `
-                                <ul class="list-disc list-inside space-y-1.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                                    ${(d.tafsirPoints || []).map(p => `<li>${p}</li>`).join('')}
-                                </ul>
-                            `}
-                        </div>
-
-                        <div>
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
-                                <h4 class="font-extrabold text-sm text-slate-900 dark:text-white">غريب الألفاظ (${rareWords.length} كلمة — زاد الحفاظ)</h4>
-                                <input oninput="filterRareWords(this.value)" type="text" placeholder="ابحث داخل غريب هذا الجزء..." class="w-full sm:w-64 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    ${objectives.length ? `
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        ${objectives.map(o => `
+                            <div class="p-3.5 rounded-xl bg-brand-50/60 dark:bg-night-soft border border-brand-100 dark:border-night-border">
+                                <span class="text-xs font-extrabold text-brand-700 dark:text-brand-200 block mb-1">مقصد ${o.surah}</span>
+                                <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">${o.text}</p>
                             </div>
-                            <div id="rare-words-list" class="grid sm:grid-cols-2 gap-2 max-h-96 overflow-y-auto pr-0.5">
-                                ${rareWords.map(w => `
-                                    <div data-word="${(w.word + ' ' + w.meaning).toLowerCase()}" class="p-2.5 rounded-xl bg-slate-50 dark:bg-night-soft border border-slate-100 dark:border-night-border text-xs leading-relaxed">
-                                        <strong class="text-skysoft-600 dark:text-skysoft-100">${w.word}:</strong> ${w.meaning}
+                        `).join('')}
+                    </div>` : ''}
+
+                    <!-- خلاصة التفسير الميسر -->
+                    <div>
+                        <h4 class="font-extrabold text-sm text-slate-900 dark:text-white mb-2">
+                            ${d.tafsirSections ? 'المقاطع الموضوعية للتفسير الميسر' : 'خلاصة التفسير الميسر (مجمع الملك فهد وتفسير السعدي)'}
+                        </h4>
+                        ${d.tafsirSections ? `
+                            <div class="space-y-2">
+                                ${d.tafsirSections.map(sec => `
+                                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-night-soft border border-slate-100 dark:border-night-border">
+                                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                                            <span class="px-2 py-0.5 rounded-lg bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-200 text-[11px] font-extrabold">${sec.range}</span>
+                                            <strong class="text-xs sm:text-sm text-slate-900 dark:text-white">${sec.topic}</strong>
+                                        </div>
+                                        <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${sec.summary}</p>
                                     </div>
                                 `).join('')}
                             </div>
-                        </div>
-                    </div>` : ''}
-
-                    <!-- تبويب 2: الخُلق والخاطرة -->
-                    ${activeTab === 'ethics' ? `
-                    <div class="space-y-4 pt-1 fade-in">
-                        ${eth ? `
-                        <div class="bg-gradient-to-br from-goldsoft-50/90 via-white to-brand-50/60 dark:from-night-soft dark:via-night-card dark:to-night-soft rounded-2xl border ${ethDone ? 'border-brand-400 dark:border-brand-600' : 'border-goldsoft-200 dark:border-goldsoft-600/40'} p-4 sm:p-5 space-y-3.5">
-                            <div class="flex flex-wrap items-start justify-between gap-2">
-                                <div>
-                                    <span class="text-xs font-extrabold text-goldsoft-600 dark:text-goldsoft-400">✦ خُلُق الليلة ${d.nightNumber} — من «التبيان» للنووي</span>
-                                    <h4 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white mt-0.5">${eth.title}</h4>
-                                </div>
-                                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/80 dark:bg-night-card text-slate-600 dark:text-slate-300 border border-goldsoft-200/80 dark:border-night-border">${eth.source}</span>
-                            </div>
-                            <blockquote class="font-quran p-3.5 rounded-xl bg-white/90 dark:bg-night-card border-r-4 border-brand-500 text-slate-800 dark:text-slate-100 text-base sm:text-lg leading-loose">${eth.quote}</blockquote>
-                            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${eth.meaning}</p>
-                            <div class="grid sm:grid-cols-2 gap-2.5 text-xs">
-                                <div class="p-3 rounded-xl bg-white/85 dark:bg-night-card border border-brand-100 dark:border-night-border">
-                                    <strong class="block text-brand-700 dark:text-brand-200 mb-1">كيف ينتهجه الإمام في المحراب؟</strong>
-                                    <p class="text-slate-700 dark:text-slate-300 leading-relaxed">${eth.practiceMihrab}</p>
-                                </div>
-                                <div class="p-3 rounded-xl bg-white/85 dark:bg-night-card border border-skysoft-100 dark:border-night-border">
-                                    <strong class="block text-skysoft-600 dark:text-skysoft-100 mb-1">في يومك ومع الناس:</strong>
-                                    <p class="text-slate-700 dark:text-slate-300 leading-relaxed">${eth.practiceLife}</p>
-                                </div>
-                            </div>
-                            <button onclick="toggleNightEthic(${d.nightNumber})" class="w-full py-2.5 rounded-xl font-extrabold text-xs transition-colors ${ethDone ? 'bg-brand-100 text-brand-800 dark:bg-brand-900/40 dark:text-brand-200 border border-brand-300 dark:border-brand-700' : 'bg-goldsoft-600 hover:bg-goldsoft-500 text-white shadow-sm'}">
-                                ${ethDone ? 'جاهدتُ نفسي على هذا الخُلق اليوم ✓ (تقبّل الله منك)' : 'تحديد: جاهدتُ نفسي على هذا الخُلق اليوم ✓'}
-                            </button>
-                        </div>` : ''}
-
-                        ${hasKhutbah ? `
-                        <div class="rounded-2xl border border-slate-200/80 dark:border-night-border p-4 sm:p-5 space-y-3 bg-slate-50/40 dark:bg-night-soft/40">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                                <div>
-                                    <span class="text-xs font-bold text-brand-600 dark:text-brand-200">خاطرة التراويح الجاهزة</span>
-                                    <h4 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white">${d.khutbah.title}</h4>
-                                </div>
-                                <div class="flex flex-wrap items-center gap-1.5">
-                                    <button onclick="setKhutbahMode('short')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.khutbahMode === 'short' ? 'bg-brand-600 text-white' : 'bg-white dark:bg-night-card border border-slate-200 dark:border-night-border'}">خاطفة</button>
-                                    <button onclick="setKhutbahMode('full')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.khutbahMode === 'full' ? 'bg-brand-600 text-white' : 'bg-white dark:bg-night-card border border-slate-200 dark:border-night-border'}">كاملة</button>
-                                    <button onclick="openDeliveryModal(${d.nightNumber})" class="px-3 py-1.5 rounded-xl bg-skysoft-600 hover:bg-skysoft-500 text-white text-xs font-bold">وضع الإلقاء ◀</button>
-                                </div>
-                            </div>
-                            <p class="font-quran p-4 rounded-xl bg-brand-50 dark:bg-brand-900/20 text-brand-800 dark:text-brand-200 font-bold text-center text-lg sm:text-xl leading-loose">${d.khutbah.ayah}</p>
-                            <ul class="list-disc list-inside space-y-1.5 text-sm text-slate-700 dark:text-slate-300">
-                                ${points.map(p => `<li>${p}</li>`).join('')}
+                        ` : `
+                            <ul class="list-disc list-inside space-y-1.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                                ${(d.tafsirPoints || []).map(p => `<li>${p}</li>`).join('')}
                             </ul>
-                            <p class="text-xs font-bold text-goldsoft-600 dark:text-goldsoft-400">الخاتمة: ${d.khutbah.dua}</p>
-                            <textarea onchange="saveCustomKhutbah(${d.nightNumber}, this.value)" rows="2" placeholder="أضف تعديلك أو نقطتك الخاصة على خاطرة هذه الليلة..." class="w-full p-3 rounded-xl border border-slate-200 dark:border-night-border bg-white dark:bg-night-card text-xs">${customKhutbah}</textarea>
-                        </div>` : ''}
-                    </div>` : ''}
+                        `}
+                    </div>
 
-                    <!-- تبويب 3: أسباب النزول والتدبر -->
-                    ${activeTab === 'asbab' ? `
-                    <div class="grid sm:grid-cols-2 gap-4 pt-1 fade-in">
+                    <!-- غريب الكلمات مع بحث سريع -->
+                    <div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                            <h4 class="font-extrabold text-sm text-slate-900 dark:text-white">غريب الألفاظ (${rareWords.length} كلمة — زاد الحفاظ)</h4>
+                            <input oninput="filterRareWords(this.value)" type="text" placeholder="ابحث سريعاً داخل غريب هذا الجزء..." class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft text-xs sm:w-64 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        </div>
+                        <div id="rare-words-list" class="grid sm:grid-cols-2 gap-2 max-h-96 overflow-y-auto pr-0.5">
+                            ${rareWords.map(w => `
+                                <div data-word="${(w.word + ' ' + w.meaning).toLowerCase()}" class="p-2.5 rounded-xl bg-slate-50 dark:bg-night-soft border border-slate-100 dark:border-night-border text-xs leading-relaxed">
+                                    <strong class="text-skysoft-600 dark:text-skysoft-100">${w.word}:</strong> ${w.meaning}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- أسباب النزول الصحيحة ومواطن التدبر -->
+                    <div class="grid sm:grid-cols-2 gap-4">
                         <div class="space-y-2">
                             <h4 class="font-extrabold text-sm text-slate-900 dark:text-white">أسباب النزول الصحيحة والحسنة</h4>
                             ${asbab.length ? asbab.map(a => `
@@ -2536,55 +2375,86 @@
                                 `).join('')}
                             </ul>
                         </div>
-                    </div>` : ''}
-
-                    <!-- تبويب 4: المسابقة وتنبيهاتي -->
-                    ${activeTab === 'quiz' ? `
-                    <div class="space-y-4 pt-1 fade-in">
-                        <!-- تنبيهات دفتر التثبيت الخاصة بهذه الليلة -->
-                        <div class="bg-goldsoft-50/80 dark:bg-night-soft border border-goldsoft-200 dark:border-goldsoft-600/40 rounded-2xl p-4 space-y-3">
-                            <div class="flex items-center justify-between gap-2">
-                                <h4 class="font-extrabold text-sm text-goldsoft-600 dark:text-goldsoft-400">تنبيهاتك الخاصة لليلة ${d.nightNumber} (من دفتر التثبيت)</h4>
-                                <span class="text-xs font-bold text-slate-500">${nightAlerts.length} تنبيه</span>
-                            </div>
-                            ${nightAlerts.length > 0 ? `
-                                <div class="space-y-1.5">
-                                    ${nightAlerts.map(a => `<div class="p-2.5 rounded-xl bg-white/90 dark:bg-night-card text-xs"><strong>${a.surah}:</strong> ${a.hint}</div>`).join('')}
-                                </div>
-                            ` : '<p class="text-xs text-slate-500 dark:text-slate-400">لا توجد مواضع متفلتة مسجلة لهذا الجزء حتى الآن.</p>'}
-                            <div class="flex flex-col sm:flex-row gap-2 pt-1">
-                                <input id="quick-ret-surah" type="text" placeholder="السورة والآية" class="px-3 py-2 rounded-xl border border-goldsoft-200 dark:border-night-border bg-white dark:bg-night-card text-xs sm:w-40">
-                                <input id="quick-ret-hint" type="text" placeholder="أضف تنبيهاً سريعاً لهذا الجزء..." class="flex-1 px-3 py-2 rounded-xl border border-goldsoft-200 dark:border-night-border bg-white dark:bg-night-card text-xs">
-                                <button onclick="addQuickNightAlert(${d.nightNumber})" class="px-4 py-2 rounded-xl bg-goldsoft-600 hover:bg-goldsoft-500 text-white text-xs font-bold">إضافة +</button>
-                            </div>
-                        </div>
-
-                        <!-- بنك مسابقة الليلة -->
-                        ${quiz.length ? `
-                        <div class="space-y-3">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <h4 class="font-extrabold text-base text-slate-900 dark:text-white">بنك مسابقة الليلة ${d.nightNumber}</h4>
-                                <div class="flex gap-2">
-                                    <button onclick="copyNightQuiz(${d.nightNumber})" class="px-3 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 dark:bg-brand-900/30 text-brand-700 dark:text-brand-200 text-xs font-bold border border-brand-200 dark:border-brand-700/50">نسخ للمشاركة</button>
-                                    <button onclick="printNightQuiz(${d.nightNumber})" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-night-soft text-slate-700 dark:text-slate-200 text-xs font-bold">طباعة</button>
-                                </div>
-                            </div>
-                            <div class="space-y-2.5">
-                                ${quiz.map((q, idx) => `
-                                    <div class="p-3.5 rounded-xl border border-slate-200/70 dark:border-night-border bg-slate-50/50 dark:bg-night-soft/50">
-                                        <div class="flex items-center justify-between gap-2 mb-1">
-                                            <span class="px-2 py-0.5 rounded-lg bg-skysoft-100 dark:bg-skysoft-600/20 text-skysoft-600 dark:text-skysoft-100 text-[11px] font-bold">سؤال ${q.level}</span>
-                                            <span class="text-[11px] text-slate-400">${q.ref}</span>
-                                        </div>
-                                        <p class="font-bold text-sm text-slate-900 dark:text-white mb-2">${q.q}</p>
-                                        <button onclick="document.getElementById('ans_${d.nightNumber}_${idx}').classList.toggle('hidden')" class="text-xs font-bold text-brand-600 dark:text-brand-200 hover:underline">إظهار / إخفاء الإجابة النموذجية</button>
-                                        <p id="ans_${d.nightNumber}_${idx}" class="hidden mt-2 p-2.5 rounded-lg bg-brand-50 dark:bg-brand-900/30 text-brand-800 dark:text-brand-200 text-xs font-bold">${q.a}</p>
-                                    </div>
-                                `).join('')}
-                            </div>
-                        </div>` : ''}
-                    </div>` : ''}
+                    </div>
                 </div>
+
+                <!-- خُلُق الليلة من التبيان في آداب حملة القرآن -->
+                ${IMAM_ETHICS_30[d.nightNumber] ? (() => {
+                    const eth = IMAM_ETHICS_30[d.nightNumber];
+                    const ethDone = !!(state.ethicsDone && state.ethicsDone[d.nightNumber]);
+                    return `
+                <div class="bg-gradient-to-br from-goldsoft-50/90 via-white to-brand-50/60 dark:from-night-card dark:via-night-card dark:to-night-soft rounded-2xl border ${ethDone ? 'border-brand-400 dark:border-brand-600' : 'border-goldsoft-200 dark:border-goldsoft-600/40'} p-5 space-y-3.5 shadow-sm">
+                    <div class="flex flex-wrap items-start justify-between gap-2">
+                        <div>
+                            <span class="inline-flex items-center gap-1 text-xs font-extrabold text-goldsoft-600 dark:text-goldsoft-400">✦ خُلُق الليلة ${d.nightNumber} — ينتهجه الإمام (من «التبيان» للنووي)</span>
+                            <h4 class="font-extrabold text-lg text-slate-900 dark:text-white mt-0.5">${eth.title}</h4>
+                        </div>
+                        <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/80 dark:bg-night-soft text-slate-600 dark:text-slate-300 border border-goldsoft-200/80 dark:border-night-border">${eth.source}</span>
+                    </div>
+                    <blockquote class="font-quran p-3.5 rounded-xl bg-white/90 dark:bg-night-soft border-r-4 border-brand-500 text-slate-800 dark:text-slate-100 text-base sm:text-lg leading-loose">${eth.quote}</blockquote>
+                    <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${eth.meaning}</p>
+                    <div class="grid sm:grid-cols-2 gap-2.5 text-xs">
+                        <div class="p-3 rounded-xl bg-white/85 dark:bg-night-soft border border-brand-100 dark:border-night-border">
+                            <strong class="block text-brand-700 dark:text-brand-200 mb-1">كيف ينتهجه الإمام في المحراب؟</strong>
+                            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">${eth.practiceMihrab}</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-white/85 dark:bg-night-soft border border-skysoft-100 dark:border-night-border">
+                            <strong class="block text-skysoft-600 dark:text-skysoft-100 mb-1">في يومك ومع الناس:</strong>
+                            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">${eth.practiceLife}</p>
+                        </div>
+                    </div>
+                    <button onclick="toggleNightEthic(${d.nightNumber})" class="w-full py-2.5 rounded-xl font-extrabold text-xs transition-colors ${ethDone ? 'bg-brand-100 text-brand-800 dark:bg-brand-900/40 dark:text-brand-200 border border-brand-300 dark:border-brand-700' : 'bg-goldsoft-600 hover:bg-goldsoft-500 text-white shadow-sm'}">
+                        ${ethDone ? 'جاهدتُ نفسي على هذا الخُلق اليوم ✓ (تقبّل الله منك)' : 'تحديد: جاهدتُ نفسي على هذا الخُلق اليوم ✓'}
+                    </button>
+                </div>`;
+                })() : ''}
+
+                <!-- خاطرة التراويح الجاهزة -->
+                ${hasKhutbah ? `
+                <div class="bg-white dark:bg-night-card rounded-2xl border border-slate-200/80 dark:border-night-border p-5 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="text-xs font-bold text-brand-600 dark:text-brand-200">خاطرة التراويح الجاهزة</span>
+                            <h4 class="font-extrabold text-lg text-slate-900 dark:text-white">${d.khutbah.title}</h4>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="setKhutbahMode('short')" class="px-3 py-1.5 rounded-xl text-xs font-bold ${state.khutbahMode === 'short' ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-night-soft'}">خاطفة (دقيقتان)</button>
+                            <button onclick="setKhutbahMode('full')" class="px-3 py-1.5 rounded-xl text-xs font-bold ${state.khutbahMode === 'full' ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-night-soft'}">كاملة (5 دقائق)</button>
+                            <button onclick="openDeliveryModal(${d.nightNumber})" class="px-3.5 py-1.5 rounded-xl bg-skysoft-600 hover:bg-skysoft-500 text-white text-xs font-bold">وضع الإلقاء السريع</button>
+                        </div>
+                    </div>
+                    <p class="font-quran p-4 rounded-xl bg-brand-50 dark:bg-brand-900/20 text-brand-800 dark:text-brand-200 font-bold text-center text-lg sm:text-xl leading-loose">${d.khutbah.ayah}</p>
+                    <ul class="list-disc list-inside space-y-1.5 text-sm text-slate-700 dark:text-slate-300">
+                        ${points.map(p => `<li>${p}</li>`).join('')}
+                    </ul>
+                    <p class="text-xs font-bold text-goldsoft-600 dark:text-goldsoft-400">الخاتمة: ${d.khutbah.dua}</p>
+                    <textarea onchange="saveCustomKhutbah(${d.nightNumber}, this.value)" rows="2" placeholder="أضف تعديلك أو نقطتك الخاصة على خاطرة هذه الليلة..." class="w-full p-3 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft text-xs">${customKhutbah}</textarea>
+                </div>` : ''}
+
+                <!-- بنك مسابقة الليلة -->
+                ${quiz.length ? `
+                <div class="bg-white dark:bg-night-card rounded-2xl border border-slate-200/80 dark:border-night-border p-5 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="font-extrabold text-lg text-slate-900 dark:text-white">بنك مسابقة الليلة ${d.nightNumber}</h4>
+                        <div class="flex gap-2">
+                            <button onclick="copyNightQuiz(${d.nightNumber})" class="px-3.5 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 dark:bg-brand-900/30 text-brand-700 dark:text-brand-200 text-xs font-bold border border-brand-200 dark:border-brand-700/50">نسخ جاهز للمشاركة</button>
+                            <button onclick="printNightQuiz(${d.nightNumber})" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-night-soft text-slate-700 dark:text-slate-200 text-xs font-bold">تجهيز للطباعة</button>
+                        </div>
+                    </div>
+                    <div class="space-y-2.5">
+                        ${quiz.map((q, idx) => `
+                            <div class="p-3.5 rounded-xl border border-slate-200/70 dark:border-night-border bg-slate-50/50 dark:bg-night-soft/50">
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <span class="px-2 py-0.5 rounded-lg bg-skysoft-100 dark:bg-skysoft-600/20 text-skysoft-600 dark:text-skysoft-100 text-[11px] font-bold">سؤال ${q.level}</span>
+                                    <span class="text-[11px] text-slate-400">${q.ref}</span>
+                                </div>
+                                <p class="font-bold text-sm text-slate-900 dark:text-white mb-2">${q.q}</p>
+                                <button onclick="document.getElementById('ans_${d.nightNumber}_${idx}').classList.toggle('hidden')" class="text-xs font-bold text-brand-600 dark:text-brand-200 hover:underline">إظهار / إخفاء الإجابة النموذجية</button>
+                                <p id="ans_${d.nightNumber}_${idx}" class="hidden mt-2 p-2.5 rounded-lg bg-brand-50 dark:bg-brand-900/30 text-brand-800 dark:text-brand-200 text-xs font-bold">${q.a}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>` : ''}
             </div>`;
         }
 
@@ -2600,7 +2470,7 @@
                     <div class="flex flex-wrap gap-2">
                         ${state.tahajjudSurahs.map((s, idx) => `
                             <span class="px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-800 dark:text-brand-200 text-xs font-bold flex items-center gap-2">
-                                ${s} <button onclick="removeTahajjudSurah(${idx})" class="text-slate-400 hover:text-rose-500">✕</button>
+                                ${s} <button aria-label="إغلاق" onclick="removeTahajjudSurah(${idx})" class="text-slate-400 hover:text-rose-500">✕</button>
                             </span>
                         `).join('')}
                     </div>
@@ -2945,7 +2815,6 @@
             document.getElementById('setting-nickname').value = state.nickname;
             document.getElementById('setting-days-left').value = state.daysLeftManual !== null && state.daysLeftManual !== undefined ? state.daysLeftManual : '';
             document.getElementById('setting-current-night').value = state.currentNight;
-            updatePhaseButtons();
             document.getElementById('settings-modal').classList.remove('hidden');
             document.getElementById('settings-modal').classList.add('flex');
         }
@@ -3205,13 +3074,13 @@
                             <tbody class="divide-y divide-slate-100 dark:divide-night-border">
                                 ${records.map(r => `
                                     <tr>
-                                        <td class="p-2.5 font-bold">${r.nickname || 'إمام مشارك'}</td>
-                                        <td class="p-2.5 text-slate-400">${(r.deviceId || 'محلي').slice(0, 10)}</td>
-                                        <td class="p-2.5">${r.lastSeen || r.lastActive || '—'}</td>
-                                        <td class="p-2.5 font-bold">${r.visitCount || 1}</td>
-                                        <td class="p-2.5 font-bold text-brand-600">${Math.round(((r.completedDaysCount || 0) / 50) * 100)}% (${r.completedDaysCount || 0})</td>
-                                        <td class="p-2.5">${r.academyReadCount || 0} / 17</td>
-                                        <td class="p-2.5 font-bold text-skysoft-600">${r.khatmaParts || 0}</td>
+                                        <td class="p-2.5 font-bold">${esc(r.nickname || 'إمام مشارك')}</td>
+                                        <td class="p-2.5 text-slate-400">${esc((r.deviceId || 'محلي').slice(0, 10))}</td>
+                                        <td class="p-2.5">${esc(r.lastSeen || r.lastActive || '—')}</td>
+                                        <td class="p-2.5 font-bold">${esc(Number(r.visitCount) || 1)}</td>
+                                        <td class="p-2.5 font-bold text-brand-600">${Math.round(((Number(r.completedDaysCount) || 0) / 50) * 100)}% (${Number(r.completedDaysCount) || 0})</td>
+                                        <td class="p-2.5">${Number(r.academyReadCount) || 0} / 17</td>
+                                        <td class="p-2.5 font-bold text-skysoft-600">${Number(r.khatmaParts) || 0}</td>
                                     </tr>
                                 `).join('')}
                             </tbody>
@@ -3249,10 +3118,10 @@
                             ${suggestionsList.length === 0 ? '<p class="text-xs text-slate-400">لا توجد مقترحات واردة حتى الآن.</p>' : suggestionsList.map(s => `
                                 <div class="p-3.5 rounded-xl border ${s.reviewed ? 'border-slate-100 dark:border-night-border opacity-60' : 'border-skysoft-200 bg-skysoft-50/40 dark:bg-night-soft'} flex items-start justify-between gap-3 text-xs">
                                     <div>
-                                        <div class="font-bold text-slate-900 dark:text-white">${s.nickname || 'إمام مشارك'} <span class="text-skysoft-600">(${s.type})</span> — <span class="text-slate-400">${s.date}</span></div>
-                                        <p class="mt-1 text-slate-600 dark:text-slate-300 leading-relaxed">${s.text}</p>
+                                        <div class="font-bold text-slate-900 dark:text-white">${esc(s.nickname || 'إمام مشارك')} <span class="text-skysoft-600">(${esc(s.type)})</span> — <span class="text-slate-400">${esc(s.date)}</span></div>
+                                        <p class="mt-1 text-slate-600 dark:text-slate-300 leading-relaxed">${esc(s.text)}</p>
                                     </div>
-                                    ${!s.reviewed ? `<button onclick="markSuggestionReviewed('${s.id}')" class="shrink-0 px-3 py-1.5 rounded-lg bg-brand-600 text-white font-bold">تمت المراجعة</button>` : '<span class="text-brand-600 font-bold">مقروء ✓</span>'}
+                                    ${!s.reviewed ? `<button data-id="${esc(s.id)}" onclick="markSuggestionReviewed(this.dataset.id)" class="shrink-0 px-3 py-1.5 rounded-lg bg-brand-600 text-white font-bold">تمت المراجعة</button>` : '<span class="text-brand-600 font-bold">مقروء ✓</span>'}
                                 </div>
                             `).join('')}
                         </div>
@@ -3266,11 +3135,9 @@
                         </div>
                         <button onclick="exportAdminReport()" class="w-full py-2.5 rounded-xl bg-skysoft-600 hover:bg-skysoft-500 text-white text-xs font-bold">تصدير تقرير الإحصاءات (JSON)</button>
                         <hr class="border-slate-100 dark:border-night-border">
-                        <h5 class="font-extrabold text-xs text-slate-900 dark:text-white">تغيير رمز المشرف</h5>
-                        <div class="flex gap-2">
-                            <input id="adm-new-pin" type="password" inputmode="numeric" placeholder="الرمز الجديد" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft text-xs">
-                            <button onclick="changeAdminPin()" class="px-4 py-2 rounded-xl bg-goldsoft-600 hover:bg-goldsoft-500 text-white text-xs font-bold">تحديث</button>
-                        </div>
+                        <h5 class="font-extrabold text-xs text-slate-900 dark:text-white">حساب المشرف</h5>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">كلمة المرور تُدار من Firebase Console (Authentication). لا يوجد رمز محفوظ داخل الصفحة.</p>
+                        <button onclick="adminSignOutUi()" class="px-4 py-2 rounded-xl bg-goldsoft-600 hover:bg-goldsoft-500 text-white text-xs font-bold">تسجيل خروج المشرف</button>
                     </div>
                 </div>
                 ` : ''}
@@ -3278,6 +3145,8 @@
             if (activeTab === 'videos') prefillAdminVideoForm(1);
         }
         function openAdminAuthModal() {
+            // إن كان المشرف مسجّلاً الدخول مسبقاً على هذا الجهاز نفتح اللوحة مباشرة
+            if (window.cloudBridge && window.cloudBridge.isAdmin && window.cloudBridge.isAdmin()) { openAdminModal(); return; }
             const inp = document.getElementById('admin-pin-input');
             if (inp) inp.value = '';
             document.getElementById('admin-auth-modal').classList.remove('hidden');
@@ -3287,14 +3156,30 @@
             document.getElementById('admin-auth-modal').classList.add('hidden');
             document.getElementById('admin-auth-modal').classList.remove('flex');
         }
-        function verifyAdminPin() {
-            const entered = (document.getElementById('admin-pin-input').value || '').trim();
-            if (entered === (state.adminPin || '1448')) {
-                closeAdminAuthModal();
-                openAdminModal();
-            } else {
-                showToast('رمز المشرف غير صحيح', 'warn');
+        async function verifyAdminLogin() {
+            const email = (document.getElementById('admin-email-input').value || '').trim();
+            const pass = document.getElementById('admin-pin-input').value || '';
+            if (!email || !pass) { showToast('أدخل البريد وكلمة المرور', 'warn'); return; }
+            if (!window.cloudBridge || !window.cloudBridge.adminSignIn) { showToast('الاتصال السحابي غير جاهز بعد، حاول بعد لحظات', 'warn'); return; }
+            const btn = document.getElementById('admin-login-btn');
+            if (btn) btn.disabled = true;
+            try {
+                const r = await window.cloudBridge.adminSignIn(email, pass);
+                if (r && r.ok) {
+                    document.getElementById('admin-pin-input').value = '';
+                    closeAdminAuthModal();
+                    openAdminModal();
+                } else {
+                    showToast((r && r.message) || 'تعذّر تسجيل الدخول', 'warn');
+                }
+            } finally {
+                if (btn) btn.disabled = false;
             }
+        }
+        async function adminSignOutUi() {
+            if (window.cloudBridge && window.cloudBridge.adminSignOut) await window.cloudBridge.adminSignOut();
+            closeAdminModal();
+            showToast('تم تسجيل خروج المشرف');
         }
         function openAdminModal() {
             renderAdminDashboard();
@@ -3349,15 +3234,6 @@
             if (window.cloudBridge) window.cloudBridge.markSuggestionReviewed(id);
             renderAdminDashboard();
             showToast('تم تحديد المقترح كمراجع');
-        }
-
-        function changeAdminPin() {
-            const np = (document.getElementById('adm-new-pin').value || '').trim();
-            if (np.length < 4) { showToast('يجب أن يكون الرمز 4 أرقام أو أحرف على الأقل', 'warn'); return; }
-            state.adminPin = np;
-            saveState();
-            document.getElementById('adm-new-pin').value = '';
-            showToast('تم تحديث رمز المشرف بنجاح');
         }
 
         /* ==========================================================================
@@ -3491,7 +3367,7 @@
          ========================================================================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getAuth, signInAnonymously, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
         import { getDatabase, ref, set, update, get, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
         const firebaseConfig = {
@@ -3508,15 +3384,24 @@
         let db = null;
         let auth = null;
         let cloudUser = null;
+        let adminActive = false;
+        let adminUnsubs = [];
+
+        // السماح فقط بمعرّف يوتيوب صحيح (11 حرفاً) ونص مُنقّى — حماية من روابط/وسوم حقنتها جهة خارجية
+        const YT_ID = /^[A-Za-z0-9_-]{11}$/;
+        const cleanText = (v, max) => String(v === undefined || v === null ? '' : v).replace(/[<>"'`&]/g, '').slice(0, max || 200);
 
         async function initSilentCloud() {
             try {
-                const app = initializeApp(firebaseConfig);
-                auth = getAuth(app);
-                db = getDatabase(app);
-
-                const cred = await signInAnonymously(auth);
-                cloudUser = cred.user;
+                if (!auth) {
+                    const app = initializeApp(firebaseConfig);
+                    auth = getAuth(app);
+                    db = getDatabase(app);
+                }
+                // لو كان هناك حساب مشرف محفوظ على الجهاز لا نستبدله بحساب مجهول
+                if (auth.authStateReady) await auth.authStateReady();
+                if (!auth.currentUser) await signInAnonymously(auth);
+                cloudUser = auth.currentUser;
                 if (!cloudUser) return;
 
                 cloudConnected = true;
@@ -3534,8 +3419,16 @@
                     if (data && typeof data === 'object') {
                         let changed = false;
                         Object.values(data).forEach(item => {
-                            if (item && item.dayNumber && item.youtubeId) {
-                                state.videoOverrides[item.dayNumber] = item;
+                            const day = item && Number(item.dayNumber);
+                            if (item && Number.isInteger(day) && day >= 1 && day <= 50 && YT_ID.test(String(item.youtubeId || ''))) {
+                                state.videoOverrides[day] = {
+                                    dayNumber: day,
+                                    youtubeId: item.youtubeId,
+                                    title: cleanText(item.title, 200),
+                                    speaker: cleanText(item.speaker, 100),
+                                    duration: cleanText(item.duration, 20),
+                                    track: cleanText(item.track, 100)
+                                };
                                 changed = true;
                             }
                         });
@@ -3550,44 +3443,113 @@
                 onValue(ref(db, 'circleStats'), (snap) => {
                     const d = snap.val();
                     if (d && typeof d === 'object') {
-                        state.circleStats.totalParts = Math.max(state.circleStats.totalParts, d.totalParts || 0);
-                        state.circleStats.totalKhatmas = Math.max(state.circleStats.totalKhatmas, d.totalKhatmas || 0);
-                        state.circleStats.totalDuas = Math.max(state.circleStats.totalDuas, d.totalDuas || 0);
+                        state.circleStats.totalParts = Math.max(state.circleStats.totalParts, Number(d.totalParts) || 0);
+                        state.circleStats.totalKhatmas = Math.max(state.circleStats.totalKhatmas, Number(d.totalKhatmas) || 0);
+                        state.circleStats.totalDuas = Math.max(state.circleStats.totalDuas, Number(d.totalDuas) || 0);
                         saveState();
                         if (state.page === 'awrad') renderApp();
                     }
                 }, () => {});
 
-                // 4. الاستماع الحي لبيانات التتبع الصامت (telemetry)
-                onValue(ref(db, 'telemetry'), (snap) => {
-                    const data = snap.val();
-                    if (data && typeof data === 'object') {
-                        const list = Object.values(data);
-                        list.sort((a, b) => (b.lastActiveTs || 0) - (a.lastActiveTs || 0));
-                        cloudTelemetryList = list;
-                        if (!document.getElementById('admin-modal')?.classList.contains('hidden')) {
-                            renderAdminDashboard();
-                        }
-                    }
-                }, () => {});
-
-                // 5. الاستماع الحي لصندوق مقترحات الأئمة (suggestions)
-                onValue(ref(db, 'suggestions'), (snap) => {
-                    const data = snap.val();
-                    if (data && typeof data === 'object') {
-                        const list = Object.values(data);
-                        list.sort((a, b) => (b.createdAtTs || 0) - (a.createdAtTs || 0));
-                        cloudSuggestionsList = list;
-                        if (!document.getElementById('admin-modal')?.classList.contains('hidden')) {
-                            renderAdminDashboard();
-                        }
-                    }
-                }, () => {});
-
+                // 4. إن كان على الجهاز حساب مشرف سابق: نفعّل مراقبة لوحة الإشراف بعد التأكد من الصلاحية
+                if (!cloudUser.isAnonymous) {
+                    const ok = await verifyAdminAccess();
+                    if (ok) attachAdminListeners();
+                }
             } catch (e) {
                 cloudConnected = false;
                 updateAdminStatusBadge();
             }
+        }
+
+        // لا يُعتبر المستخدم مشرفاً إلا إذا سمحت قواعد Firebase له بقراءة telemetry
+        async function verifyAdminAccess() {
+            try {
+                await get(ref(db, 'telemetry'));
+                adminActive = true;
+                return true;
+            } catch (e) {
+                adminActive = false;
+                return false;
+            }
+        }
+
+        function attachAdminListeners() {
+            detachAdminListeners();
+            // الاستماع الحي لبيانات التتبع الصامت (telemetry)
+            adminUnsubs.push(onValue(ref(db, 'telemetry'), (snap) => {
+                const data = snap.val();
+                if (data && typeof data === 'object') {
+                    const list = Object.values(data);
+                    list.sort((a, b) => (b.lastActiveTs || 0) - (a.lastActiveTs || 0));
+                    cloudTelemetryList = list;
+                    if (!document.getElementById('admin-modal')?.classList.contains('hidden')) {
+                        renderAdminDashboard();
+                    }
+                }
+            }, () => {}));
+            // الاستماع الحي لصندوق مقترحات الأئمة (suggestions)
+            adminUnsubs.push(onValue(ref(db, 'suggestions'), (snap) => {
+                const data = snap.val();
+                if (data && typeof data === 'object') {
+                    const list = Object.values(data);
+                    list.sort((a, b) => (b.createdAtTs || 0) - (a.createdAtTs || 0));
+                    cloudSuggestionsList = list;
+                    if (!document.getElementById('admin-modal')?.classList.contains('hidden')) {
+                        renderAdminDashboard();
+                    }
+                }
+            }, () => {}));
+        }
+
+        function detachAdminListeners() {
+            adminUnsubs.forEach(fn => { try { fn(); } catch (e) {} });
+            adminUnsubs = [];
+        }
+
+        const AUTH_MESSAGES = {
+            'auth/invalid-credential': 'البريد أو كلمة المرور غير صحيحة',
+            'auth/wrong-password': 'البريد أو كلمة المرور غير صحيحة',
+            'auth/user-not-found': 'البريد أو كلمة المرور غير صحيحة',
+            'auth/invalid-email': 'صيغة البريد الإلكتروني غير صحيحة',
+            'auth/too-many-requests': 'محاولات كثيرة، انتظر قليلاً ثم أعد المحاولة',
+            'auth/network-request-failed': 'تعذّر الاتصال بالإنترنت'
+        };
+
+        async function adminSignIn(email, password) {
+            try {
+                if (!auth) await initSilentCloud();
+                if (!auth) return { ok: false, message: 'تعذّر الاتصال بالخدمة السحابية' };
+                const cred = await signInWithEmailAndPassword(auth, email, password);
+                cloudUser = cred.user;
+                cloudConnected = true;
+                if (!(await verifyAdminAccess())) {
+                    // حساب صحيح لكنه ليس المشرف المعتمد في القواعد
+                    await signOut(auth);
+                    await signInAnonymously(auth);
+                    cloudUser = auth.currentUser;
+                    return { ok: false, message: 'هذا الحساب ليس مشرفاً معتمداً' };
+                }
+                attachAdminListeners();
+                updateAdminStatusBadge();
+                return { ok: true };
+            } catch (e) {
+                return { ok: false, message: AUTH_MESSAGES[e && e.code] || 'تعذّر تسجيل الدخول' };
+            }
+        }
+
+        async function adminSignOut() {
+            detachAdminListeners();
+            adminActive = false;
+            cloudTelemetryList = [];
+            cloudSuggestionsList = [];
+            try {
+                if (auth) {
+                    await signOut(auth);
+                    await signInAnonymously(auth);
+                    cloudUser = auth.currentUser;
+                }
+            } catch (e) {}
         }
 
         async function pushTelemetry(payload) {
@@ -3634,7 +3596,7 @@
         }
 
         async function refreshAll() {
-            if (!cloudUser || !db) return;
+            if (!cloudUser || !db || !adminActive) return;
             try {
                 const [telSnap, sugSnap] = await Promise.all([
                     get(ref(db, 'telemetry')),
@@ -3661,10 +3623,21 @@
             markSuggestionReviewed,
             saveVideoOverride,
             incrementCircle,
-            refreshAll
+            refreshAll,
+            adminSignIn,
+            adminSignOut,
+            isAdmin: () => adminActive
         };
 
         initSilentCloud();
+    </script>
+    <script>
+        // تسجيل الـ Service Worker ليعمل الموقع بدون إنترنت ويمكن تثبيته كتطبيق
+        if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('./sw.js').catch(function () {});
+            });
+        }
     </script>
 </body>
 </html>
