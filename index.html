@@ -86,7 +86,7 @@
 
     <!-- الشريط العلوي الذكي -->
     <header class="sticky top-0 z-40 bg-white/90 dark:bg-night-card/90 backdrop-blur-md border-b border-slate-200/80 dark:border-night-border transition-colors duration-300">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 sm:py-0 min-h-[4rem] sm:h-16 flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-2 gap-y-2">
             <!-- الشعار والوصف -->
             <div class="flex items-center gap-2.5 shrink-0 cursor-pointer" onclick="navigateTo('home')">
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-skysoft-600 flex items-center justify-center text-white shadow-sm shadow-brand-600/20">
@@ -101,12 +101,12 @@
             </div>
 
             <!-- مفتاح التبديل بين المرحلتين -->
-            <div class="flex items-center bg-slate-100 dark:bg-night-soft p-1 rounded-xl border border-slate-200/70 dark:border-night-border">
-                <button id="btn-phase-pre" onclick="setPhase('pre_ramadan')" class="px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 flex items-center gap-1.5">
+            <div class="flex items-center bg-slate-100 dark:bg-night-soft p-1 rounded-xl border border-slate-200/70 dark:border-night-border order-last w-full sm:order-none sm:w-auto">
+                <button id="btn-phase-pre" onclick="setPhase('pre_ramadan')" class="flex-1 justify-center sm:flex-none px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 flex items-center gap-1.5">
                     <span class="w-2 h-2 rounded-full bg-brand-500 hidden sm:inline-block"></span>
                     <span>الاستعداد</span>
                 </button>
-                <button id="btn-phase-ramadan" onclick="setPhase('ramadan')" class="px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 flex items-center gap-1.5">
+                <button id="btn-phase-ramadan" onclick="setPhase('ramadan')" class="flex-1 justify-center sm:flex-none px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 flex items-center gap-1.5">
                     <span class="w-2 h-2 rounded-full bg-goldsoft-500 hidden sm:inline-block"></span>
                     <span>رمضان</span>
                 </button>
@@ -1462,8 +1462,8 @@
             if (!pre || !ram) return;
             const activeCls = 'bg-white dark:bg-night-card text-brand-700 dark:text-brand-200 shadow-sm';
             const idleCls = 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200';
-            pre.className = `px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 flex items-center gap-1.5 ${state.phase === 'pre_ramadan' ? activeCls : idleCls}`;
-            ram.className = `px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 flex items-center gap-1.5 ${state.phase === 'ramadan' ? activeCls : idleCls}`;
+            pre.className = `flex-1 justify-center sm:flex-none px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 flex items-center gap-1.5 ${state.phase === 'pre_ramadan' ? activeCls : idleCls}`;
+            ram.className = `flex-1 justify-center sm:flex-none px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 flex items-center gap-1.5 ${state.phase === 'ramadan' ? activeCls : idleCls}`;
         }
 
         function navigateTo(page) {
@@ -1725,7 +1725,7 @@
                                 <button onclick="setPlan50Filter('${k}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${state.plan50Filter === k ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-night-soft text-slate-600 dark:text-slate-300'}">${lbl}</button>
                             `).join('')}
                         </div>
-                        <select onchange="setPlan50PhaseFilter(this.value)" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft text-xs font-bold">
+                        <select onchange="setPlan50PhaseFilter(this.value)" class="max-w-full min-w-0 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft text-xs font-bold">
                             <option value="all" ${state.plan50PhaseFilter === 'all' ? 'selected' : ''}>جميع المراحل الخمس</option>
                             ${PLAN_50_PHASES.map(p => `<option value="${p.id}" ${Number(state.plan50PhaseFilter) === p.id ? 'selected' : ''}>${p.title}</option>`).join('')}
                         </select>
