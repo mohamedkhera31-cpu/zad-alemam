@@ -34,7 +34,7 @@
                 <!-- شريط الليلة الحالية -->
                 <div class="bg-white dark:bg-night-card rounded-2xl border border-slate-200/80 dark:border-night-border p-3 flex items-center justify-between gap-2">
                     <button onclick="selectNight(${Math.max(1, n - 1)})" ${n <= 1 ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-night-soft text-xs font-bold text-slate-700 dark:text-slate-200 disabled:opacity-40">السابقة</button>
-                    <span class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white text-center">الليلة ${n} من ${total}${n === cur ? ' <span class="text-brand-700 dark:text-brand-200">· ليلة اليوم</span>' : ''}</span>
+                    <span class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white text-center">الليلة ${n} من ${total}${n === cur ? (' <span class="text-brand-700 dark:text-brand-200">· ' + (getSeasonStatus().state === 'after' ? 'آخر ليلة' : 'ليلة اليوم') + '</span>') : ''}</span>
                     <button onclick="selectNight(${Math.min(total, n + 1)})" ${n >= total ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold disabled:opacity-40">التالية</button>
                 </div>
                 ${n !== cur ? `<div class="flex flex-wrap items-center justify-between gap-2 bg-goldsoft-50 dark:bg-night-card border border-goldsoft-200 dark:border-goldsoft-600/30 rounded-2xl p-3">
@@ -506,7 +506,9 @@
             showToast(state.ethicsDone[n] ? 'بارك الله فيك! ثبّتك الله على هذا الخُلق الكريم' : 'تم إلغاء التحديد');
         }
         function markMihrabNightDone(n) {
-            state.mihrabKhatma.completedNights = Math.max(state.mihrabKhatma.completedNights, n);
+            // الضغط المتكرر على ليلة سُجّلت (أو أقدم منها) لا يزيد عدّاد الحلقة مرة أخرى
+            if (n <= state.mihrabKhatma.completedNights) { showToast('هذه الليلة مسجَّلة من قبل، تقبّل الله منك'); return; }
+            state.mihrabKhatma.completedNights = n;
             state.circleStats.totalParts += 1;
             saveState();
             if (window.cloudBridge) window.cloudBridge.incrementCircle({ totalParts: 1 });

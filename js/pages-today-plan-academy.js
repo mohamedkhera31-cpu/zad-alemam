@@ -24,7 +24,7 @@
 
             // مهمة إضافية مرتبطة بنشاط فعلي: ختمتك في رمضان، أو درس يوم الخطة النشط قبله
             if (isRamadan) tasks.push({ id: 't5', go: 'awrad', label: 'ختمتك: سجّل جزءاً من تلاوتك اليوم' });
-            else if (currentPlanDay && getPlanStatus().state === 'during') tasks.push({ id: 't5', go: 'plan50', label: `شاهد درس اليوم ${currentPlanDay.dayNumber} من خطة التأهيل` });
+            else if (currentPlanDay && getPlanStatus().state === 'during') tasks.push({ id: 't5', go: 'plan50', label: currentPlanDay.video ? `شاهد درس اليوم ${currentPlanDay.dayNumber} من خطة التأهيل` : (currentPlanDay.cardId ? `اقرأ بطاقة اليوم ${currentPlanDay.dayNumber} من خطة التأهيل` : `أتمّ مهمة اليوم ${currentPlanDay.dayNumber} من خطة التأهيل`) });
 
             const phaseTasks = getTodayTasksDone();
 
@@ -58,7 +58,7 @@
                 <div class="bg-gradient-to-l from-brand-700 via-brand-600 to-skysoft-600 rounded-3xl p-5 sm:p-7 text-white shadow-md">
                     <div class="flex flex-wrap items-center gap-2 mb-2">
                         <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-sm font-bold">
-                            ${isRamadan ? `رمضان — الليلة ${curNight}` : formatArabicDaysLeft(getEffectiveDaysLeft())}
+                            ${isRamadan ? (getSeasonStatus().state === 'after' ? 'انتهى رمضان — تقبّل الله منا ومنكم' : `رمضان — الليلة ${curNight}`) : formatArabicDaysLeft(getEffectiveDaysLeft())}
                         </span>
                         <span class="text-sm text-white/85">حيّاك الله، ${esc(state.nickname)}</span>
                     </div>
@@ -78,7 +78,7 @@
                     <ol class="mt-3 space-y-2 text-sm text-slate-700 dark:text-slate-200">
                         <li class="flex gap-2.5"><span class="shrink-0 w-6 h-6 rounded-full bg-brand-600 text-white text-sm font-extrabold flex items-center justify-center">1</span><span>اضغط <strong>الزر الكبير</strong> في بطاقة «اليوم» أعلاه لتبدأ مهمة اليوم.</span></li>
                         <li class="flex gap-2.5"><span class="shrink-0 w-6 h-6 rounded-full bg-brand-600 text-white text-sm font-extrabold flex items-center justify-center">2</span><span>علّم <strong>مهامك اليومية</strong> في الأسفل كلما أنجزتها.</span></li>
-                        <li class="flex gap-2.5"><span class="shrink-0 w-6 h-6 rounded-full bg-brand-600 text-white text-sm font-extrabold flex items-center justify-center">3</span><span>تنقّل بين الأقسام من <strong>الشريط السفلي</strong>، وتبدأ ليالي رمضان تلقائياً مع دخول الشهر.</span></li>
+                        <li class="flex gap-2.5"><span class="shrink-0 w-6 h-6 rounded-full bg-brand-600 text-white text-sm font-extrabold flex items-center justify-center">3</span><span>تنقّل بين الأقسام من <strong>الشريط السفلي</strong>${isRamadan ? '، وافتح «رمضان» لتحضير ليلتك.' : '، وتبدأ ليالي رمضان تلقائياً مع دخول الشهر.'}</span></li>
                     </ol>
                 </div>` : `<div><button onclick="showHomeGuide()" class="min-h-[44px] px-1 text-sm font-bold text-brand-700 dark:text-brand-200 hover:underline">؟ كيف أستخدم التطبيق</button></div>`}
 

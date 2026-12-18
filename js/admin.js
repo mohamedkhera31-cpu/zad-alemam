@@ -166,28 +166,28 @@
                         <span class="text-[11px] px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-200 font-bold">الأوراد السرية ونصوص دفتر التثبيت محجوبة تماماً للخصوصية</span>
                     </div>
                     <div class="overflow-x-auto">
-                        <table class="w-full text-right text-xs">
+                        <table role="table" class="rtable w-full text-right text-xs">
                             <thead class="bg-slate-100 dark:bg-night-soft">
-                                <tr>
-                                    <th class="p-2.5">الكنية</th>
-                                    <th class="p-2.5">رمز الجهاز</th>
-                                    <th class="p-2.5">آخر نشاط</th>
-                                    <th class="p-2.5">الزيارات</th>
-                                    <th class="p-2.5">خطة الـ 50</th>
-                                    <th class="p-2.5">الأكاديمية</th>
-                                    <th class="p-2.5">أجزاء الختمة</th>
+                                <tr role="row">
+                                    <th role="columnheader" class="p-2.5">الكنية</th>
+                                    <th role="columnheader" class="p-2.5">رمز الجهاز</th>
+                                    <th role="columnheader" class="p-2.5">آخر نشاط</th>
+                                    <th role="columnheader" class="p-2.5">الزيارات</th>
+                                    <th role="columnheader" class="p-2.5">خطة الـ 50</th>
+                                    <th role="columnheader" class="p-2.5">الأكاديمية</th>
+                                    <th role="columnheader" class="p-2.5">أجزاء الختمة</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-100 dark:divide-night-border">
                                 ${records.map(r => `
-                                    <tr>
-                                        <td class="p-2.5 font-bold">${esc(r.nickname || 'إمام مشارك')}</td>
-                                        <td class="p-2.5 text-slate-400">${esc((r.deviceId || 'محلي').slice(0, 10))}</td>
-                                        <td class="p-2.5">${esc(r.lastSeen || r.lastActive || '—')}</td>
-                                        <td class="p-2.5 font-bold">${esc(Number(r.visitCount) || 1)}</td>
-                                        <td class="p-2.5 font-bold text-brand-600">${Math.round(((Number(r.completedDaysCount) || 0) / 50) * 100)}% (${Number(r.completedDaysCount) || 0})</td>
-                                        <td class="p-2.5">${Number(r.academyReadCount) || 0} / 17</td>
-                                        <td class="p-2.5 font-bold text-skysoft-600">${Number(r.khatmaParts) || 0}</td>
+                                    <tr role="row">
+                                        <td role="cell" data-label="الكنية" class="p-2.5 font-bold">${esc(r.nickname || 'إمام مشارك')}</td>
+                                        <td role="cell" data-label="رمز الجهاز" class="p-2.5 text-slate-400">${esc((r.deviceId || 'محلي').slice(0, 10))}</td>
+                                        <td role="cell" data-label="آخر نشاط" class="p-2.5">${esc(r.lastSeen || r.lastActive || '—')}</td>
+                                        <td role="cell" data-label="الزيارات" class="p-2.5 font-bold">${esc(Number(r.visitCount) || 1)}</td>
+                                        <td role="cell" data-label="خطة الـ 50" class="p-2.5 font-bold text-brand-600">${Math.round(((Number(r.completedDaysCount) || 0) / 50) * 100)}% (${Number(r.completedDaysCount) || 0})</td>
+                                        <td role="cell" data-label="الأكاديمية" class="p-2.5">${Number(r.academyReadCount) || 0} / 17</td>
+                                        <td role="cell" data-label="أجزاء الختمة" class="p-2.5 font-bold text-skysoft-600">${Number(r.khatmaParts) || 0}</td>
                                     </tr>
                                 `).join('')}
                             </tbody>

@@ -1,8 +1,9 @@
 /* Service Worker — زاد الإمام
    غيّر رقم VERSION عند نشر تحديث كبير ليُمسح الكاش القديم. */
-const VERSION = 'zad-v9';
+importScripts('./version.js');
+const VERSION = (self.ZAD_VERSION && self.ZAD_VERSION.cache) || 'zad-v0';
 // ملفات لا يعمل التطبيق بدونها: إن تعذّر تخزين أحدها يفشل التثبيت فيبقى الإصدار السابق شغّالاً
-const CRITICAL = ['./', './index.html', './style.css', './calendar.js', './js/data.js', './js/state.js', './js/ui-core.js', './js/pages-today-plan-academy.js', './js/pages-review.js', './js/pages-ramadan-awrad.js', './js/ramadan-data.js', './js/pages-plan-academy.js', './js/admin.js', './js/settings-admin.js', './js/nights-data.js', './js/nights-embedded.js', './js/boot.js', './cloud.js', './tailwind.css', './manifest.json'];
+const CRITICAL = ['./', './index.html', './style.css', './version.js', './calendar.js', './js/data.js', './js/state.js', './js/ui-core.js', './js/pages-today-plan-academy.js', './js/pages-review.js', './js/pages-ramadan-awrad.js', './js/ramadan-data.js', './js/pages-plan-academy.js', './js/admin.js', './js/settings-admin.js', './js/nights-data.js', './js/nights-embedded.js', './js/boot.js', './cloud.js', './tailwind.css', './manifest.json'];
 const CORE = [
   './icon-192.png', './icon-512.png', './icon-maskable-512.png',
   './imam-ethics-30nights.json', './pre-ramadan-50days.json',
