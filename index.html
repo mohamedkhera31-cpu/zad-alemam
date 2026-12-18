@@ -54,10 +54,20 @@
                     <span class="hidden sm:block text-sm text-slate-500 dark:text-slate-400">رفيق إمام التراويح والتهجد</span>
                 </span>
             </a>
-            <button id="menu-btn" type="button" onclick="toggleMenu()" aria-haspopup="true" aria-expanded="false" aria-controls="app-menu-list" class="menu-btn flex items-center gap-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-night-soft dark:hover:bg-slate-700/70 text-slate-700 dark:text-slate-200 font-bold text-sm">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
-                <span>القائمة</span>
-            </button>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <!-- زر القائمة للحاسوب فقط؛ على الهاتف المدخل الرئيسي هو «المزيد» في الشريط السفلي -->
+                <button id="menu-btn" type="button" onclick="toggleMenu()" aria-haspopup="true" aria-expanded="false" aria-controls="app-menu-list" class="menu-btn hidden lg:flex items-center gap-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-night-soft dark:hover:bg-night-border text-slate-700 dark:text-slate-100 font-bold text-sm transition-colors">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+                    <span>القائمة</span>
+                </button>
+                <button id="header-dark-btn" type="button" onclick="toggleDarkMode()" aria-pressed="false" aria-label="الوضع الليلي" class="hdr-icon-btn text-slate-700 dark:text-slate-100">
+                    <svg class="w-5 h-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <svg class="w-5 h-5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                </button>
+                <button id="header-settings-btn" type="button" onclick="openSettingsModal()" aria-haspopup="dialog" aria-label="الإعدادات" class="hdr-icon-btn text-slate-700 dark:text-slate-100">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -111,7 +121,7 @@
         <span class="max-w-full">اليوم</span>
         </a><a href="#plan" onclick="navClick(event, 'plan50')" class="nav-link mnav-link flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-xl font-bold transition-all text-slate-500 dark:text-slate-400">
         <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-        <span class="max-w-full">خطتي</span>
+        <span class="max-w-full">50 يومًا</span>
         </a><a href="#review" onclick="navClick(event, 'review')" class="nav-link mnav-link flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-xl font-bold transition-all text-slate-500 dark:text-slate-400">
         <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
         <span class="max-w-full">المراجعة</span>
@@ -125,92 +135,109 @@
     </nav>
 
     <!-- نافذة الإعدادات (أقسام مرتبة) -->
-    <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-3 sm:p-4" onkeydown="if(event.key==='Escape') closeSettingsModal()">
-        <div role="dialog" aria-modal="true" aria-labelledby="settings-title" class="bg-white dark:bg-night-card w-full max-w-md max-h-[90vh] max-h-[90dvh] flex flex-col rounded-2xl border border-slate-200 dark:border-night-border shadow-xl overflow-hidden fade-in">
-            <div class="px-5 py-3 border-b border-slate-100 dark:border-night-border flex items-center justify-between shrink-0">
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-3 sm:p-4" onkeydown="if(event.key==='Escape') closeSettingsModal()" oninput="markSettingsDirty()" onchange="markSettingsDirty()">
+        <div id="settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-title" class="bg-white dark:bg-night-card w-full max-w-lg max-h-[90vh] max-h-[90dvh] flex flex-col rounded-2xl border border-slate-200 dark:border-night-border shadow-xl overflow-hidden fade-in">
+            <div class="px-4 sm:px-5 py-3 border-b border-slate-100 dark:border-night-border flex items-center justify-between shrink-0">
                 <h3 id="settings-title" class="font-bold text-lg text-slate-900 dark:text-white">الإعدادات</h3>
                 <button type="button" aria-label="إغلاق الإعدادات" onclick="closeSettingsModal()" class="min-h-[44px] min-w-[44px] rounded-lg hover:bg-slate-100 dark:hover:bg-night-soft text-slate-500">✕</button>
             </div>
-            <div class="p-5 space-y-6 text-base overflow-y-auto min-w-0">
+            <div id="settings-scroll" class="p-4 sm:p-5 space-y-4 text-base overflow-y-auto overflow-x-hidden min-w-0 flex-1">
 
-                <section aria-labelledby="set-h-general" class="space-y-3">
-                    <h4 id="set-h-general" class="font-extrabold text-brand-700 dark:text-brand-200">المظهر والعرض</h4>
+                <section aria-labelledby="set-h-basic" class="space-y-4">
+                    <h4 id="set-h-basic" class="sr-only">الإعدادات الأساسية</h4>
                     <div>
                         <label for="setting-nickname" class="block font-bold mb-1.5 text-slate-700 dark:text-slate-200">الكنية أو الاسم المختصر</label>
                         <input id="setting-nickname" type="text" maxlength="40" placeholder="مثال: أبو عبد الله" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft focus:outline-none focus:ring-2 focus:ring-brand-500">
-                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">يظهر في التحية على جهازك. لا يُرسل إلى الخادم إلا إذا وافقت على مشاركة الإحصاءات المجهولة.</p>
+                        <p class="text-sm text-slate-500 dark:text-slate-400" style="margin-top:.25rem">يظهر في التحية على جهازك.</p>
                     </div>
-                    <button type="button" onclick="toggleDarkMode(); openSettingsModal();" class="min-h-[44px] py-2.5 px-3 rounded-xl font-bold border text-center cursor-pointer transition-colors w-full bg-slate-50 dark:bg-night-soft border-slate-200 dark:border-night-border text-slate-700 dark:text-slate-200" id="setting-dark-btn">تبديل الوضع الليلي / النهاري</button>
-                </section>
-
-                <section aria-labelledby="set-h-season" class="space-y-3">
-                    <h4 id="set-h-season" class="font-extrabold text-brand-700 dark:text-brand-200">الموسم والتاريخ</h4>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">بداية رمضان تختلف بحسب بلدك وثبوت الرؤية. اضبطها هنا إن اختلفت عن المتوقع.</p>
+                    <div class="flex items-center justify-between gap-3 min-w-0">
+                        <span id="setting-dark-label" class="font-bold text-slate-700 dark:text-slate-200">الوضع الليلي</span>
+                        <button type="button" id="setting-dark-btn" role="switch" aria-checked="false" aria-labelledby="setting-dark-label" onclick="toggleDarkMode()" class="set-switch"><span class="set-switch-knob"></span></button>
+                    </div>
                     <div>
                         <label for="setting-phase" class="block font-bold mb-1.5 text-slate-700 dark:text-slate-200">مرحلة التطبيق</label>
                         <select id="setting-phase" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft focus:outline-none focus:ring-2 focus:ring-brand-500">
-                            <option value="auto">تلقائي بحسب التاريخ (موصى به)</option>
-                            <option value="pre_ramadan">الاستعداد (قبل رمضان) — يدوي</option>
-                            <option value="ramadan">رمضان (ليالي القيام) — يدوي</option>
+                            <option value="auto">تلقائي (بحسب التاريخ)</option>
+                            <option value="pre_ramadan">الاستعداد (قبل رمضان)</option>
+                            <option value="ramadan">رمضان (ليالي القيام)</option>
                         </select>
                     </div>
-                    <div>
-                        <label for="setting-first-night" class="block font-bold mb-1.5 text-slate-700 dark:text-slate-200">تاريخ أول ليلة من رمضان</label>
-                        <input id="setting-first-night" type="date" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft focus:outline-none focus:ring-2 focus:ring-brand-500">
-                        <p id="setting-first-fast" class="text-sm text-slate-500 dark:text-slate-400 mt-1"></p>
-                        <p class="text-sm text-slate-500 dark:text-slate-400">الليلة تبدأ من المغرب، وأول يوم صيام هو اليوم التالي لأول ليلة.</p>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div class="min-w-0">
-                            <label for="setting-nights" class="block font-bold mb-1.5 text-slate-700 dark:text-slate-200">عدد أيام الشهر</label>
-                            <select id="setting-nights" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft focus:outline-none focus:ring-2 focus:ring-brand-500"><option value="30">30 يوماً</option><option value="29">29 يوماً</option></select>
-                        </div>
-                        <div class="min-w-0">
-                            <label for="setting-current-night" class="block font-bold mb-1.5 text-slate-700 dark:text-slate-200">ليلة اليوم (يدوي)</label>
-                            <input id="setting-current-night" type="number" min="1" max="30" placeholder="تلقائي" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft focus:outline-none focus:ring-2 focus:ring-brand-500">
-                        </div>
-                    </div>
-                    <div>
-                        <label for="setting-days-left" class="block font-bold mb-1.5 text-slate-700 dark:text-slate-200">الأيام المتبقية لرمضان (فارغ = تلقائي)</label>
-                        <input id="setting-days-left" type="number" min="0" max="120" placeholder="تلقائي" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft focus:outline-none focus:ring-2 focus:ring-brand-500">
-                    </div>
-                    <button type="button" onclick="saveGeneralSettings()" class="w-full min-h-[44px] rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold transition-colors">حفظ الإعدادات</button>
                 </section>
 
-                <section aria-labelledby="set-h-privacy" class="space-y-3 border-t border-slate-200 dark:border-night-border pt-5">
-                    <h4 id="set-h-privacy" class="font-extrabold text-brand-700 dark:text-brand-200">الخصوصية</h4>
-                    <label class="flex items-start gap-3 cursor-pointer">
-                        <input id="setting-telemetry" type="checkbox" onchange="setTelemetryConsent(this.checked)" class="w-6 h-6 mt-0.5 accent-brand-600 shrink-0">
-                        <span class="min-w-0"><span class="block font-bold text-slate-800 dark:text-slate-100">المشاركة في الإحصاءات المجهولة</span>
-                        <span class="block text-sm text-slate-500 dark:text-slate-400">عند التفعيل نرسل عدد الأيام المنجزة وعدد البطاقات المقروءة ومعرّف جهاز عشوائي فقط. لا تُرسل أورادك ولا ملاحظاتك ولا دفتر التثبيت. الإيقاف يحذف سجلك من الخادم.</span></span>
-                    </label>
-                    <button type="button" onclick="openPrivacyInfo()" class="min-h-[44px] py-2.5 px-3 rounded-xl font-bold border text-center cursor-pointer transition-colors w-full bg-slate-50 dark:bg-night-soft border-slate-200 dark:border-night-border text-slate-700 dark:text-slate-200">ما الذي يُخزَّن وأين؟ (سياسة الخصوصية)</button>
-                </section>
+                <details class="set-details" id="set-d-season">
+                    <summary class="set-summary">ضبط تاريخ بداية رمضان وعدد أيام الشهر يدويًا</summary>
+                    <div class="set-body">
+                        <p class="text-sm text-slate-500 dark:text-slate-400">بداية رمضان تختلف بحسب بلدك وثبوت الرؤية. اضبطها هنا إن اختلفت عن المتوقع.</p>
+                        <div>
+                            <label for="setting-first-night" class="block font-bold mb-1.5 text-slate-700 dark:text-slate-200">تاريخ أول ليلة من رمضان</label>
+                            <input id="setting-first-night" type="date" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <p id="setting-first-fast" class="text-sm text-slate-500 dark:text-slate-400" style="margin-top:.25rem"></p>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">الليلة تبدأ من المغرب، وأول يوم صيام هو اليوم التالي لأول ليلة.</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="min-w-0">
+                                <label for="setting-nights" class="block font-bold mb-1.5 text-slate-700 dark:text-slate-200">عدد أيام الشهر</label>
+                                <select id="setting-nights" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft focus:outline-none focus:ring-2 focus:ring-brand-500"><option value="30">30 يوماً</option><option value="29">29 يوماً</option></select>
+                            </div>
+                            <div class="min-w-0">
+                                <label for="setting-current-night" class="block font-bold mb-1.5 text-slate-700 dark:text-slate-200">ليلة اليوم (يدوي)</label>
+                                <input id="setting-current-night" type="number" min="1" max="30" placeholder="تلقائي" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="setting-days-left" class="block font-bold mb-1.5 text-slate-700 dark:text-slate-200">الأيام المتبقية لرمضان (فارغ = تلقائي)</label>
+                            <input id="setting-days-left" type="number" min="0" max="120" placeholder="تلقائي" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        </div>
+                    </div>
+                </details>
 
-                <section aria-labelledby="set-h-backup" class="space-y-3 border-t border-slate-200 dark:border-night-border pt-5">
-                    <h4 id="set-h-backup" class="font-extrabold text-brand-700 dark:text-brand-200">النسخ الاحتياطي والاستعادة</h4>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">بياناتك محفوظة على جهازك. صدّر نسخة بين وقت وآخر.</p>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <button type="button" onclick="exportBackup()" class="min-h-[44px] py-2.5 px-3 rounded-xl font-bold border text-center cursor-pointer transition-colors bg-skysoft-50 hover:bg-skysoft-100 dark:bg-skysoft-600/20 text-skysoft-600 dark:text-skysoft-100 border-skysoft-200 dark:border-skysoft-600/40">تصدير نسخة احتياطية</button>
-                        <label class="min-h-[44px] py-2.5 px-3 rounded-xl font-bold border text-center cursor-pointer transition-colors flex items-center justify-center bg-brand-50 hover:bg-brand-100 dark:bg-brand-600/20 text-brand-700 dark:text-brand-200 border-brand-200 dark:border-brand-600/40 focus-within:ring-2 focus-within:ring-brand-500">
-                            استيراد نسخة
-                            <input type="file" accept=".json,application/json" onchange="importBackup(event)" class="sr-only">
+                <details class="set-details" id="set-d-privacy">
+                    <summary class="set-summary">الخصوصية ومشاركة الإحصاءات</summary>
+                    <div class="set-body">
+                        <label class="flex items-start gap-3 cursor-pointer">
+                            <input id="setting-telemetry" type="checkbox" class="w-6 h-6 mt-0.5 accent-brand-600 shrink-0">
+                            <span class="min-w-0"><span class="block font-bold text-slate-800 dark:text-slate-100">المشاركة في إحصاءات الاستخدام (اختيارية)</span>
+                            <span class="block text-sm text-slate-500 dark:text-slate-400">عند التفعيل نرسل للمشرف: كنيتك، وعدد الأيام المنجزة والبطاقات المقروءة والزيارات، ومعرّف جهاز عشوائي. هي إحصاءات غير مرتبطة بحسابك الحقيقي، لكنها <strong>ليست مجهولة تماماً</strong> لأنها تتضمن كنيتك وتاريخ نشاطك. لا تُرسل أورادك ولا ملاحظاتك ولا دفتر التثبيت. التغيير يُطبَّق عند «حفظ الإعدادات»، وإيقاف المشاركة يحذف سجل جهازك من الخادم.</span></span>
                         </label>
+                        <button type="button" onclick="openPrivacyInfo()" class="min-h-[44px] py-2.5 px-3 rounded-xl font-bold border text-center cursor-pointer transition-colors w-full bg-slate-50 hover:bg-slate-100 dark:bg-night-soft dark:hover:bg-night-border border-slate-200 dark:border-night-border text-slate-700 dark:text-slate-200">ما الذي يُخزَّن وأين؟</button>
                     </div>
-                </section>
+                </details>
 
-                <section aria-labelledby="set-h-guide" class="space-y-3 border-t border-slate-200 dark:border-night-border pt-5">
-                    <h4 id="set-h-guide" class="font-extrabold text-brand-700 dark:text-brand-200">دليل الاستخدام ومعلومات التطبيق</h4>
-                    <button type="button" onclick="closeSettingsModal(); reopenOnboarding();" class="min-h-[44px] py-2.5 px-3 rounded-xl font-bold border text-center cursor-pointer transition-colors w-full bg-slate-50 dark:bg-night-soft border-slate-200 dark:border-night-border text-slate-700 dark:text-slate-200">إعادة عرض المقدمة والدليل</button>
-                    <button type="button" onclick="reportContentIssue()" class="min-h-[44px] py-2.5 px-3 rounded-xl font-bold border text-center cursor-pointer transition-colors w-full bg-slate-50 dark:bg-night-soft border-slate-200 dark:border-night-border text-slate-700 dark:text-slate-200">الإبلاغ عن خطأ في المحتوى</button>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">زاد الإمام — إصدار <span id="app-version-label"></span></p>
-                </section>
+                <details class="set-details" id="set-d-backup">
+                    <summary class="set-summary">النسخ الاحتياطي والاستعادة</summary>
+                    <div class="set-body">
+                        <p class="text-sm text-slate-500 dark:text-slate-400">بياناتك محفوظة على جهازك. صدّر نسخة بين وقت وآخر. الاستيراد يستبدل بياناتك الحالية فور اختيار الملف (وتُحفظ نسخة من الوضع السابق).</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <button type="button" onclick="exportBackup()" class="min-h-[44px] py-2.5 px-3 rounded-xl font-bold border text-center cursor-pointer transition-colors bg-skysoft-50 hover:bg-skysoft-100 dark:bg-skysoft-600/20 text-skysoft-600 dark:text-skysoft-100 border-skysoft-200 dark:border-skysoft-600/40">تصدير نسخة احتياطية</button>
+                            <label class="min-h-[44px] py-2.5 px-3 rounded-xl font-bold border text-center cursor-pointer transition-colors flex items-center justify-center bg-brand-50 hover:bg-brand-100 dark:bg-brand-600/20 text-brand-700 dark:text-brand-200 border-brand-200 dark:border-brand-600/40 focus-within:ring-2 focus-within:ring-brand-500">
+                                استيراد نسخة
+                                <input type="file" accept=".json,application/json" onchange="importBackup(event)" class="sr-only">
+                            </label>
+                        </div>
+                    </div>
+                </details>
 
-                <section aria-labelledby="set-h-danger" class="space-y-3 border-t border-rose-200 dark:border-rose-900/50 pt-5">
-                    <h4 id="set-h-danger" class="font-extrabold text-rose-700 dark:text-rose-300">منطقة الحذف</h4>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">يحذف هذا الزر كل بياناتك المحفوظة على هذا الجهاز (الخطة والمراجعة والأوراد والإعدادات). صدّر نسخة احتياطية قبله. لا يمكن التراجع.</p>
-                    <button type="button" onclick="deleteAllLocalData()" class="min-h-[44px] py-2.5 px-3 rounded-xl font-bold border text-center cursor-pointer transition-colors w-full bg-rose-50 hover:bg-rose-100 dark:bg-rose-900/30 text-rose-700 dark:text-rose-200 border-rose-200 dark:border-rose-800">حذف كل بياناتي من هذا الجهاز</button>
-                </section>
+                <details class="set-details" id="set-d-guide">
+                    <summary class="set-summary">دليل الاستخدام والإبلاغ عن خطأ</summary>
+                    <div class="set-body">
+                        <button type="button" onclick="closeSettingsModal(); reopenOnboarding();" class="min-h-[44px] py-2.5 px-3 rounded-xl font-bold border text-center cursor-pointer transition-colors w-full bg-slate-50 hover:bg-slate-100 dark:bg-night-soft dark:hover:bg-night-border border-slate-200 dark:border-night-border text-slate-700 dark:text-slate-200">إعادة عرض دليل الاستخدام</button>
+                        <button type="button" onclick="reportContentIssue()" class="min-h-[44px] py-2.5 px-3 rounded-xl font-bold border text-center cursor-pointer transition-colors w-full bg-slate-50 hover:bg-slate-100 dark:bg-night-soft dark:hover:bg-night-border border-slate-200 dark:border-night-border text-slate-700 dark:text-slate-200">الإبلاغ عن خطأ في المحتوى</button>
+                    </div>
+                </details>
+
+                <details class="set-details set-details-danger" id="set-d-danger">
+                    <summary class="set-summary">منطقة الحذف</summary>
+                    <div class="set-body">
+                        <p class="text-sm text-slate-500 dark:text-slate-400">يحذف هذا الزر كل بياناتك المحفوظة على هذا الجهاز (الخطة والمراجعة والأوراد والإعدادات). صدّر نسخة احتياطية قبله. لا يمكن التراجع، وسيُطلب منك تأكيد صريح.</p>
+                        <button type="button" onclick="deleteAllLocalData()" class="min-h-[44px] py-2.5 px-3 rounded-xl font-bold border text-center cursor-pointer transition-colors w-full bg-rose-50 hover:bg-rose-100 dark:bg-rose-900/30 text-rose-700 dark:text-rose-200 border-rose-200 dark:border-rose-800">حذف كل بياناتي من هذا الجهاز</button>
+                    </div>
+                </details>
+
+                <p id="app-version-line" class="text-sm text-slate-500 dark:text-slate-400" style="text-align:center"></p>
+            </div>
+            <div class="px-4 sm:px-5 py-3 border-t border-slate-100 dark:border-night-border bg-white dark:bg-night-card shrink-0 flex gap-2.5">
+                <button type="button" onclick="closeSettingsModal()" class="min-h-[48px] px-4 rounded-xl font-bold border border-slate-200 dark:border-night-border text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-night-soft">إلغاء</button>
+                <button type="button" id="settings-save-btn" onclick="saveGeneralSettings()" class="flex-1 min-h-[48px] rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold transition-colors">حفظ الإعدادات</button>
             </div>
         </div>
     </div>
@@ -297,6 +324,7 @@
         </div>
     </div>
 
+    <script defer src="./version.js"></script>
     <script defer src="./calendar.js"></script>
     <script defer src="./js/data.js"></script>
     <script defer src="./js/state.js"></script>

@@ -12,13 +12,40 @@
             document.getElementById('setting-nights').value = String(cfg.nights);
             document.getElementById('setting-first-fast').textContent = 'أول يوم صيام: ' + arabicDateLong(cfg.firstFastISO);
             document.getElementById('setting-telemetry').checked = canShareTelemetry();
-            const v = document.getElementById('app-version-label'); if (v) v.textContent = APP_VERSION;
-            document.getElementById('settings-modal').classList.remove('hidden');
-            document.getElementById('settings-modal').classList.add('flex');
+            applyDarkMode(); // يزامن مفتاح الوضع الليلي مع حالته الفعلية
+            const vl = document.getElementById('app-version-line');
+            if (vl) vl.textContent = APP_VERSION ? 'زاد الإمام — الإصدار ' + APP_VERSION : '';
+            const m = document.getElementById('settings-modal');
+            const sc = document.getElementById('settings-scroll'); if (sc) sc.scrollTop = 0;
+            m.querySelectorAll('details').forEach(d => { d.open = false; }); // مطوية افتراضياً عند كل فتح
+            settingsDirty = false;
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            fitSettingsToViewport();
+            if (window.visualViewport) { window.visualViewport.addEventListener('resize', fitSettingsToViewport); window.visualViewport.addEventListener('scroll', fitSettingsToViewport); }
         }
-        function closeSettingsModal() {
-            document.getElementById('settings-modal').classList.add('hidden');
-            document.getElementById('settings-modal').classList.remove('flex');
+        // لوحة مفاتيح الهاتف: نُحاذي النافذة مع الجزء المرئي من الشاشة كي يبقى زر الحفظ ظاهراً
+        function fitSettingsToViewport() {
+            const m = document.getElementById('settings-modal');
+            if (!m || m.classList.contains('hidden')) return;
+            const vv = window.visualViewport;
+            if (vv && vv.height < window.innerHeight - 40) { m.style.top = vv.offsetTop + 'px'; m.style.height = vv.height + 'px'; m.style.bottom = 'auto'; }
+            else { m.style.top = ''; m.style.height = ''; m.style.bottom = ''; }
+            const d = document.getElementById('settings-dialog');
+            if (d) d.style.maxHeight = vv ? Math.max(240, vv.height - 24) + 'px' : '';
+        }
+        let settingsDirty = false;
+        function markSettingsDirty() { settingsDirty = true; }
+        // force=true بعد الحفظ؛ وإلا يُسأل المستخدم قبل تجاهل تغييرات لم تُحفظ
+        function closeSettingsModal(force) {
+            const m = document.getElementById('settings-modal');
+            if (m.classList.contains('hidden')) return;
+            if (!force && settingsDirty && !confirm('لديك تغييرات لم تُحفظ. هل تريد تجاهلها وإغلاق الإعدادات؟')) return;
+            settingsDirty = false;
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+            m.style.top = ''; m.style.height = ''; m.style.bottom = '';
+            if (window.visualViewport) { window.visualViewport.removeEventListener('resize', fitSettingsToViewport); window.visualViewport.removeEventListener('scroll', fitSettingsToViewport); }
         }
         function saveGeneralSettings() {
             state.nickname = document.getElementById('setting-nickname').value.trim().slice(0, 40) || 'رفيق المحراب';
@@ -43,13 +70,17 @@
             state.daysLeft = getEffectiveDaysLeft();
             syncSelfParticipant();
             saveState();
+            // الموافقة على الإحصاءات تُطبَّق هنا فقط (لا عند مجرد تغيير المربع)
+            const wantTel = document.getElementById('setting-telemetry').checked;
+            if (wantTel !== canShareTelemetry()) setTelemetryConsent(wantTel);
             scheduleTelemetrySync();
-            closeSettingsModal();
+            closeSettingsModal(true);
             renderApp();
             showToast('تم حفظ الإعدادات بنجاح');
         }
 
-        const APP_VERSION = '2.0';
+        // رقم الإصدار من المصدر الموحّد version.js (فارغ إن تعذّر تحميله فلا يظهر «undefined»)
+        const APP_VERSION = (window.ZAD_VERSION && window.ZAD_VERSION.app) ? String(window.ZAD_VERSION.app) : '';
 
         /* ---------- حذف كل البيانات المحلية (مع تأكيد) ---------- */
         function deleteAllLocalData() {
@@ -62,7 +93,7 @@
         }
 
         function exportBackup() {
-            const blob = new Blob([JSON.stringify({ ...state, _export: { app: 'zad-al-imam', version: APP_VERSION, at: new Date().toISOString() } }, null, 2)], { type: 'application/json' });
+            const blob = new Blob([JSON.stringify({ ...state, _export: { app: 'zad-al-imam', version: APP_VERSION || 'unknown', at: new Date().toISOString() } }, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
@@ -85,7 +116,7 @@
                     try { localStorage.setItem(STORAGE_KEY + '_prev', JSON.stringify(state)); } catch (e2) {}
                     delete parsed._export; delete parsed.adminPin;
                     state = migrateState(parsed);
-                    saveState(); applyDarkMode(); syncSeasonState(); renderNavs(); renderApp(); closeSettingsModal();
+                    saveState(); applyDarkMode(); syncSeasonState(); renderNavs(); renderApp(); closeSettingsModal(true);
                     showToast('تم استيراد النسخة الاحتياطية بنجاح');
                 } catch (err) {
                     showToast('ملف النسخة الاحتياطية غير صالح، ولم يتغير شيء من بياناتك', 'warn');

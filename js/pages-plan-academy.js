@@ -29,13 +29,13 @@
                 <div class="bg-white dark:bg-night-card rounded-2xl border border-slate-200/80 dark:border-night-border p-5 space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
-                            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">خطة التأهيل اليومية (50 يوماً قبل رمضان)</h2>
+                            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">خطة التأهيل لمدة 50 يومًا</h2>
                             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">من السبت 19 ديسمبر 2026 حتى السبت 6 فبراير 2027 — انقر على أي يوم للعودة إليه أو إتمامه.</p>
                         </div>
                         <div class="flex flex-wrap gap-2 text-xs font-bold">
                             <span class="px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-200">المنجز: ${doneCount} / 50</span>
                             <span class="px-3 py-1.5 rounded-xl bg-skysoft-50 dark:bg-skysoft-600/20 text-skysoft-600 dark:text-skysoft-100">الدروس المرئية: ${watchedCount} / 20</span>
-                            ${missedCount > 0 ? `<span class="px-3 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300">فائتة: ${missedCount}</span>` : ''}
+                            ${missedCount > 0 && doneCount > 0 ? `<span class="px-3 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300">فائتة: ${missedCount}</span>` : ''}
                         </div>
                     </div>
 
@@ -74,7 +74,7 @@
                             </div>
                             <span class="px-3 py-1 rounded-xl bg-slate-100 dark:bg-night-soft text-xs font-bold">المدة: ${selDay.video.duration || '—'}</span>
                         </div>
-                        <div class="relative w-full overflow-hidden rounded-2xl border border-slate-200 dark:border-night-border bg-black shadow-md" style="padding-top: 56.25%;">
+                        <div class="relative w-full overflow-hidden rounded-2xl border border-slate-200 dark:border-night-border bg-black shadow-md" style="aspect-ratio: 16 / 9;">
                             <iframe id="plan50-video-iframe" class="absolute inset-0 w-full h-full" data-src="https://${state.videoServer === 'nocookie' ? 'www.youtube-nocookie.com' : 'www.youtube.com'}/embed/${selDay.video.youtubeId}?rel=0&modestbranding=1&playsinline=1&hl=ar" title="${selDay.video.title}" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                             <button type="button" id="plan50-video-facade" onclick="playPlan50Video()" aria-label="تشغيل الدرس: ${esc(selDay.video.title)}" class="absolute inset-0 w-full h-full flex flex-col items-center justify-center gap-3 bg-slate-900 text-white hover:bg-slate-800 transition-colors">
                                 <span class="w-16 h-16 rounded-full bg-white/15 flex items-center justify-center text-3xl" aria-hidden="true">▶</span>
@@ -278,12 +278,12 @@
                                 `).join('') : ''}
                                 ${card.table ? `
                                     <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-night-border">
-                                        <table class="w-full text-right text-xs sm:text-sm">
+                                        <table role="table" class="rtable w-full text-right text-xs sm:text-sm">
                                             <thead class="bg-slate-100 dark:bg-night-soft">
-                                                <tr>${card.table.headers.map(h => `<th class="p-3 font-bold">${h}</th>`).join('')}</tr>
+                                                <tr role="row">${card.table.headers.map(h => `<th role="columnheader" class="p-3 font-bold">${h}</th>`).join('')}</tr>
                                             </thead>
                                             <tbody class="divide-y divide-slate-100 dark:divide-night-border">
-                                                ${card.table.rows.map(r => `<tr>${r.map(c => `<td class="p-3">${c}</td>`).join('')}</tr>`).join('')}
+                                                ${card.table.rows.map(r => `<tr role="row">${r.map((c, ci) => `<td role="cell" class="p-3 break-words" data-label="${esc((card.table.headers[ci] || ''))}">${c}</td>`).join('')}</tr>`).join('')}
                                             </tbody>
                                         </table>
                                     </div>

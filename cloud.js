@@ -1,6 +1,6 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-        import { getDatabase, ref, set, update, get, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+        import { getDatabase, ref, set, update, get, onValue, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyAirpVjA6w9x6rWYOLXUPhxj3pecYl8kg8",
@@ -75,12 +75,14 @@
                 }, () => {});
 
                 // 3. الاستماع الحي لعدّاد ساحة تسابق الختمات الجماعية (circleStats)
-                onValue(ref(db, 'circleStats'), (snap) => {
+                onValue(ref(db, 'circleStats/users'), (snap) => {
                     const d = snap.val();
                     if (d && typeof d === 'object') {
-                        state.circleStats.totalParts = Math.max(state.circleStats.totalParts, Number(d.totalParts) || 0);
-                        state.circleStats.totalKhatmas = Math.max(state.circleStats.totalKhatmas, Number(d.totalKhatmas) || 0);
-                        state.circleStats.totalDuas = Math.max(state.circleStats.totalDuas, Number(d.totalDuas) || 0);
+                        let p = 0, k = 0, du = 0;
+                        Object.values(d).forEach(u => { if (u && typeof u === 'object') { p += Number(u.parts) || 0; k += Number(u.khatmas) || 0; du += Number(u.duas) || 0; } });
+                        state.circleStats.totalParts = Math.max(state.circleStats.totalParts, p);
+                        state.circleStats.totalKhatmas = Math.max(state.circleStats.totalKhatmas, k);
+                        state.circleStats.totalDuas = Math.max(state.circleStats.totalDuas, du);
                         saveState();
                         if (state.page === 'awrad') renderApp();
                     }
@@ -222,19 +224,34 @@
             try { await set(ref(db, 'telemetry/' + deviceId), null); return true; } catch (e) { return false; }
         }
 
-        async function incrementCircle(delta) {
+        // عدّاد الحلقة: لكل مستخدم عقدته circleStats/users/<uid>؛ القواعد تحدّ الزيادة لكل كتابة وتفرض ≥5 ثوانٍ بين كتابتين،
+        // لذا تُجمَّع الزيادات محلياً وتُرسل دفعة واحدة كل ~6 ثوانٍ (وتبقى معلّقة إن فشل الإرسال).
+        let pendingCircle = { totalParts: 0, totalKhatmas: 0, totalDuas: 0 };
+        let circleTimer = null;
+        function incrementCircle(delta) {
             if (typeof canShareTelemetry !== 'function' || !canShareTelemetry()) return; // عدّاد الحلقة الجماعي اختياري
             if (!cloudUser || !db) return;
+            ['totalParts', 'totalKhatmas', 'totalDuas'].forEach(k => { pendingCircle[k] += Number(delta && delta[k]) || 0; });
+            if (!circleTimer) circleTimer = setTimeout(flushCircle, 6000);
+        }
+        async function flushCircle() {
+            circleTimer = null;
+            if (!cloudUser || !db) return;
+            const take = { ...pendingCircle };
+            pendingCircle = { totalParts: 0, totalKhatmas: 0, totalDuas: 0 };
+            // القواعد: ≤30 جزءاً/دعاء و≤5 ختمات لكل كتابة؛ الباقي يُرسل في الدفعة التالية
+            const send = { totalParts: Math.min(take.totalParts, 30), totalKhatmas: Math.min(take.totalKhatmas, 5), totalDuas: Math.min(take.totalDuas, 30) };
+            ['totalParts', 'totalKhatmas', 'totalDuas'].forEach(k => { pendingCircle[k] += take[k] - send[k]; });
+            if (!send.totalParts && !send.totalKhatmas && !send.totalDuas) return;
             try {
-                await runTransaction(ref(db, 'circleStats'), (current) => {
-                    const cur = current || { totalParts: 0, totalKhatmas: 0, totalDuas: 0 };
-                    return {
-                        totalParts: (cur.totalParts || 0) + (delta.totalParts || 0),
-                        totalKhatmas: (cur.totalKhatmas || 0) + (delta.totalKhatmas || 0),
-                        totalDuas: (cur.totalDuas || 0) + (delta.totalDuas || 0)
-                    };
+                await runTransaction(ref(db, 'circleStats/users/' + cloudUser.uid), (cur) => {
+                    const c = cur || { parts: 0, khatmas: 0, duas: 0 };
+                    return { parts: (c.parts || 0) + send.totalParts, khatmas: (c.khatmas || 0) + send.totalKhatmas, duas: (c.duas || 0) + send.totalDuas, ts: serverTimestamp() };
                 });
-            } catch (e) {}
+            } catch (e) {
+                ['totalParts', 'totalKhatmas', 'totalDuas'].forEach(k => { pendingCircle[k] += send[k]; });
+            }
+            if ((pendingCircle.totalParts || pendingCircle.totalKhatmas || pendingCircle.totalDuas) && !circleTimer) circleTimer = setTimeout(flushCircle, 6000);
         }
 
         // تصفير بيانات الاختبار السحابية (للمشرف فقط وبزر صريح): حذف كل سجل جهاز ثم عدّاد الحلقة.
