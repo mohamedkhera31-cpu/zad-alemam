@@ -33,7 +33,7 @@
     <link rel="stylesheet" href="./style.css">
 <script>
     /* اختيار وضع العرض مبكرًا (قبل الرسم): landing = الصفحة التعريفية، app = التطبيق.
-       landing فقط عند: #welcome صراحةً، أو زائر جديد بلا hash وبلا بيانات محفوظة وخارج وضع التطبيق المثبّت. أي hash آخر (بما فيه #admin) يفتح التطبيق مباشرة. */
+       landing عند: #welcome صراحةً، أو فتح الجذر بلا hash (لكل الزوار، الجدد والعائدين) خارج وضع التطبيق المثبّت. أي hash آخر (بما فيه #admin) يفتح التطبيق مباشرة. */
     (function () {
         var d = document.documentElement, m = 'app', dark = false, has = false, sa = false;
         var h = (location.hash || '').replace(/^#/, '').split('/')[0].toLowerCase();
@@ -43,7 +43,7 @@
             else dark = localStorage.getItem('zad_landing_theme') === 'dark';
         } catch (e) {}
         try { sa = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) {}
-        if (h === 'welcome' || (!h && !has && !sa)) m = 'landing';
+        if (h === 'welcome' || (!h && !sa)) m = 'landing';
         d.setAttribute('data-mode', m);
         if (dark) d.classList.add('dark');
     })();
