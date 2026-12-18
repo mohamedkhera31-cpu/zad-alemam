@@ -40,10 +40,13 @@
                 updateAdminStatusBadge();
 
                 // 1. إرسال النبضة الصامتة الأولى فور الاتصال
-                ensureDeviceIdentity();
-                const initialPayload = buildTelemetryPayload();
-                initialPayload.lastSeen = new Date().toISOString();
-                await pushTelemetry(initialPayload);
+                // الخصوصية: لا يُرسل أي شيء عن المستخدم إلا بعد موافقته الصريحة (state.telemetryConsent === 'granted')
+                if (typeof canShareTelemetry === 'function' && canShareTelemetry()) { // فشل مغلق
+                    ensureDeviceIdentity();
+                    const initialPayload = buildTelemetryPayload();
+                    initialPayload.lastSeen = new Date().toISOString();
+                    await pushTelemetry(initialPayload);
+                }
 
                 // 2. الاستماع الحي لتعديلات روابط الفيديوهات (videoOverrides)
                 onValue(ref(db, 'videoOverrides'), (snap) => {
@@ -111,13 +114,11 @@
             // الاستماع الحي لبيانات التتبع الصامت (telemetry)
             adminUnsubs.push(onValue(ref(db, 'telemetry'), (snap) => {
                 const data = snap.val();
-                if (data && typeof data === 'object') {
-                    const list = Object.values(data);
-                    list.sort((a, b) => (b.lastActiveTs || 0) - (a.lastActiveTs || 0));
-                    cloudTelemetryList = list;
-                    if (!document.getElementById('admin-modal')?.classList.contains('hidden')) {
-                        renderAdminDashboard();
-                    }
+                const list = (data && typeof data === 'object') ? Object.values(data) : [];
+                list.sort((a, b) => (b.lastActiveTs || 0) - (a.lastActiveTs || 0));
+                cloudTelemetryList = list;
+                if (!document.getElementById('admin-modal')?.classList.contains('hidden')) {
+                    renderAdminDashboard();
                 }
             }, () => {}));
             // الاستماع الحي لصندوق مقترحات الأئمة (suggestions)
@@ -185,9 +186,11 @@
         }
 
         async function pushTelemetry(payload) {
+            if (typeof canShareTelemetry !== 'function' || !canShareTelemetry()) return;
             if (!cloudUser || !db || !payload?.deviceId) return;
             try {
                 payload.lastSeen = new Date().toISOString();
+                payload.uid = cloudUser.uid; // تربط القواعد سجل الجهاز بحساب المصادقة الذي أنشأه
                 await set(ref(db, 'telemetry/' + payload.deviceId), payload);
             } catch (e) { /* فشل صامت لا يؤثر على تجربة الإمام */ }
         }
@@ -213,11 +216,18 @@
             } catch (e) {}
         }
 
+        // حذف سجل هذا الجهاز من الخادم (عند سحب الموافقة أو حذف البيانات)
+        async function deleteTelemetry(deviceId) {
+            if (!cloudUser || !db || !/^imam_[a-z0-9]{4,20}$/.test(String(deviceId || ''))) return false;
+            try { await set(ref(db, 'telemetry/' + deviceId), null); return true; } catch (e) { return false; }
+        }
+
         async function incrementCircle(delta) {
+            if (typeof canShareTelemetry !== 'function' || !canShareTelemetry()) return; // عدّاد الحلقة الجماعي اختياري
             if (!cloudUser || !db) return;
             try {
                 await runTransaction(ref(db, 'circleStats'), (current) => {
-                    const cur = current || { totalParts: 148, totalKhatmas: 4, totalDuas: 42 };
+                    const cur = current || { totalParts: 0, totalKhatmas: 0, totalDuas: 0 };
                     return {
                         totalParts: (cur.totalParts || 0) + (delta.totalParts || 0),
                         totalKhatmas: (cur.totalKhatmas || 0) + (delta.totalKhatmas || 0),
@@ -225,6 +235,20 @@
                     };
                 });
             } catch (e) {}
+        }
+
+        // تصفير بيانات الاختبار السحابية (للمشرف فقط وبزر صريح): حذف كل سجل جهاز ثم عدّاد الحلقة.
+        // الحذف يتم لكل سجل على حدة لأن القواعد لا تسمح بالكتابة على عقدة telemetry كاملة.
+        async function resetAllStats() {
+            if (!cloudUser || !db || !adminActive) return { ok: false };
+            try {
+                const snap = await get(ref(db, 'telemetry'));
+                const ids = Object.keys(snap.val() || {});
+                for (const id of ids) await set(ref(db, 'telemetry/' + id), null);
+                await set(ref(db, 'circleStats'), null);
+                cloudTelemetryList = [];
+                return { ok: true, n: ids.length };
+            } catch (e) { return { ok: false }; }
         }
 
         async function refreshAll() {
@@ -235,11 +259,9 @@
                     get(ref(db, 'suggestions'))
                 ]);
                 const tData = telSnap.val();
-                if (tData && typeof tData === 'object') {
-                    const tList = Object.values(tData);
-                    tList.sort((a, b) => (b.lastActiveTs || 0) - (a.lastActiveTs || 0));
-                    cloudTelemetryList = tList;
-                }
+                const tList = (tData && typeof tData === 'object') ? Object.values(tData) : [];
+                tList.sort((a, b) => (b.lastActiveTs || 0) - (a.lastActiveTs || 0));
+                cloudTelemetryList = tList;
                 const sData = sugSnap.val();
                 if (sData && typeof sData === 'object') {
                     const sList = Object.values(sData);
@@ -251,10 +273,12 @@
 
         window.cloudBridge = {
             pushTelemetry,
+            deleteTelemetry,
             pushSuggestion,
             markSuggestionReviewed,
             saveVideoOverride,
             incrementCircle,
+            resetAllStats,
             refreshAll,
             adminSignIn,
             adminSignOut,

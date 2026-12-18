@@ -1,8 +1,9 @@
 /* Service Worker — زاد الإمام
    غيّر رقم VERSION عند نشر تحديث كبير ليُمسح الكاش القديم. */
-const VERSION = 'zad-v2';
+const VERSION = 'zad-v9';
+// ملفات لا يعمل التطبيق بدونها: إن تعذّر تخزين أحدها يفشل التثبيت فيبقى الإصدار السابق شغّالاً
+const CRITICAL = ['./', './index.html', './style.css', './calendar.js', './js/data.js', './js/state.js', './js/ui-core.js', './js/pages-today-plan-academy.js', './js/pages-review.js', './js/pages-ramadan-awrad.js', './js/ramadan-data.js', './js/pages-plan-academy.js', './js/admin.js', './js/settings-admin.js', './js/nights-data.js', './js/nights-embedded.js', './js/boot.js', './cloud.js', './tailwind.css', './manifest.json'];
 const CORE = [
-  './', './index.html', './style.css', './app.js', './cloud.js', './tailwind.css', './manifest.json',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png',
   './imam-ethics-30nights.json', './pre-ramadan-50days.json',
   './nights-1-5-updated.json', './nights-6-10-updated.json', './nights-11-15-updated.json',
@@ -12,16 +13,23 @@ const CORE = [
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(VERSION).then((c) =>
-      // لا نفشل التثبيت كله إن تعذّر ملف واحد
-      Promise.all(CORE.map((u) => c.add(u).catch(() => {})))
-    ).then(() => self.skipWaiting())
+      c.addAll(CRITICAL).then(() =>
+        // الملفات الاختيارية (محتوى الليالي والأيقونات): فشل أحدها لا يفشل التثبيت
+        Promise.all(CORE.map((u) => c.add(u).catch(() => {})))
+      )
+    )
+    // لا skipWaiting تلقائي: يظهر للمستخدم «تحديث الآن» فلا يتغير التطبيق فجأة أثناء استخدامه
   );
+});
+
+self.addEventListener('message', (e) => {
+  if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.indexOf('zad-') === 0 && k !== VERSION).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
