@@ -179,7 +179,10 @@
             });
         }
 
-        window.onload = function() {
+        let __appStarted = false;
+        function startApp() {
+            if (__appStarted) return;
+            __appStarted = true;
             ensureDeviceIdentity();
             syncSelfParticipant();
             applyDarkMode();
@@ -194,7 +197,13 @@
             window.addEventListener('hashchange', applyRoute);
             applyRoute();
             loadExternalJsonBatches();
-            if (!state.onboardingDone) showOnboarding();
+            if (!state.onboardingDone && !window.__zadSkipOnboarding) showOnboarding();
+        }
+        window.__zadStartApp = startApp;
+        // أثناء عرض الصفحة التعريفية لا يبدأ التطبيق (فلا تُكتب أي بيانات ولا يُنشأ اتصال سحابي) حتى يدخل الزائر
+        window.onload = function() {
+            if (document.documentElement.getAttribute('data-mode') === 'landing') return;
+            startApp();
         };
 
         function showUpdateBanner(onUpdate) {

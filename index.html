@@ -31,6 +31,24 @@
     <link rel="stylesheet" href="./tailwind.css">
 
     <link rel="stylesheet" href="./style.css">
+<script>
+    /* اختيار وضع العرض مبكرًا (قبل الرسم): landing = الصفحة التعريفية، app = التطبيق.
+       landing فقط عند: #welcome صراحةً، أو زائر جديد بلا hash وبلا بيانات محفوظة وخارج وضع التطبيق المثبّت. أي hash آخر (بما فيه #admin) يفتح التطبيق مباشرة. */
+    (function () {
+        var d = document.documentElement, m = 'app', dark = false, has = false, sa = false;
+        var h = (location.hash || '').replace(/^#/, '').split('/')[0].toLowerCase();
+        try {
+            var raw = localStorage.getItem('zad_al_imam_v4_10juz');
+            if (raw) { has = true; try { dark = !!JSON.parse(raw).darkMode; } catch (e) {} }
+            else dark = localStorage.getItem('zad_landing_theme') === 'dark';
+        } catch (e) {}
+        try { sa = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) {}
+        if (h === 'welcome' || (!h && !has && !sa)) m = 'landing';
+        d.setAttribute('data-mode', m);
+        if (dark) d.classList.add('dark');
+    })();
+    </script>
+    <link rel="stylesheet" href="./landing.css">
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-night-bg dark:text-slate-100 font-sans antialiased islamic-pattern min-h-screen flex flex-col transition-colors duration-300 selection:bg-brand-200 selection:text-brand-900 pb-20 lg:pb-0">
 
@@ -324,6 +342,322 @@
         </div>
     </div>
 
+    <!-- ===== الصفحة التعريفية (landing): تظهر للزائر الجديد وعند #welcome. تنسيقها في landing.css وسلوكها في js/landing.js ===== -->
+    <div id="landing" class="ld" aria-label="التعريف بزاد الإمام">
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+            <defs>
+                <symbol id="ld-i-logo" viewBox="0 0 24 24"><path d="M4 21h16" /><path d="M6 21V11a6 6 0 0 1 12 0v10" /><path d="M12 3v2" /><path d="M9 21v-5a3 3 0 0 1 6 0v5" /></symbol>
+                <symbol id="ld-i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></symbol>
+                <symbol id="ld-i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></symbol>
+                <symbol id="ld-i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+                <symbol id="ld-i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></symbol>
+                <symbol id="ld-i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1" /><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8" /><path d="M12 8c-1.5-3-5-3.5-5-1.2C7 8 9 8 12 8zM12 8c1.5-3 5-3.5 5-1.2C17 8 15 8 12 8z" /></symbol>
+                <symbol id="ld-i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /><path d="M3 3l18 18" /></symbol>
+                <symbol id="ld-i-devices" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="10" rx="2" /><path d="M6 19h6M9 15v4" /><rect x="17" y="9" width="5" height="10" rx="1.5" /></symbol>
+                <symbol id="ld-i-offline" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0" /><circle cx="12" cy="19.5" r="1" /><path d="M3 3l18 18" /></symbol>
+                <symbol id="ld-i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /><path d="M8 15l2.5 2.5L16 13" /></symbol>
+                <symbol id="ld-i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" /><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" /></symbol>
+                <symbol id="ld-i-review" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16" /><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8" /><path d="M21 3v5h-5M3 21v-5h5" /></symbol>
+                <symbol id="ld-i-night" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" /><path d="M17 4l.7 1.8L19.5 6.5l-1.8.7L17 9l-.7-1.8-1.8-.7 1.8-.7z" /></symbol>
+                <symbol id="ld-i-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" /></symbol>
+                <symbol id="ld-i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></symbol>
+                <symbol id="ld-i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1.5" /></symbol>
+                <symbol id="ld-i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12" /><path d="M3.5 6l1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2" /></symbol>
+                <symbol id="ld-i-chart" viewBox="0 0 24 24"><path d="M3 21h18" /><path d="M6 17v-5M11 17V7M16 17v-8M21 17v-3" /></symbol>
+                <symbol id="ld-i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" /></symbol>
+                <symbol id="ld-i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></symbol>
+                <symbol id="ld-i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></symbol>
+                <symbol id="ld-i-pillar" viewBox="0 0 24 24"><path d="M4 21h16M6 21V10M10 21V10M14 21V10M18 21V10M3 10h18L12 3z" /></symbol>
+            </defs>
+        </svg>
+
+        <a class="ld-skip" href="#ld-about" data-ld-scroll="about">تخطَّ إلى المحتوى</a>
+
+        <!-- ===== الشريط العلوي ===== -->
+        <header class="ld-header" id="ld-header">
+            <div class="ld-container ld-header-row">
+                <a class="ld-brand" href="#welcome" data-ld-scroll="top" aria-label="زاد الإمام — أعلى الصفحة">
+                    <span class="ld-brand-mark"><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-logo" /></svg></span>
+                    <span class="ld-brand-name">زاد الإمام</span>
+                </a>
+                <nav class="ld-nav" aria-label="أقسام الصفحة">
+                    <a href="#ld-top" data-ld-scroll="top">الرئيسية</a>
+                    <a href="#ld-about" data-ld-scroll="about">عن المنصة</a>
+                    <a href="#ld-features" data-ld-scroll="features">المميزات</a>
+                    <a href="#ld-how" data-ld-scroll="how">كيف تبدأ؟</a>
+                    <a href="#ld-faq" data-ld-scroll="faq">الأسئلة الشائعة</a>
+                </nav>
+                <div class="ld-header-actions">
+                    <button type="button" class="ld-icon-btn ld-theme-btn" data-ld-theme aria-pressed="false" aria-label="تبديل الوضع الليلي والنهاري">
+                        <svg class="ld-ico ld-ico-moon" aria-hidden="true"><use href="#ld-i-moon" /></svg>
+                        <svg class="ld-ico ld-ico-sun" aria-hidden="true"><use href="#ld-i-sun" /></svg>
+                    </button>
+                    <a class="ld-btn ld-btn-primary ld-btn-sm" href="#today" data-ld-go="today" data-ld-intro>دخول المنصة</a>
+                    <button type="button" class="ld-icon-btn ld-menu-btn" id="ld-menu-btn" aria-expanded="false" aria-controls="ld-menu" aria-label="قائمة أقسام الصفحة">
+                        <svg class="ld-ico ld-ico-open" aria-hidden="true"><use href="#ld-i-menu" /></svg>
+                        <svg class="ld-ico ld-ico-close" aria-hidden="true"><use href="#ld-i-x" /></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="ld-menu" id="ld-menu" hidden>
+                <nav class="ld-container" aria-label="أقسام الصفحة (قائمة الهاتف)">
+                    <a href="#ld-about" data-ld-scroll="about">عن المنصة</a>
+                    <a href="#ld-features" data-ld-scroll="features">المميزات</a>
+                    <a href="#ld-how" data-ld-scroll="how">كيف تبدأ؟</a>
+                    <a href="#ld-tour" data-ld-scroll="tour">جولة داخل المنصة</a>
+                    <a href="#ld-faq" data-ld-scroll="faq">الأسئلة الشائعة</a>
+                    <button type="button" class="ld-menu-theme" data-ld-theme aria-pressed="false">
+                        <svg class="ld-ico ld-ico-moon" aria-hidden="true"><use href="#ld-i-moon" /></svg>
+                        <svg class="ld-ico ld-ico-sun" aria-hidden="true"><use href="#ld-i-sun" /></svg>
+                        <span>تبديل الوضع الليلي والنهاري</span>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <div id="ld-main" tabindex="-1">
+            <!-- ===== الواجهة الرئيسية ===== -->
+            <section class="ld-hero" id="ld-top" aria-labelledby="ld-h1">
+                <div class="ld-hero-bg" aria-hidden="true"></div>
+                <div class="ld-container ld-hero-grid">
+                    <div class="ld-hero-copy">
+                        <p class="ld-eyebrow">منصة مجانية لأئمة المساجد</p>
+                        <h1 id="ld-h1" class="ld-h1">زاد الإمام</h1>
+                        <p class="ld-tagline">رفيقك إلى المحراب</p>
+                        <p class="ld-lead">رحلة متكاملة لإعداد إمام التراويح والتهجد، تبدأ من التأهيل الإيماني والعلمي والصوتي، وتمر بمراجعة القرآن وتثبيت المحفوظ، وصولًا إلى تحضير ليالي رمضان والارتقاء برسالة المحراب.</p>
+                        <div class="ld-cta-row">
+                            <a class="ld-btn ld-btn-primary ld-btn-lg" href="#today" data-ld-go="today" data-ld-intro>
+                                <span>ابدأ رحلتك الآن</span><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-arrow" /></svg>
+                            </a>
+                            <a class="ld-btn ld-btn-ghost ld-btn-lg" href="#ld-about" data-ld-scroll="about">اكتشف المنصة</a>
+                        </div>
+                        <ul class="ld-perks" aria-label="مزايا سريعة">
+                            <li><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-gift" /></svg><span>مجاني بالكامل</span></li>
+                            <li><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-user" /></svg><span>دون إنشاء حساب</span></li>
+                            <li><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-devices" /></svg><span>يعمل على الهاتف والحاسوب</span></li>
+                            <li><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-offline" /></svg><span>يدعم الاستخدام دون إنترنت للمحتوى المحفوظ</span></li>
+                        </ul>
+                    </div>
+                    <div class="ld-hero-art">
+                        <div class="ld-art-frame">
+                            <img src="./assets/landing/hero.svg" width="600" height="680" alt="رسم لمحراب مسجد بإضاءة هادئة ومصحف على حامل خشبي" fetchpriority="high" decoding="async">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== في أرقام ===== -->
+            <section class="ld-section ld-stats-sec" aria-labelledby="ld-h-stats">
+                <div class="ld-container">
+                    <h2 id="ld-h-stats" class="ld-h2 ld-center">رحلة متكاملة في أرقام</h2>
+                    <ul class="ld-stats">
+                        <li class="ld-reveal"><span class="ld-stat-num">50</span><span class="ld-stat-unit">يومًا</span><span class="ld-stat-label">للتأهيل والاستعداد</span></li>
+                        <li class="ld-reveal"><span class="ld-stat-num">30</span><span class="ld-stat-unit">جزءًا</span><span class="ld-stat-label">للمراجعة والتثبيت</span></li>
+                        <li class="ld-reveal"><span class="ld-stat-num">30</span><span class="ld-stat-unit">ليلة</span><span class="ld-stat-label">للتحضير والإمامة</span></li>
+                        <li class="ld-reveal"><span class="ld-stat-num">30</span><span class="ld-stat-unit">خُلُقًا</span><span class="ld-stat-label">في أخلاق الإمام</span></li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ===== عن زاد الإمام ===== -->
+            <section class="ld-section ld-about" id="ld-about" aria-labelledby="ld-h-about">
+                <div class="ld-container ld-about-grid">
+                    <div class="ld-about-copy ld-reveal">
+                        <h2 id="ld-h-about" class="ld-h2">للمحراب زادٌ، وللإمامة رسالة</h2>
+                        <p>الإمامة مسؤولية عظيمة تتطلب من صاحبها استعدادًا متكاملًا، يجمع بين إتقان المحفوظ، وفهم معاني القرآن، والتأهيل العلمي والفقهي، والعناية بالقلب والنية.</p>
+                        <p>ومن هنا جاءت فكرة زاد الإمام، لتكون رفيقًا عمليًا للإمام في رحلته مع القرآن والمحراب، وتجمع له أدوات الاستعداد والمراجعة والتحضير في مكان واحد.</p>
+                    </div>
+                    <ul class="ld-pillars ld-reveal" aria-label="ما يجمعه زاد الإمام">
+                        <li><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-review" /></svg><span>إتقان المحفوظ</span></li>
+                        <li><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-book" /></svg><span>فهم معاني القرآن</span></li>
+                        <li><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-pillar" /></svg><span>التأهيل العلمي والفقهي</span></li>
+                        <li><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-heart" /></svg><span>العناية بالقلب والنية</span></li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ===== المميزات ===== -->
+            <section class="ld-section ld-features" id="ld-features" aria-labelledby="ld-h-features">
+                <div class="ld-container">
+                    <header class="ld-sec-head ld-center">
+                        <h2 id="ld-h-features" class="ld-h2">كل ما تحتاجه في رحلتك إلى المحراب</h2>
+                        <p class="ld-sub">أدوات متكاملة تجمع بين العلم والمراجعة والاستعداد الإيماني والعملي.</p>
+                    </header>
+                    <div class="ld-cards">
+                        <article class="ld-card ld-reveal">
+                            <span class="ld-card-ico"><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-calendar" /></svg></span>
+                            <h3>خطة الخمسين يومًا</h3>
+                            <p>برنامج تأهيلي متدرج يساعدك على تنظيم استعدادك لرمضان من خلال مهام يومية ودروس مرئية ومراجعة منتظمة للقرآن الكريم.</p>
+                            <a class="ld-link" href="#plan" data-ld-go="plan"><span>استكشف الخطة</span><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-arrow" /></svg></a>
+                        </article>
+                        <article class="ld-card ld-reveal">
+                            <span class="ld-card-ico"><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-book" /></svg></span>
+                            <h3>أكاديمية التأهيل</h3>
+                            <p>بطاقات علمية وعملية تعتني بالتأهيل الإيماني والفقهي والصوتي، وتساعد الإمام على الاستعداد لرسالته في المحراب.</p>
+                            <a class="ld-link" href="#academy" data-ld-go="academy"><span>استكشف الأكاديمية</span><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-arrow" /></svg></a>
+                        </article>
+                        <article class="ld-card ld-reveal">
+                            <span class="ld-card-ico"><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-review" /></svg></span>
+                            <h3>المراجعة والتثبيت</h3>
+                            <p>تابع مستوى إتقانك لأجزاء القرآن، وسجّل المواضع التي تتفلّت منك، واستفد من التكرار المتباعد ومراجعة المتشابهات.</p>
+                            <a class="ld-link" href="#review" data-ld-go="review"><span>ابدأ المراجعة</span><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-arrow" /></svg></a>
+                        </article>
+                        <article class="ld-card ld-reveal">
+                            <span class="ld-card-ico"><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-night" /></svg></span>
+                            <h3>ليالي رمضان</h3>
+                            <p>حضّر لكل ليلة من ليالي التراويح من خلال التفسير وغريب الكلمات وأسباب النزول والخواطر والمسابقات وتنبيهات الحفظ.</p>
+                            <a class="ld-link" href="#ramadan" data-ld-go="ramadan"><span>استكشف الليالي</span><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-arrow" /></svg></a>
+                        </article>
+                        <article class="ld-card ld-reveal">
+                            <span class="ld-card-ico"><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-heart" /></svg></span>
+                            <h3>أخلاق الإمام</h3>
+                            <p>ثلاثون خُلُقًا تصحب الإمام في رحلته، وتعينه على العناية بآداب الإمامة وتعاملاته مع المصلين وأداء رسالته.</p>
+                            <a class="ld-link" href="#ramadan" data-ld-go="ramadan"><span>استكشف أخلاق الإمام</span><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-arrow" /></svg></a>
+                        </article>
+                        <article class="ld-card ld-reveal">
+                            <span class="ld-card-ico"><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-clock" /></svg></span>
+                            <h3>الأوراد والختمات</h3>
+                            <p>تابع أورادك اليومية وختمتك الشخصية وختمة المحراب، واستفد من أدوات متابعة الثبات ومحاسبة النفس.</p>
+                            <a class="ld-link" href="#awrad" data-ld-go="awrad"><span>استكشف الأوراد</span><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-arrow" /></svg></a>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== معك في كل مرحلة ===== -->
+            <section class="ld-section ld-journey" aria-labelledby="ld-h-journey">
+                <div class="ld-container">
+                    <h2 id="ld-h-journey" class="ld-h2 ld-center">معك في كل مرحلة</h2>
+                    <ol class="ld-timeline">
+                        <li class="ld-phase ld-reveal">
+                            <span class="ld-phase-dot" aria-hidden="true">1</span>
+                            <h3>قبل رمضان</h3>
+                            <ul>
+                                <li>الاستعداد الإيماني والعلمي.</li>
+                                <li>مراجعة المحفوظ.</li>
+                                <li>التأهيل الصوتي والفقهي.</li>
+                                <li>تنفيذ خطة الخمسين يومًا.</li>
+                            </ul>
+                        </li>
+                        <li class="ld-phase ld-reveal">
+                            <span class="ld-phase-dot" aria-hidden="true">2</span>
+                            <h3>خلال رمضان</h3>
+                            <ul>
+                                <li>تحضير مقدار القراءة لكل ليلة.</li>
+                                <li>مراجعة مواضع التثبيت.</li>
+                                <li>الاستفادة من التفسير والخواطر.</li>
+                                <li>متابعة ختمة المحراب.</li>
+                                <li>الاستعداد للتهجد.</li>
+                            </ul>
+                        </li>
+                        <li class="ld-phase ld-reveal">
+                            <span class="ld-phase-dot" aria-hidden="true">3</span>
+                            <h3>بعد رمضان</h3>
+                            <ul>
+                                <li>مواصلة مراجعة القرآن.</li>
+                                <li>العناية بالأوراد الشخصية.</li>
+                                <li>الاستمرار في تثبيت المحفوظ.</li>
+                                <li>الاستفادة من المحتوى المتاح طوال العام.</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- ===== كيف تبدأ؟ ===== -->
+            <section class="ld-section ld-how" id="ld-how" aria-labelledby="ld-h-how">
+                <div class="ld-container">
+                    <h2 id="ld-h-how" class="ld-h2 ld-center">ابدأ رحلتك في ثلاث خطوات</h2>
+                    <ol class="ld-steps">
+                        <li class="ld-step ld-reveal"><span class="ld-step-ico"><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-target" /></svg></span><h3>اختر هدفك</h3><p>حدد ما تحتاج إليه من التأهيل أو المراجعة أو تحضير ليالي رمضان.</p></li>
+                        <li class="ld-step ld-reveal"><span class="ld-step-ico"><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-list" /></svg></span><h3>تابع مهامك اليومية</h3><p>تعرف على المطلوب منك كل يوم وانتقل مباشرة إلى الدروس والمراجعات والأنشطة المناسبة.</p></li>
+                        <li class="ld-step ld-reveal"><span class="ld-step-ico"><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-chart" /></svg></span><h3>راقب تقدمك</h3><p>تابع ما أنجزته واستكمل رحلتك من حيث توقفت.</p></li>
+                    </ol>
+                    <p class="ld-center"><a class="ld-btn ld-btn-primary ld-btn-lg" href="#today" data-ld-go="today" data-ld-intro><span>ابدأ الآن مجانًا</span><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-arrow" /></svg></a></p>
+                </div>
+            </section>
+
+            <!-- ===== جولة داخل زاد الإمام ===== -->
+            <section class="ld-section ld-tour" id="ld-tour" aria-labelledby="ld-h-tour" data-ld-tour>
+                <div class="ld-container">
+                    <header class="ld-sec-head ld-center">
+                        <h2 id="ld-h-tour" class="ld-h2">جولة داخل زاد الإمام</h2>
+                        <p class="ld-sub">لقطات حقيقية من التطبيق، التُقطت ببيانات تجريبية.</p>
+                    </header>
+                    <div class="ld-tour-wrap">
+                        <button type="button" class="ld-icon-btn ld-tour-btn" data-ld-tour-prev aria-label="الشاشة السابقة"><svg class="ld-ico ld-ico-flip" aria-hidden="true"><use href="#ld-i-arrow" /></svg></button>
+                        <div class="ld-tour-track" tabindex="0" role="group" aria-roledescription="معرض صور" aria-label="شاشات التطبيق، مرّر أفقيًا للتنقل">
+                            <figure class="ld-shot"><div class="ld-phone"><img src="./assets/landing/tour-today.webp" width="585" height="1200" loading="lazy" decoding="async" alt="لوحة اليوم في زاد الإمام: مهام اليوم وبطاقة الدرس"></div><figcaption>لوحة اليوم</figcaption></figure>
+                            <figure class="ld-shot"><div class="ld-phone"><img src="./assets/landing/tour-plan.webp" width="585" height="1200" loading="lazy" decoding="async" alt="خطة التأهيل لمدة 50 يومًا مع شبكة الأيام"></div><figcaption>خطة التأهيل</figcaption></figure>
+                            <figure class="ld-shot"><div class="ld-phone"><img src="./assets/landing/tour-review.webp" width="585" height="1200" loading="lazy" decoding="async" alt="المراجعة والتثبيت: خريطة إتقان الأجزاء ودفتر التثبيت"></div><figcaption>المراجعة والتثبيت</figcaption></figure>
+                            <figure class="ld-shot"><div class="ld-phone"><img src="./assets/landing/tour-ramadan.webp" width="585" height="1200" loading="lazy" decoding="async" alt="تحضير ليلة من ليالي رمضان"></div><figcaption>تحضير ليالي رمضان</figcaption></figure>
+                        </div>
+                        <button type="button" class="ld-icon-btn ld-tour-btn" data-ld-tour-next aria-label="الشاشة التالية"><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-arrow" /></svg></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== الأسئلة الشائعة ===== -->
+            <section class="ld-section ld-faq" id="ld-faq" aria-labelledby="ld-h-faq">
+                <div class="ld-container ld-faq-wrap">
+                    <h2 id="ld-h-faq" class="ld-h2 ld-center">الأسئلة الشائعة</h2>
+                    <div class="ld-faq-list">
+                        <details class="ld-q"><summary>هل منصة زاد الإمام مجانية؟</summary><div class="ld-a"><p>نعم، يمكنك الاستفادة من المنصة ومحتواها دون اشتراكات أو رسوم.</p></div></details>
+                        <details class="ld-q"><summary>هل أحتاج إلى إنشاء حساب؟</summary><div class="ld-a"><p>يمكنك البدء باستخدام المنصة مباشرة دون الحاجة إلى إنشاء حساب شخصي.</p></div></details>
+                        <details class="ld-q"><summary>هل يمكنني استخدام المنصة على الهاتف؟</summary><div class="ld-a"><p>نعم، تعمل المنصة على الهواتف والأجهزة اللوحية وأجهزة الكمبيوتر.</p></div></details>
+                        <details class="ld-q"><summary>هل تعمل المنصة دون اتصال بالإنترنت؟</summary><div class="ld-a"><p>يمكن الاستفادة من المحتوى المحفوظ بعد تحميله على الجهاز، بينما تحتاج بعض الخدمات مثل الفيديوهات والوظائف السحابية إلى اتصال بالإنترنت.</p></div></details>
+                        <details class="ld-q"><summary>هل يمكنني البدء بعد انطلاق خطة الخمسين يومًا؟</summary><div class="ld-a"><p>نعم، يمكنك تصفح أيام الخطة والعودة إلى الأيام السابقة والاستفادة من المحتوى بحسب احتياجك.</p></div></details>
+                        <details class="ld-q"><summary>هل بياناتي الشخصية محفوظة؟</summary><div class="ld-a">
+                            <p>تقدّمك في الخطة والمراجعة والأوراد والختمات والملاحظات ودفتر التثبيت يُحفظ على جهازك أنت (في تخزين المتصفح)، ولا يُرسل إلى أي خادم.</p>
+                            <p>مشاركة إحصاءات الاستخدام اختيارية ومعطّلة افتراضيًا، وتُفعَّل من الإعدادات فقط. وإن فعّلتها أُرسل إلى المشرف كنيتك وأرقام تقدمك العامة ومعرّف جهاز عشوائي، فهي ليست مجهولة تمامًا. ويمكنك إيقافها في أي وقت فيُحذف سجل جهازك من الخادم.</p>
+                            <p>لأن البيانات على جهازك، فصدّر نسخة احتياطية من الإعدادات قبل تغيير الجهاز أو مسح بيانات المتصفح، حتى لا تفقد تقدمك.</p>
+                        </div></details>
+                        <details class="ld-q"><summary>كيف يمكنني تثبيت المنصة على هاتفي؟</summary><div class="ld-a">
+                            <p><strong>أندرويد (Chrome):</strong> افتح قائمة المتصفح (النقاط الثلاث) ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p>
+                            <p><strong>آيفون (Safari):</strong> اضغط زر المشاركة ثم اختر «إضافة إلى الشاشة الرئيسية».</p>
+                            <p>تختلف أسماء الخيارات قليلًا بحسب المتصفح والجهاز.</p>
+                        </div></details>
+                        <details class="ld-q"><summary>هل يمكنني الاستفادة من المنصة خارج رمضان؟</summary><div class="ld-a"><p>نعم. المراجعة والتثبيت (خريطة الإتقان ودفتر التثبيت والمتشابهات)، وأكاديمية التأهيل، والأوراد والختمات، وخطة الخمسين يومًا، كلها متاحة طوال العام، ويمكنك تصفح بطاقات الليالي في أي وقت.</p></div></details>
+                        <details class="ld-q"><summary>كيف أرسل اقتراحًا أو أبلغ عن خطأ؟</summary><div class="ld-a">
+                            <p>من داخل التطبيق: افتح «المزيد» ثم «مقترحات الأئمة» لإرسال اقتراح، أو من «الإعدادات» ثم «دليل الاستخدام والإبلاغ عن خطأ» لتبليغ خطأ في المحتوى.</p>
+                            <p><a class="ld-link" href="#today" data-ld-go="today" data-ld-open="suggest"><span>افتح نموذج الاقتراحات</span><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-arrow" /></svg></a></p>
+                        </div></details>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== الدعوة الختامية ===== -->
+            <section class="ld-final" aria-labelledby="ld-h-final">
+                <div class="ld-final-bg" aria-hidden="true"></div>
+                <div class="ld-container ld-center ld-final-inner">
+                    <h2 id="ld-h-final" class="ld-h2">ابدأ رحلتك إلى المحراب</h2>
+                    <p>اجعل لكل يوم نصيبًا من العلم والمراجعة والعمل، واستعد لرمضان بخطوات واضحة ورفقة تعينك على الثبات.</p>
+                    <a class="ld-btn ld-btn-gold ld-btn-xl" href="#today" data-ld-go="today" data-ld-intro><span>ابدأ رحلتك مع زاد الإمام</span><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-arrow" /></svg></a>
+                </div>
+            </section>
+        </div>
+
+        <!-- ===== التذييل ===== -->
+        <footer class="ld-footer">
+            <div class="ld-container ld-footer-grid">
+                <div class="ld-footer-brand">
+                    <span class="ld-brand"><span class="ld-brand-mark"><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-logo" /></svg></span><span class="ld-brand-name">زاد الإمام</span></span>
+                    <p>رفيق إمام التراويح والتهجد: تأهيل ومراجعة وتحضير في مكان واحد.</p>
+                    <p class="ld-dua">نسأل الله أن ينفع بهذا العمل، وأن يجعله خالصًا لوجهه الكريم.</p>
+                </div>
+                <nav class="ld-footer-links" aria-label="روابط التذييل">
+                    <a href="#today" data-ld-go="today" data-ld-intro>دخول التطبيق</a>
+                    <a href="#ld-about" data-ld-scroll="about">عن المنصة</a>
+                    <a href="#ld-features" data-ld-scroll="features">المميزات</a>
+                    <a href="#ld-faq" data-ld-scroll="faq">الأسئلة الشائعة</a>
+                    <a href="#today" data-ld-go="today" data-ld-open="privacy">سياسة الخصوصية</a>
+                    <a href="#today" data-ld-go="today" data-ld-open="suggest">الاقتراحات والإبلاغ عن الأخطاء</a>
+                </nav>
+            </div>
+            <div class="ld-container ld-footer-bottom"><span>زاد الإمام<span data-ld-version></span></span></div>
+        </footer>
+    </div>
+
     <script defer src="./version.js"></script>
     <script defer src="./calendar.js"></script>
     <script defer src="./js/data.js"></script>
@@ -334,10 +668,18 @@
     <script defer src="./js/settings-admin.js"></script>
     <script defer src="./js/nights-data.js"></script>
     <script defer src="./js/boot.js"></script>
+    <script defer src="./js/landing.js"></script>
 
     <!-- ==========================================================================
          8. طبقة التتبع السحابي الصامت (Firebase Realtime Database + Anonymous Auth)
          ========================================================================== -->
-    <script type="module" src="./cloud.js"></script>
+    <script>
+        /* لا يُحمَّل Firebase ولا يحدث اتصال سحابي أثناء عرض الصفحة التعريفية؛ يُحمَّل عند دخول التطبيق */
+        (function () {
+            function loadCloud() { var s = document.createElement('script'); s.type = 'module'; s.src = './cloud.js'; document.body.appendChild(s); }
+            if (document.documentElement.getAttribute('data-mode') === 'landing') window.addEventListener('zad:enter', loadCloud, { once: true });
+            else loadCloud();
+        })();
+    </script>
 </body>
 </html>
