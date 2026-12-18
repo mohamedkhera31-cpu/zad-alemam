@@ -161,7 +161,7 @@
             const items = [
                 navEntry('academy', 'بطاقات الصوت والقلوب والفقه'),
                 navEntry('awrad', 'أورادك الخاصة والختمات والأذكار'),
-                { fn: 'openLanding()', label: 'عن زاد الإمام', sub: 'تعريف بالمنصة ومميزاتها وكيف تبدأ', ic: '<circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path>' },
+                { fn: 'openLanding()', label: 'الصفحة الرئيسية — عن زاد الإمام', sub: 'تعريف بالمنصة ومميزاتها وكيف تبدأ', ic: '<circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path>' },
                 { fn: 'reopenOnboarding()', label: 'دليل الاستخدام', sub: 'مقدمة سريعة عن التطبيق', ic: '<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>' },
                 { fn: 'openPrivacyInfo()', label: 'الخصوصية', sub: 'ما الذي يُخزَّن وأين', ic: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>' },
                 { fn: 'openSuggestionModal()', label: 'مقترحات الأئمة', sub: 'أرسل اقتراحاً أو ملاحظة للمشرف', ic: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>' },

@@ -121,6 +121,14 @@
     }
     syncThemeButtons();
 
+    /* ---------- مستخدم سابق: زرّا الدخول الرئيسيان يصبحان «العودة إلى التطبيق» (النص فقط؛ الوجهة والسلوك كما هما) ---------- */
+    if (hasStoredState()) {
+        var hdrGo = root.querySelector('#ld-header [data-ld-go="today"]');
+        if (hdrGo) hdrGo.textContent = 'العودة إلى التطبيق';
+        var heroGo = root.querySelector('.ld-cta-row [data-ld-go="today"] span');
+        if (heroGo) heroGo.textContent = 'العودة إلى التطبيق';
+    }
+
     /* ---------- الشريط العلوي ---------- */
     var header = document.getElementById('ld-header');
     function onScroll() { if (header) header.classList.toggle('is-scrolled', window.scrollY > 8); }
