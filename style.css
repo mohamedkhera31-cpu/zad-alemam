@@ -101,3 +101,13 @@ html, body { max-width: 100%; overflow-x: hidden; }
 
 .app-header a { min-height: 44px; }
 a[target="_blank"].px-3 { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* ===== حدّ أدنى 14px للنصوص (إمكانية القراءة لكبار السن) ===== */
+.text-xs, [class~="text-[11px]"], [class~="text-[10px]"], [class*="sm:text-xs"] { font-size: .875rem !important; line-height: 1.5 !important; }
+.menu-sub { font-size: .875rem; }
+
+/* تباين: نص slate-400 على خلفية فاتحة لا يحقق 4.5:1؛ نغمّقه في الوضع الفاتح فقط */
+html:not(.dark) .text-slate-400 { color: #64748b; }
+
+/* حجز مساحة الشريط الجانبي قبل بنائه بالجافاسكريبت (منع إزاحة التخطيط CLS) */
+#desktop-nav { min-height: 19.125rem; }

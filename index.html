@@ -24,7 +24,8 @@
     <!-- خطوط عربية واضحة ومريحة للقراءة (Cairo و Amiri) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap"></noscript>
 
     <!-- تنسيقات Tailwind مبنية مسبقاً (tailwind.css) بدل الـ CDN -->
     <link rel="stylesheet" href="./tailwind.css">
@@ -71,8 +72,26 @@
         <!-- الشريط الجانبي للحاسوب -->
         <aside class="hidden lg:flex flex-col w-64 shrink-0 gap-2 sticky top-24 self-start">
             <nav id="desktop-nav" class="bg-white dark:bg-night-card rounded-2xl border border-slate-200/80 dark:border-night-border p-2.5 flex flex-col gap-1 shadow-sm">
-                <!-- تُبنى عبر جافاسكريبت -->
-            </nav>
+        <a href="#today" onclick="navClick(event, 'home')" aria-current="page" class="nav-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition-all bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-200 border border-brand-200/70 dark:border-brand-700/40">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        <span>لوحة اليوم</span>
+        </a><a href="#plan" onclick="navClick(event, 'plan50')" class="nav-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-night-soft">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <span>خطة 50 يوماً</span>
+        </a><a href="#academy" onclick="navClick(event, 'academy')" class="nav-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-night-soft">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+        <span>أكاديمية التأهيل</span>
+        </a><a href="#review" onclick="navClick(event, 'review')" class="nav-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-night-soft">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+        <span>المراجعة والتثبيت</span>
+        </a><a href="#ramadan" onclick="navClick(event, 'ramadan')" class="nav-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-night-soft">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        <span>ليالي رمضان</span>
+        </a><a href="#awrad" onclick="navClick(event, 'awrad')" class="nav-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-night-soft">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        <span>الميزان والختمات</span>
+        </a>
+    </nav>
             <div class="bg-gradient-to-br from-brand-50 to-skysoft-50 dark:from-night-card dark:to-night-soft rounded-2xl border border-brand-200/60 dark:border-night-border p-4 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                 <p class="font-bold text-brand-800 dark:text-brand-200 mb-1">تذكير الإخلاص</p>
                 <p>اجعل مقصودك الأول من الوقوف في المحراب رضا الله تعالى وإبلاغ كلامه، لا انتظار ثناء الناس.</p>
@@ -87,53 +106,111 @@
 
     <!-- شريط التنقل السفلي للهواتف -->
     <nav id="mobile-nav" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-night-card/95 backdrop-blur-md border-t border-slate-200 dark:border-night-border px-1 py-1.5 flex items-center justify-around shadow-lg">
-        <!-- تُبنى عبر جافاسكريبت -->
+        <a href="#today" onclick="navClick(event, 'home')" aria-current="page" class="nav-link mnav-link flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-xl font-bold transition-all bg-brand-50 dark:bg-brand-900/35 text-brand-700 dark:text-brand-200">
+        <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        <span class="max-w-full">اليوم</span>
+        </a><a href="#plan" onclick="navClick(event, 'plan50')" class="nav-link mnav-link flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-xl font-bold transition-all text-slate-500 dark:text-slate-400">
+        <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <span class="max-w-full">خطتي</span>
+        </a><a href="#review" onclick="navClick(event, 'review')" class="nav-link mnav-link flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-xl font-bold transition-all text-slate-500 dark:text-slate-400">
+        <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+        <span class="max-w-full">المراجعة</span>
+        </a><a href="#ramadan" onclick="navClick(event, 'ramadan')" class="nav-link mnav-link flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-xl font-bold transition-all text-slate-500 dark:text-slate-400">
+        <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        <span class="max-w-full">رمضان</span>
+        </a><button type="button" onclick="toggleMenu()" aria-haspopup="true" aria-controls="app-menu-list" class="nav-link mnav-link flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-xl font-bold transition-all text-slate-500 dark:text-slate-400">
+        <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="19" cy="12" r="1.5"></circle></svg>
+        <span>المزيد</span>
+        </button>
     </nav>
 
-    <!-- نافذة الإعدادات والنسخ الاحتياطي -->
-    <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-        <div class="bg-white dark:bg-night-card w-full max-w-md rounded-2xl border border-slate-200 dark:border-night-border shadow-xl overflow-hidden fade-in">
-            <div class="px-5 py-4 border-b border-slate-100 dark:border-night-border flex items-center justify-between">
-                <h3 class="font-bold text-lg text-slate-900 dark:text-white">الإعدادات والنسخ الاحتياطي</h3>
-                <button aria-label="إغلاق" onclick="closeSettingsModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-night-soft text-slate-500">✕</button>
+    <!-- نافذة الإعدادات (أقسام مرتبة) -->
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-3 sm:p-4" onkeydown="if(event.key==='Escape') closeSettingsModal()">
+        <div role="dialog" aria-modal="true" aria-labelledby="settings-title" class="bg-white dark:bg-night-card w-full max-w-md max-h-[90vh] max-h-[90dvh] flex flex-col rounded-2xl border border-slate-200 dark:border-night-border shadow-xl overflow-hidden fade-in">
+            <div class="px-5 py-3 border-b border-slate-100 dark:border-night-border flex items-center justify-between shrink-0">
+                <h3 id="settings-title" class="font-bold text-lg text-slate-900 dark:text-white">الإعدادات</h3>
+                <button type="button" aria-label="إغلاق الإعدادات" onclick="closeSettingsModal()" class="min-h-[44px] min-w-[44px] rounded-lg hover:bg-slate-100 dark:hover:bg-night-soft text-slate-500">✕</button>
             </div>
-            <div class="p-5 space-y-4 text-sm">
-                <div>
-                    <label class="block font-bold mb-1.5 text-slate-700 dark:text-slate-200">الكنية أو الاسم المختصر (يظهر لك فقط)</label>
-                    <input id="setting-nickname" type="text" placeholder="مثال: أبو عبد الله" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft focus:outline-none focus:ring-2 focus:ring-brand-500">
-                </div>
-                <div>
-                    <label for="setting-phase" class="block font-bold mb-1.5 text-slate-700 dark:text-slate-200">مرحلة التطبيق</label>
-                    <select id="setting-phase" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft focus:outline-none focus:ring-2 focus:ring-brand-500">
-                        <option value="pre_ramadan">الاستعداد (قبل رمضان)</option>
-                        <option value="ramadan">رمضان (ليالي القيام)</option>
-                    </select>
-                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">تنتقل تلقائياً إلى «رمضان» عند بدء الشهر، ويمكنك تغييرها هنا في أي وقت.</p>
-                </div>
-                <div class="grid grid-cols-2 gap-3">
+            <div class="p-5 space-y-6 text-base overflow-y-auto min-w-0">
+
+                <section aria-labelledby="set-h-general" class="space-y-3">
+                    <h4 id="set-h-general" class="font-extrabold text-brand-700 dark:text-brand-200">المظهر والعرض</h4>
                     <div>
-                        <label class="block font-bold mb-1.5 text-slate-700 dark:text-slate-200">الأيام المتبقية (اتركه فارغاً للتلقائي)</label>
-                        <input id="setting-days-left" type="number" min="0" max="120" placeholder="تلقائي" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <label for="setting-nickname" class="block font-bold mb-1.5 text-slate-700 dark:text-slate-200">الكنية أو الاسم المختصر</label>
+                        <input id="setting-nickname" type="text" maxlength="40" placeholder="مثال: أبو عبد الله" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">يظهر في التحية على جهازك. لا يُرسل إلى الخادم إلا إذا وافقت على مشاركة الإحصاءات المجهولة.</p>
+                    </div>
+                    <button type="button" onclick="toggleDarkMode(); openSettingsModal();" class="min-h-[44px] py-2.5 px-3 rounded-xl font-bold border text-center cursor-pointer transition-colors w-full bg-slate-50 dark:bg-night-soft border-slate-200 dark:border-night-border text-slate-700 dark:text-slate-200" id="setting-dark-btn">تبديل الوضع الليلي / النهاري</button>
+                </section>
+
+                <section aria-labelledby="set-h-season" class="space-y-3">
+                    <h4 id="set-h-season" class="font-extrabold text-brand-700 dark:text-brand-200">الموسم والتاريخ</h4>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">بداية رمضان تختلف بحسب بلدك وثبوت الرؤية. اضبطها هنا إن اختلفت عن المتوقع.</p>
+                    <div>
+                        <label for="setting-phase" class="block font-bold mb-1.5 text-slate-700 dark:text-slate-200">مرحلة التطبيق</label>
+                        <select id="setting-phase" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <option value="auto">تلقائي بحسب التاريخ (موصى به)</option>
+                            <option value="pre_ramadan">الاستعداد (قبل رمضان) — يدوي</option>
+                            <option value="ramadan">رمضان (ليالي القيام) — يدوي</option>
+                        </select>
                     </div>
                     <div>
-                        <label class="block font-bold mb-1.5 text-slate-700 dark:text-slate-200">رقم الليلة في رمضان</label>
-                        <input id="setting-current-night" type="number" min="1" max="30" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <label for="setting-first-night" class="block font-bold mb-1.5 text-slate-700 dark:text-slate-200">تاريخ أول ليلة من رمضان</label>
+                        <input id="setting-first-night" type="date" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <p id="setting-first-fast" class="text-sm text-slate-500 dark:text-slate-400 mt-1"></p>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">الليلة تبدأ من المغرب، وأول يوم صيام هو اليوم التالي لأول ليلة.</p>
                     </div>
-                </div>
-                <button onclick="saveGeneralSettings()" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold transition-colors">حفظ الإعدادات</button>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="min-w-0">
+                            <label for="setting-nights" class="block font-bold mb-1.5 text-slate-700 dark:text-slate-200">عدد أيام الشهر</label>
+                            <select id="setting-nights" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft focus:outline-none focus:ring-2 focus:ring-brand-500"><option value="30">30 يوماً</option><option value="29">29 يوماً</option></select>
+                        </div>
+                        <div class="min-w-0">
+                            <label for="setting-current-night" class="block font-bold mb-1.5 text-slate-700 dark:text-slate-200">ليلة اليوم (يدوي)</label>
+                            <input id="setting-current-night" type="number" min="1" max="30" placeholder="تلقائي" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="setting-days-left" class="block font-bold mb-1.5 text-slate-700 dark:text-slate-200">الأيام المتبقية لرمضان (فارغ = تلقائي)</label>
+                        <input id="setting-days-left" type="number" min="0" max="120" placeholder="تلقائي" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <button type="button" onclick="saveGeneralSettings()" class="w-full min-h-[44px] rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold transition-colors">حفظ الإعدادات</button>
+                </section>
 
-                <hr class="border-slate-200 dark:border-night-border">
+                <section aria-labelledby="set-h-privacy" class="space-y-3 border-t border-slate-200 dark:border-night-border pt-5">
+                    <h4 id="set-h-privacy" class="font-extrabold text-brand-700 dark:text-brand-200">الخصوصية</h4>
+                    <label class="flex items-start gap-3 cursor-pointer">
+                        <input id="setting-telemetry" type="checkbox" onchange="setTelemetryConsent(this.checked)" class="w-6 h-6 mt-0.5 accent-brand-600 shrink-0">
+                        <span class="min-w-0"><span class="block font-bold text-slate-800 dark:text-slate-100">المشاركة في الإحصاءات المجهولة</span>
+                        <span class="block text-sm text-slate-500 dark:text-slate-400">عند التفعيل نرسل عدد الأيام المنجزة وعدد البطاقات المقروءة ومعرّف جهاز عشوائي فقط. لا تُرسل أورادك ولا ملاحظاتك ولا دفتر التثبيت. الإيقاف يحذف سجلك من الخادم.</span></span>
+                    </label>
+                    <button type="button" onclick="openPrivacyInfo()" class="min-h-[44px] py-2.5 px-3 rounded-xl font-bold border text-center cursor-pointer transition-colors w-full bg-slate-50 dark:bg-night-soft border-slate-200 dark:border-night-border text-slate-700 dark:text-slate-200">ما الذي يُخزَّن وأين؟ (سياسة الخصوصية)</button>
+                </section>
 
-                <div class="space-y-2.5">
-                    <p class="font-bold text-slate-700 dark:text-slate-200">النسخ الاحتياطي لبياناتك (محفوظة على جهازك)</p>
-                    <div class="grid grid-cols-2 gap-2.5">
-                        <button onclick="exportBackup()" class="py-2.5 px-3 rounded-xl bg-skysoft-50 hover:bg-skysoft-100 dark:bg-skysoft-600/20 text-skysoft-600 dark:text-skysoft-100 font-bold border border-skysoft-200 dark:border-skysoft-600/40 transition-colors">تصدير نسخة احتياطية</button>
-                        <label class="py-2.5 px-3 rounded-xl bg-brand-50 hover:bg-brand-100 dark:bg-brand-600/20 text-brand-700 dark:text-brand-200 font-bold border border-brand-200 dark:border-brand-600/40 text-center cursor-pointer transition-colors">
+                <section aria-labelledby="set-h-backup" class="space-y-3 border-t border-slate-200 dark:border-night-border pt-5">
+                    <h4 id="set-h-backup" class="font-extrabold text-brand-700 dark:text-brand-200">النسخ الاحتياطي والاستعادة</h4>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">بياناتك محفوظة على جهازك. صدّر نسخة بين وقت وآخر.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <button type="button" onclick="exportBackup()" class="min-h-[44px] py-2.5 px-3 rounded-xl font-bold border text-center cursor-pointer transition-colors bg-skysoft-50 hover:bg-skysoft-100 dark:bg-skysoft-600/20 text-skysoft-600 dark:text-skysoft-100 border-skysoft-200 dark:border-skysoft-600/40">تصدير نسخة احتياطية</button>
+                        <label class="min-h-[44px] py-2.5 px-3 rounded-xl font-bold border text-center cursor-pointer transition-colors flex items-center justify-center bg-brand-50 hover:bg-brand-100 dark:bg-brand-600/20 text-brand-700 dark:text-brand-200 border-brand-200 dark:border-brand-600/40 focus-within:ring-2 focus-within:ring-brand-500">
                             استيراد نسخة
-                            <input type="file" accept=".json" onchange="importBackup(event)" class="hidden">
+                            <input type="file" accept=".json,application/json" onchange="importBackup(event)" class="sr-only">
                         </label>
                     </div>
-                </div>
+                </section>
+
+                <section aria-labelledby="set-h-guide" class="space-y-3 border-t border-slate-200 dark:border-night-border pt-5">
+                    <h4 id="set-h-guide" class="font-extrabold text-brand-700 dark:text-brand-200">دليل الاستخدام ومعلومات التطبيق</h4>
+                    <button type="button" onclick="closeSettingsModal(); reopenOnboarding();" class="min-h-[44px] py-2.5 px-3 rounded-xl font-bold border text-center cursor-pointer transition-colors w-full bg-slate-50 dark:bg-night-soft border-slate-200 dark:border-night-border text-slate-700 dark:text-slate-200">إعادة عرض المقدمة والدليل</button>
+                    <button type="button" onclick="reportContentIssue()" class="min-h-[44px] py-2.5 px-3 rounded-xl font-bold border text-center cursor-pointer transition-colors w-full bg-slate-50 dark:bg-night-soft border-slate-200 dark:border-night-border text-slate-700 dark:text-slate-200">الإبلاغ عن خطأ في المحتوى</button>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">زاد الإمام — إصدار <span id="app-version-label"></span></p>
+                </section>
+
+                <section aria-labelledby="set-h-danger" class="space-y-3 border-t border-rose-200 dark:border-rose-900/50 pt-5">
+                    <h4 id="set-h-danger" class="font-extrabold text-rose-700 dark:text-rose-300">منطقة الحذف</h4>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">يحذف هذا الزر كل بياناتك المحفوظة على هذا الجهاز (الخطة والمراجعة والأوراد والإعدادات). صدّر نسخة احتياطية قبله. لا يمكن التراجع.</p>
+                    <button type="button" onclick="deleteAllLocalData()" class="min-h-[44px] py-2.5 px-3 rounded-xl font-bold border text-center cursor-pointer transition-colors w-full bg-rose-50 hover:bg-rose-100 dark:bg-rose-900/30 text-rose-700 dark:text-rose-200 border-rose-200 dark:border-rose-800">حذف كل بياناتي من هذا الجهاز</button>
+                </section>
             </div>
         </div>
     </div>
@@ -179,7 +256,7 @@
                 </div>
                 <div>
                     <label class="block font-bold mb-1 text-xs">نص المقترح أو الملاحظة</label>
-                    <textarea id="sugg-text" rows="4" placeholder="اكتب رسالتك هنا..." class="w-full p-3 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft text-xs focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+                    <textarea aria-label="اكتب رسالتك هنا" id="sugg-text" rows="4" placeholder="اكتب رسالتك هنا..." class="w-full p-3 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft text-xs focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
                 </div>
                 <button onclick="submitImamSuggestion()" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold transition-colors">إرسال للمشرف</button>
             </div>
@@ -194,8 +271,8 @@
                 <button aria-label="إغلاق" onclick="closeAdminAuthModal()" class="p-1 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-night-soft">✕</button>
             </div>
             <p class="text-xs text-slate-500 dark:text-slate-400">سجّل دخول المشرف (البريد وكلمة المرور المسجّلين في Firebase) لمتابعة الإحصاءات وإدارة روابط الدروس وصندوق المقترحات.</p>
-            <input id="admin-email-input" type="email" autocomplete="username" dir="ltr" placeholder="البريد الإلكتروني للمشرف" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
-            <input id="admin-pin-input" type="password" autocomplete="current-password" dir="ltr" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter') verifyAdminLogin()" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <input aria-label="البريد الإلكتروني للمشرف" id="admin-email-input" type="email" autocomplete="username" dir="ltr" placeholder="البريد الإلكتروني للمشرف" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <input aria-label="كلمة المرور" id="admin-pin-input" type="password" autocomplete="current-password" dir="ltr" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter') verifyAdminLogin()" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
             <button id="admin-login-btn" onclick="verifyAdminLogin()" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold disabled:opacity-60">دخول اللوحة</button>
         </div>
     </div>
@@ -220,7 +297,15 @@
         </div>
     </div>
 
-    <script src="./app.js"></script>
+    <script defer src="./calendar.js"></script>
+    <script defer src="./js/data.js"></script>
+    <script defer src="./js/state.js"></script>
+    <script defer src="./js/ui-core.js"></script>
+    <script defer src="./js/pages-today-plan-academy.js"></script>
+    <script defer src="./js/pages-review.js"></script>
+    <script defer src="./js/settings-admin.js"></script>
+    <script defer src="./js/nights-data.js"></script>
+    <script defer src="./js/boot.js"></script>
 
     <!-- ==========================================================================
          8. طبقة التتبع السحابي الصامت (Firebase Realtime Database + Anonymous Auth)
