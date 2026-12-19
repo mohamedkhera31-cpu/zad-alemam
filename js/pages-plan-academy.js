@@ -200,6 +200,7 @@
 
         // مشغّل يوتيوب لا يُحمَّل إلا عند الضغط (توفير بيانات وخصوصية)
         function playPlan50Video() {
+            if (window.ZadAudio) window.ZadAudio.pause();
             const f = document.getElementById('plan50-video-iframe');
             const b = document.getElementById('plan50-video-facade');
             if (f && f.dataset.src) { f.src = f.dataset.src; }

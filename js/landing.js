@@ -10,6 +10,8 @@
     var reduce = false;
     try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
     root.classList.add('ld-js');
+    // لا نعرّف بالاستماع إن كان معطّلاً (ZAD_FEATURES.audio في version.js)
+    if (!(window.ZAD_FEATURES && window.ZAD_FEATURES.audio)) root.querySelectorAll('[data-ld-audio]').forEach(function (el) { el.hidden = true; });
 
     function hashSeg() { return (location.hash || '').replace(/^#/, '').split('/')[0].toLowerCase(); }
     function mode() { return d.getAttribute('data-mode'); }

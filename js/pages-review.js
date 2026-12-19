@@ -27,6 +27,7 @@
                                         <span class="px-2 py-0.5 rounded-lg text-xs font-bold ${stageColors[item.stage]}">المرحلة ${item.stage} / 4 — ${RET_STAGE_NAMES[item.stage]}</span>
                                     </div>
                                     <p class="text-sm text-slate-600 dark:text-slate-300">${esc(item.hint)}</p>
+                                    <div data-za-ret="${esc(item.id)}"></div>
                                     ${demo ? '' : `<p class="text-sm text-slate-500 dark:text-slate-400">${retNextText(item)}</p>`}
                                 </div>
                                 ${demo ? '' : `<div class="flex items-center gap-1.5 shrink-0">
@@ -57,7 +58,7 @@
         }
         function closeJuzFocus() { state.reviewFocusJuz = null; saveState(); renderApp(); }
         function addRetentionForJuz(j) {
-            const sel = document.getElementById('ret-juz'); if (sel) sel.value = j;
+            const sel = document.getElementById('ret-juz'); if (sel) { sel.value = j; sel.dispatchEvent(new Event('change')); }
             focusAddRetention();
         }
         // انتهاء مراجعة جزء: يحدّث خريطة الإتقان (مع الإبقاء على التقييم السابق) ومهمة المراجعة اليومية
@@ -89,6 +90,8 @@
         function toggleRetDemo() { showRetDemo = !showRetDemo; renderApp(); }
 
         function renderReviewPage() {
+            const retPicker = quranPicker({ surahId: 'ret-surah', ayahId: 'ret-ayah', ranges: QURAN_JUZ[0], surahPlaceholder: 'اختر السورة', ayahPlaceholder: 'اختر الآية (اختياري)',
+                cls: 'w-full min-h-[44px] px-3 rounded-xl border border-slate-200 dark:border-night-border bg-white dark:bg-night-card text-sm font-bold' });
             const days = state.reviewPlan === 'custom' ? (state.customPlanDays || 30) : parseInt(state.reviewPlan, 10);
             const partsPerDay = (30 / Math.max(1, days)).toFixed(1);
             const dueItems = state.retentionItems.filter(i => i.nextDate <= todayKey());
@@ -185,13 +188,15 @@
                     </div>
 
                     <!-- نموذج الإضافة السريعة -->
-                    <form onsubmit="event.preventDefault(); addRetentionItem();" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-3 bg-slate-50 dark:bg-night-soft p-3.5 rounded-xl border border-slate-200/60 dark:border-night-border" novalidate>
+                    <form onsubmit="event.preventDefault(); addRetentionItem();" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 bg-slate-50 dark:bg-night-soft p-3.5 rounded-xl border border-slate-200/60 dark:border-night-border" novalidate>
                         <div class="min-w-0"><label for="ret-juz" class="block text-sm font-bold mb-1">الجزء</label>
-                        <select id="ret-juz" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 dark:border-night-border bg-white dark:bg-night-card text-sm font-bold">
+                        <select id="ret-juz" data-surah-target="ret-surah" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 dark:border-night-border bg-white dark:bg-night-card text-sm font-bold">
                             ${Array.from({ length: 30 }, (_, i) => `<option value="${i + 1}">الجزء ${i + 1}</option>`).join('')}
                         </select></div>
-                        <div class="min-w-0"><label for="ret-surah" class="block text-sm font-bold mb-1">السورة والآية</label>
-                        <input id="ret-surah" type="text" placeholder="مثال: البقرة 35" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 dark:border-night-border bg-white dark:bg-night-card text-sm"></div>
+                        <div class="min-w-0"><label for="ret-surah" class="block text-sm font-bold mb-1">السورة</label>
+                        ${retPicker.surah}</div>
+                        <div class="min-w-0"><label for="ret-ayah" class="block text-sm font-bold mb-1">الآية</label>
+                        ${retPicker.ayah}</div>
                         <div class="min-w-0"><label for="ret-cat" class="block text-sm font-bold mb-1">نوع الموضع</label>
                         <select id="ret-cat" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 dark:border-night-border bg-white dark:bg-night-card text-sm font-bold">
                             <option value="hifz">تفلّت حفظ</option>
@@ -202,7 +207,7 @@
                         <div class="min-w-0"><label for="ret-hint" class="block text-sm font-bold mb-1">الضابط الذهني</label>
                         <input id="ret-hint" type="text" placeholder="الموضع المشابه أو طريقة التذكّر" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 dark:border-night-border bg-white dark:bg-night-card text-sm"></div>
                         <div class="min-w-0 flex items-end"><button type="submit" class="w-full min-h-[44px] px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-base">إضافة للتثبيت +</button></div>
-                        <p id="ret-error" role="alert" class="sm:col-span-2 xl:col-span-5 text-sm font-bold text-rose-600 dark:text-rose-300 hidden"></p>
+                        <p id="ret-error" role="alert" class="sm:col-span-2 xl:col-span-3 text-sm font-bold text-rose-600 dark:text-rose-300 hidden"></p>
                     </form>
 
                     <!-- قائمة المواضع المسجلة -->
@@ -223,6 +228,7 @@
                                         <span>${esc(m.compare || 'متشابه')}</span>
                                     </div>
                                     <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${esc(m.hint)}</p>
+                                    <div data-za-ret="${esc(m.id)}" class="mt-2"></div>
                                 </div>
                             `).join('')}
                         </div>
@@ -251,19 +257,21 @@
         }
         function addRetentionItem(prefillJuz) {
             const juz = prefillJuz || parseInt(document.getElementById('ret-juz').value, 10);
-            const surah = (document.getElementById('ret-surah')?.value || '').trim();
+            const s = Number(document.getElementById('ret-surah')?.value || 0);
+            const surah = s ? QURAN_SURAHS[s - 1] : '';
+            const ayah = document.getElementById('ret-ayah')?.value || '';
             const category = document.getElementById('ret-cat')?.value || 'hifz';
             const hint = (document.getElementById('ret-hint')?.value || '').trim();
             if (!surah || !hint) {
                 const err = document.getElementById('ret-error');
-                const msg = !surah && !hint ? 'اكتب السورة والآية، ثم الضابط الذهني.' : (!surah ? 'اكتب السورة والآية (مثال: البقرة 35).' : 'اكتب الضابط الذهني أو الموضع المشابه.');
+                const msg = !surah && !hint ? 'اختر السورة والآية، ثم اكتب الضابط الذهني.' : (!surah ? 'اختر السورة من القائمة.' : 'اكتب الضابط الذهني أو الموضع المشابه.');
                 if (err) { err.textContent = msg; err.classList.remove('hidden'); }
                 const f = document.getElementById(!surah ? 'ret-surah' : 'ret-hint'); if (f) f.focus();
                 return;
             }
             state.retentionItems.unshift({
                 id: 'ret_' + Date.now(),
-                juz, surah, ayah: '', category, hint, stage: 1, nextDate: todayKey()
+                juz, surah, ayah, category, hint, stage: 1, nextDate: todayKey()
             });
             saveState();
             scheduleTelemetrySync();

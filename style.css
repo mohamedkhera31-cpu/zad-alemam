@@ -48,7 +48,22 @@
                 color: #000 !important;
                 padding: 20px;
             }
+            /* بطاقة الليلة: لا يُطبع سواها، وتتوزّع على صفحات A4 دون فراغات */
+            body.zad-printing { background: #fff !important; padding: 0 !important; overflow: visible !important; }
+            body.zad-printing > *:not(#print-area) { display: none !important; }
+            body.zad-printing #print-area { display: block !important; position: static; padding: 0; }
         }
+        @page { size: A4; margin: 14mm; }
+        .print-doc { font-family: 'Cairo', sans-serif; font-size: 12pt; line-height: 1.9; }
+        .print-doc header { border-bottom: 2px solid #000; margin-bottom: 8pt; }
+        .print-doc h1 { font-size: 17pt; font-weight: 800; }
+        .print-doc h3 { font-size: 14pt; font-weight: 800; margin: 12pt 0 4pt; border-bottom: 1px solid #999; break-after: avoid; page-break-after: avoid; }
+        .print-doc h4 { font-weight: 800; break-after: avoid; page-break-after: avoid; }
+        .print-doc ul { padding-inline-start: 16pt; list-style: disc; }
+        .print-doc li, .print-doc .print-block, .print-doc p { break-inside: avoid; page-break-inside: avoid; }
+        .print-doc .print-block { margin-bottom: 6pt; }
+        .print-doc .print-ayah { font-family: 'Amiri', serif; font-size: 15pt; line-height: 2.2; }
+        .print-doc .print-note { white-space: pre-wrap; }
 
 /* ===== الهيدر والقائمة (المرحلة 1) ===== */
 .app-header { transition: transform .25s ease; }
@@ -101,6 +116,36 @@ html, body { max-width: 100%; overflow-x: hidden; }
 
 .app-header a { min-height: 44px; }
 a[target="_blank"].px-3 { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* ===== مجموعات صفحة رمضان ===== */
+.night-group > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 56px; padding: .625rem .875rem; }
+.night-group > summary::-webkit-details-marker { display: none; }
+.night-group > summary:focus-visible { outline: 2px solid #10b981; outline-offset: -2px; border-radius: 1rem; }
+.night-group-title { display: grid; min-width: 0; }
+.night-group-title strong { font-weight: 800; font-size: 1.0625rem; }
+.night-group-title small { font-size: .875rem; color: #64748b; line-height: 1.5; }
+.dark .night-group-title small { color: #94a3b8; }
+.night-group-chev { flex-shrink: 0; font-style: normal; color: #64748b; transition: transform .2s ease; }
+.night-group[open] > summary .night-group-chev { transform: rotate(180deg); }
+.night-group-body { padding: 0 .75rem .875rem; min-width: 0; }
+.night-group, .night-group h4, .night-sec { scroll-margin-top: 72px; }
+
+/* ===== وضع المحراب ===== */
+.mihrab-box { --mihrab-scale: 1; width: 100%; max-width: 46rem; margin: 0 auto auto; background: #1e293b; color: #f1f5f9; border: 1px solid #334155; border-radius: 1.25rem; padding: .75rem 1rem 1.5rem; }
+.mihrab-box.mihrab-light { background: #fff; color: #0f172a; border-color: #cbd5e1; }
+.mihrab-bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: .5rem; padding: .5rem 0; background: inherit; border-bottom: 1px solid rgba(148, 163, 184, .4); }
+.mihrab-btn { min-height: 44px; min-width: 44px; padding: 0 .875rem; border-radius: .75rem; border: 1px solid rgba(148, 163, 184, .6); font-weight: 700; font-size: .9375rem; }
+.mihrab-btn[hidden] { display: none; }
+#delivery-content { font-size: calc(1.125rem * var(--mihrab-scale)); line-height: 2; overflow-wrap: anywhere; }
+.mihrab-block { margin-top: 1.25rem; }
+.mihrab-block h2 { font-size: 1.6em; font-weight: 800; }
+.mihrab-block h3 { font-size: 1.2em; font-weight: 800; color: #6ee7b7; }
+.mihrab-light .mihrab-block h3 { color: #047857; }
+.mihrab-block ul { list-style: disc; padding-inline-start: 1.25em; }
+.mihrab-block ol { list-style: decimal; padding-inline-start: 1.5em; }
+.mihrab-block li { margin-bottom: .5em; }
+.mihrab-ayah { font-size: 1.3em; line-height: 2.3; text-align: center; }
+#delivery-modal.flex { align-items: flex-start; }
 
 /* ===== حدّ أدنى 14px للنصوص (إمكانية القراءة لكبار السن) ===== */
 .text-xs, [class~="text-[11px]"], [class~="text-[10px]"], [class*="sm:text-xs"] { font-size: .875rem !important; line-height: 1.5 !important; }

@@ -177,6 +177,9 @@ html.dark .ld-phase-dot { color: #022C22; background: linear-gradient(135deg, #3
 
 /* ===== كيف تبدأ ===== */
 .ld-how { background: var(--ld-surface-2); }
+.ld-section[hidden] { display: none; }
+.ld-note { color: var(--ld-text-2); margin-bottom: 1.25rem; }
+@media (min-width: 800px) { .ld-steps.ld-steps-4 { grid-template-columns: repeat(2, 1fr); } }
 .ld-steps { display: grid; gap: 1.1rem; margin: 2rem 0; counter-reset: step; }
 .ld-step { text-align: center; padding: 1.5rem 1.25rem; border-radius: 1.5rem; background: var(--ld-surface); border: 1px solid var(--ld-border); box-shadow: var(--ld-shadow); display: grid; justify-items: center; gap: .5rem; }
 .ld-step-ico { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, #059669, #065F46); color: #fff; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(4, 120, 87, .3); }

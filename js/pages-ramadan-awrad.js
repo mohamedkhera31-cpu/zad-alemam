@@ -3,13 +3,13 @@
             return `
             <div class="space-y-5 fade-in">
                 <!-- شريط التبويبات الفرعية -->
-                <div class="bg-white dark:bg-night-card rounded-2xl border border-slate-200/80 dark:border-night-border p-3 flex flex-wrap gap-2">
+                <div class="bg-white dark:bg-night-card rounded-2xl border border-slate-200/80 dark:border-night-border p-1.5 grid grid-cols-3 gap-1.5">
                     ${[
-                        ['nights', 'ليالي التراويح (30 ليلة)'],
-                        ['tahajjud', 'ورد التهجد والعشر الأواخر'],
-                        ['mosque', 'تنشيط المسجد واحتواء الناشئة']
+                        ['nights', 'التراويح'],
+                        ['tahajjud', 'التهجد'],
+                        ['mosque', 'أنشطة المسجد']
                     ].map(([k, lbl]) => `
-                        <button onclick="setRamadanSubTab('${k}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${state.ramadanSubTab === k ? 'bg-brand-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-night-soft text-slate-600 dark:text-slate-300'}">${lbl}</button>
+                        <button onclick="setRamadanSubTab('${k}')" aria-pressed="${state.ramadanSubTab === k}" class="min-w-0 px-1 py-2 rounded-xl text-sm font-bold transition-all ${state.ramadanSubTab === k ? 'bg-brand-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-night-soft text-slate-600 dark:text-slate-300'}">${lbl}</button>
                     `).join('')}
                 </div>
 
@@ -27,15 +27,18 @@
             const n = Math.min(total, Math.max(1, state.selectedNight || cur));
             const data = NIGHTS_DATA[n];
             const nightAlerts = state.retentionItems.filter(i => Number(i.juz) === n);
-            const customNote = state.customNightNotes[n] || '';
 
             return `
-            <div class="space-y-5">
-                <!-- شريط الليلة الحالية -->
-                <div class="bg-white dark:bg-night-card rounded-2xl border border-slate-200/80 dark:border-night-border p-3 flex items-center justify-between gap-2">
-                    <button onclick="selectNight(${Math.max(1, n - 1)})" ${n <= 1 ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-night-soft text-xs font-bold text-slate-700 dark:text-slate-200 disabled:opacity-40">السابقة</button>
-                    <span class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white text-center">الليلة ${n} من ${total}${n === cur ? (' <span class="text-brand-700 dark:text-brand-200">· ' + (getSeasonStatus().state === 'after' ? 'آخر ليلة' : 'ليلة اليوم') + '</span>') : ''}</span>
-                    <button onclick="selectNight(${Math.min(total, n + 1)})" ${n >= total ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold disabled:opacity-40">التالية</button>
+            <div class="space-y-4">
+                <!-- رقم الليلة ومقدار القراءة والتنقل -->
+                <div class="bg-white dark:bg-night-card rounded-2xl border border-slate-200/80 dark:border-night-border p-4 space-y-3 text-center">
+                    <p class="font-extrabold text-sm text-slate-500 dark:text-slate-400">الليلة ${n} من ${total}${n === cur ? (' <span class="text-brand-700 dark:text-brand-200">· ' + (getSeasonStatus().state === 'after' ? 'آخر ليلة' : 'ليلة اليوم') + '</span>') : ''}</p>
+                    <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">الجزء ${n}</h2>
+                    ${data && data.surahs ? `<p class="text-base font-bold text-brand-700 dark:text-brand-200 leading-relaxed">مقدار القراءة: ${data.surahs}</p>` : ''}
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="selectNight(${Math.max(1, n - 1)})" ${n <= 1 ? 'disabled' : ''} class="min-h-[44px] rounded-xl bg-slate-100 dark:bg-night-soft text-sm font-bold text-slate-700 dark:text-slate-200 disabled:opacity-40">السابقة</button>
+                        <button onclick="selectNight(${Math.min(total, n + 1)})" ${n >= total ? 'disabled' : ''} class="min-h-[44px] rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold disabled:opacity-40">التالية</button>
+                    </div>
                 </div>
                 ${n !== cur ? `<div class="flex flex-wrap items-center justify-between gap-2 bg-goldsoft-50 dark:bg-night-card border border-goldsoft-200 dark:border-goldsoft-600/30 rounded-2xl p-3">
                     <p class="text-sm text-slate-700 dark:text-slate-200">تتصفح الليلة ${n}، وليلة اليوم هي <strong>الليلة ${cur}</strong>.</p>
@@ -69,31 +72,83 @@
 
                 ${renderNightPrepPanel(n, data, nightAlerts)}
 
-                <!-- صندوق تنبيهات دفتر التثبيت المرتبط تلقائياً -->
-                <div class="bg-goldsoft-50 dark:bg-night-card border border-goldsoft-200 dark:border-goldsoft-600/40 rounded-2xl p-4 space-y-3">
-                    <div class="flex items-center justify-between gap-2">
-                        <h4 class="font-extrabold text-sm text-goldsoft-600 dark:text-goldsoft-400">تنبيهاتك الخاصة لليلة ${n} (مجلوبة تلقائياً من دفتر التثبيت)</h4>
-                        <span class="text-xs font-bold text-slate-500">${nightAlerts.length} تنبيه</span>
-                    </div>
-                    ${nightAlerts.length > 0 ? `
-                        <div class="space-y-1.5">
-                            ${nightAlerts.map(a => `<div class="p-2.5 rounded-xl bg-white/80 dark:bg-night-soft text-xs"><strong>${esc(a.surah)}:</strong> ${esc(a.hint)}</div>`).join('')}
-                        </div>
-                    ` : '<p class="text-xs text-slate-500 dark:text-slate-400">لا توجد مواضع متفلتة مسجلة لهذا الجزء حتى الآن.</p>'}
-                    <div class="flex flex-col sm:flex-row gap-2 pt-1">
-                        <input aria-label="السورة والآية" id="quick-ret-surah" type="text" placeholder="السورة والآية" class="px-3 py-2 rounded-xl border border-goldsoft-200 dark:border-night-border bg-white dark:bg-night-soft text-xs sm:w-44">
-                        <input aria-label="أضف تنبيهاً سريعاً لهذا الجزء" id="quick-ret-hint" type="text" placeholder="أضف تنبيهاً سريعاً لهذا الجزء..." class="flex-1 px-3 py-2 rounded-xl border border-goldsoft-200 dark:border-night-border bg-white dark:bg-night-soft text-xs">
-                        <button onclick="addQuickNightAlert(${n})" class="px-4 py-2 rounded-xl bg-goldsoft-600 hover:bg-goldsoft-500 text-white text-xs font-bold">إضافة تنبيه +</button>
-                    </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="openDeliveryModal(${n})" class="min-h-[44px] rounded-xl border border-slate-200 dark:border-night-border bg-white dark:bg-night-card text-sm font-bold">وضع المحراب</button>
+                    <button type="button" onclick="openPrintNight(${n})" class="min-h-[44px] rounded-xl border border-slate-200 dark:border-night-border bg-white dark:bg-night-card text-sm font-bold">طباعة / تحميل PDF</button>
                 </div>
 
-                ${data ? (state.quickPrep ? '' : renderFullNightCard(data)) : `
-                    <div class="bg-white dark:bg-night-card rounded-2xl border border-slate-200/80 dark:border-night-border p-6 text-center space-y-3">
-                        <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">الليلة ${n} — الجزء ${n}</h3>
-                        <p class="text-sm text-slate-500 dark:text-slate-400">يمكنك تدوين ملاحظاتك وتنبيهاتك الخاصة لهذا الجزء هنا.</p>
-                        <textarea aria-label="دوّن هنا فوائدك أو خاطرتك الخاصة للجزء" onchange="saveCustomNightNote(${n}, this.value)" rows="4" placeholder="دوّن هنا فوائدك أو خاطرتك الخاصة للجزء ${n}..." class="w-full p-3.5 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">${esc(customNote)}</textarea>
-                    </div>
-                `}
+                ${data && state.quickPrep ? '' : renderNightGroups(n, data, nightAlerts)}
+            </div>`;
+        }
+
+        /* ---------- المجموعات القابلة للطي (الإفصاح المتدرج) ---------- */
+        function nightGroup(id, title, hint, body) {
+            const open = !!(state.openGroups && state.openGroups[id]);
+            return `<details class="night-group bg-white dark:bg-night-card border border-slate-200/80 dark:border-night-border rounded-2xl" data-group="${id}" ${open ? 'open' : ''} ontoggle="saveNightGroup(this)">
+                <summary onclick="onNightGroupClick(this)"><span class="night-group-title"><strong>${title}</strong><small>${hint}</small></span><i class="night-group-chev" aria-hidden="true">▾</i></summary>
+                <div class="night-group-body">${body}</div>
+            </details>`;
+        }
+        function saveNightGroup(det) {
+            if (!state.openGroups) state.openGroups = {};
+            const id = det.dataset.group;
+            if (!!state.openGroups[id] !== det.open) { state.openGroups[id] = det.open; saveState(); }
+        }
+        // عند الفتح: نبدأ من عنوان القسم. عند الإغلاق: لا يضيع موضع القارئ
+        function onNightGroupClick(summary) {
+            setTimeout(() => {
+                const det = summary.parentElement;
+                if (!det.isConnected) return;
+                if (det.open || summary.getBoundingClientRect().top < 0) summary.scrollIntoView({ block: 'start', behavior: det.open ? 'smooth' : 'auto' });
+            }, 0);
+        }
+        function openNightGroup(id) {
+            const det = document.querySelector('.night-group[data-group="' + id + '"]');
+            if (det) det.open = true;
+            return det;
+        }
+
+        function renderAlertsBox(n, nightAlerts) {
+            const quick = quranPicker({ surahId: 'quick-ret-surah', ayahId: 'quick-ret-ayah', ranges: QURAN_JUZ[n - 1], surahPlaceholder: 'اختر السورة', ayahPlaceholder: 'الآية (اختياري)',
+                cls: 'min-w-0 px-3 py-2 rounded-xl border border-goldsoft-200 dark:border-night-border bg-white dark:bg-night-soft text-sm font-bold' });
+            return `
+        <!-- صندوق تنبيهات دفتر التثبيت المرتبط تلقائياً -->
+        <div class="bg-goldsoft-50 dark:bg-night-card border border-goldsoft-200 dark:border-goldsoft-600/40 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+                <h4 class="font-extrabold text-sm text-goldsoft-600 dark:text-goldsoft-400">تنبيهاتك الخاصة لليلة ${n} (مجلوبة تلقائياً من دفتر التثبيت)</h4>
+                <span class="text-xs font-bold text-slate-500">${nightAlerts.length} تنبيه</span>
+            </div>
+            ${nightAlerts.length > 0 ? `
+                <div class="space-y-1.5">
+                    ${nightAlerts.map(a => `<div class="p-2.5 rounded-xl bg-white/80 dark:bg-night-soft text-xs space-y-1.5"><p><strong>${esc(a.surah)}${a.ayah ? ' ' + esc(a.ayah) : ''}:</strong> ${esc(a.hint)}${a.category === 'mutashabihat' ? ' <span class="font-bold text-skysoft-600 dark:text-skysoft-100">· متشابهات</span>' : ''}</p><div data-za-ret="${esc(a.id)}"></div></div>`).join('')}
+                </div>
+            ` : '<p class="text-xs text-slate-500 dark:text-slate-400">لا توجد مواضع متفلتة مسجلة لهذا الجزء حتى الآن.</p>'}
+            <div class="flex flex-col sm:flex-row gap-2 pt-1">
+                ${quick.surah}
+                ${quick.ayah}
+                <input aria-label="أضف تنبيهاً سريعاً لهذا الجزء" id="quick-ret-hint" type="text" placeholder="أضف تنبيهاً سريعاً لهذا الجزء..." class="flex-1 px-3 py-2 rounded-xl border border-goldsoft-200 dark:border-night-border bg-white dark:bg-night-soft text-xs">
+                <button onclick="addQuickNightAlert(${n})" class="px-4 py-2 rounded-xl bg-goldsoft-600 hover:bg-goldsoft-500 text-white text-xs font-bold">إضافة تنبيه +</button>
+            </div>
+        </div>`;
+        }
+
+        function renderNightGroups(n, data, nightAlerts) {
+            const fScale = state.nightFontScale || 'md';
+            const sizeBtn = (k, lbl) => `<button type="button" onclick="setNightFontScale('${k}')" class="min-h-[44px] min-w-[44px] rounded-lg text-sm font-bold ${fScale === k ? 'bg-white dark:bg-night-card text-brand-700 dark:text-brand-200 shadow-sm' : 'text-slate-500'}">${lbl}</button>`;
+            const read = `<div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-bold text-slate-600 dark:text-slate-300">حجم خط القراءة</span>
+                    <div class="flex items-center bg-slate-100 dark:bg-night-soft rounded-xl p-0.5">${sizeBtn('sm', 'أ-')}${sizeBtn('md', 'أ')}${sizeBtn('lg', 'أ+')}</div>
+                </div>${renderAlertsBox(n, nightAlerts)}`;
+            const card = data ? renderFullNightCard(data) : null;
+            const note = `<textarea aria-label="دوّن هنا فوائدك أو خاطرتك الخاصة للجزء" onchange="saveCustomNightNote(${n}, this.value)" rows="4" placeholder="دوّن هنا فوائدك أو خاطرتك الخاصة للجزء ${n}..." class="w-full p-3.5 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">${esc(state.customNightNotes[n] || '')}</textarea>
+                <p class="text-xs text-slate-500 dark:text-slate-400">ملاحظاتك محفوظة على جهازك، ولا تُشارك ولا تُطبع إلا باختيارك.</p>`;
+            const wrap = (html) => `<div class="space-y-4 night-scale-${fScale}">${html}</div>`;
+            return `<div class="space-y-3">
+                ${nightGroup('read', 'القراءة والمراجعة', 'تنبيهات دفتر التثبيت والمتشابهات وتسجيل مواضع الخطأ', wrap(read))}
+                ${card && card.tafsir ? nightGroup('tafsir', 'التفسير والتدبر', 'المقاطع الموضوعية، غريب الألفاظ، أسباب النزول، مواطن التدبر', wrap(card.tafsir)) : ''}
+                ${card && card.khutbah ? nightGroup('khutbah', 'الخاطرة والمسابقة', 'كلمة للمصلين وأسئلة جاهزة', wrap(card.khutbah)) : ''}
+                ${card && card.ethic ? nightGroup('ethic', 'خُلُق الليلة', 'من آداب حملة القرآن', wrap(card.ethic)) : ''}
+                ${nightGroup('after', 'ملاحظات ما بعد الصلاة', 'ملاحظاتك الخاصة لهذه الليلة', wrap(note))}
             </div>`;
         }
 
@@ -121,17 +176,16 @@
         function renderNightPrepPanel(n, data, alerts) {
             const doneCount = ['before', 'mosque', 'after'].filter(g => isNightPrepDone(n, g)).length;
             const chk = (g) => `<label class="inline-flex items-center gap-2 min-h-[44px] cursor-pointer text-sm font-bold"><input type="checkbox" ${isNightPrepDone(n, g) ? 'checked' : ''} onchange="toggleNightPrep(${n}, '${g}')" class="w-6 h-6 accent-brand-600"> تمّ</label>`;
-            const jb = (pairs) => pairs.map(([l, k]) => `<button type="button" onclick="jumpNight('${k}')" class="min-h-[44px] px-3 rounded-xl bg-slate-100 dark:bg-night-soft text-sm font-bold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-night-border">${l}</button>`).join('');
-            const grp = (g, extra) => `<div class="p-4 rounded-2xl border border-slate-200/80 dark:border-night-border bg-white dark:bg-night-card space-y-3">
-                <div class="flex items-center justify-between gap-2"><h4 class="font-extrabold text-lg text-slate-900 dark:text-white">${g.title}</h4>${chk(g.id)}</div>${extra}</div>`;
-            const reading = data && data.surahs ? `<p class="text-base font-bold text-brand-700 dark:text-brand-200">مقدار القراءة: الجزء ${n} — ${esc(data.surahs)}</p>` : `<p class="text-base font-bold text-brand-700 dark:text-brand-200">مقدار القراءة: الجزء ${n}</p>`;
-            const alertLine = `<p class="text-sm text-slate-600 dark:text-slate-300">${alerts.length ? 'مواضع تحتاج تثبيتاً في هذا الجزء: ' + alerts.length : 'لا مواضع متفلتة مسجلة لهذا الجزء.'}</p>`;
+            const chip = 'min-h-[44px] px-3 rounded-xl bg-slate-100 dark:bg-night-soft text-sm font-bold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-night-border';
+            const jb = (pairs) => pairs.map(([l, k]) => `<button type="button" onclick="jumpNight('${k}')" class="${chip}">${l}</button>`).join('');
+            const grp = (g, extra) => `<div class="py-2 border-t border-slate-100 dark:border-night-border space-y-2">
+                <div class="flex items-center justify-between gap-2"><h4 class="font-extrabold text-base text-slate-900 dark:text-white">${g.title}</h4>${chk(g.id)}</div>${extra}</div>`;
             const before = NIGHT_PREP_GROUPS[0], mosque = NIGHT_PREP_GROUPS[1];
             const after = grp({ id: 'after', title: 'بعد الصلاة' }, `<div class="flex flex-wrap gap-2">
                 ${data ? `<button type="button" onclick="markMihrabNightDone(${n})" class="min-h-[44px] px-3 rounded-xl bg-brand-600 text-white text-sm font-bold">تسجيل إتمام القراءة</button>` : ''}
-                <button type="button" onclick="document.getElementById('quick-ret-surah').focus()" class="min-h-[44px] px-3 rounded-xl bg-slate-100 dark:bg-night-soft text-sm font-bold border border-slate-200 dark:border-night-border">تسجيل موضع خطأ</button>
-                <button type="button" onclick="navigateTo('awrad')" class="min-h-[44px] px-3 rounded-xl bg-slate-100 dark:bg-night-soft text-sm font-bold border border-slate-200 dark:border-night-border">محاسبة النفس</button>
-                <button type="button" onclick="selectNight(${Math.min(nightsTotal(), n + 1)})" class="min-h-[44px] px-3 rounded-xl bg-slate-100 dark:bg-night-soft text-sm font-bold border border-slate-200 dark:border-night-border">الاستعداد لليلة القادمة</button></div>`);
+                <button type="button" onclick="focusNightError()" class="${chip}">تسجيل موضع خطأ</button>
+                <button type="button" onclick="navigateTo('awrad')" class="${chip}">محاسبة النفس</button>
+                <button type="button" onclick="selectNight(${Math.min(nightsTotal(), n + 1)})" class="${chip}">الاستعداد لليلة القادمة</button></div>`);
             let quick = '';
             if (state.quickPrep && data) {
                 const obj = Array.isArray(data.objectives) ? data.objectives : [];
@@ -140,18 +194,26 @@
                     <h4 class="font-extrabold text-lg text-slate-900 dark:text-white">ملخص الليلة (من محتوى البطاقة كما هو)</h4>
                     ${secs.length ? `<div><p class="font-bold text-sm mb-1">المقاطع:</p><ul class="space-y-1 text-base">${secs.map(x => `<li><span class="font-bold">${esc(x.range)}</span> — ${esc(x.topic)}</li>`).join('')}</ul></div>` : ''}
                     ${obj.length ? `<div><p class="font-bold text-sm mb-1">مقاصد السور:</p><ul class="space-y-1 text-base">${obj.map(o => `<li><span class="font-bold">${esc(o.surah)}:</span> ${esc(o.text)}</li>`).join('')}</ul></div>` : ''}
+                    <p class="text-sm text-slate-600 dark:text-slate-300">${alerts.length ? 'مواضع تحتاج تثبيتاً في هذا الجزء: ' + alerts.length : 'لا مواضع متفلتة مسجلة لهذا الجزء.'}</p>
                     <button type="button" onclick="setQuickPrep(false)" class="min-h-[44px] px-4 rounded-xl bg-brand-600 text-white font-bold">عرض البطاقة الكاملة</button></div>`;
             }
             return `<div class="space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h3 class="font-extrabold text-xl text-slate-900 dark:text-white">تحضير الليلة ${n} <span class="text-sm font-bold text-slate-500">(${doneCount} من 3)</span></h3>
-                    ${data ? `<button type="button" aria-pressed="${!!state.quickPrep}" onclick="setQuickPrep(${!state.quickPrep})" class="min-h-[44px] px-4 rounded-xl border border-brand-300 dark:border-night-border text-brand-700 dark:text-brand-200 font-bold">${state.quickPrep ? 'إيقاف التحضير السريع' : 'التحضير السريع في 5 دقائق'}</button>` : ''}
-                </div>
+                ${data ? `<button type="button" aria-pressed="${!!state.quickPrep}" onclick="setQuickPrep(${!state.quickPrep})" class="w-full min-h-[48px] px-4 rounded-xl border-2 border-brand-300 dark:border-night-border bg-white dark:bg-night-card text-brand-700 dark:text-brand-200 font-extrabold">${state.quickPrep ? 'إيقاف التحضير السريع' : 'التحضير السريع في 5 دقائق'}</button>` : ''}
                 ${quick}
-                ${grp(before, reading + alertLine + `<div class="flex flex-wrap gap-2">${data ? jb(before.jumps) : ''}</div>`)}
-                ${grp(mosque, `<div class="flex flex-wrap gap-2">${data ? jb(mosque.jumps) : '<p class="text-sm text-slate-500">لا بطاقة مفصّلة لهذه الليلة بعد.</p>'}</div>`)}
-                ${after}
+                <div id="night-audio" data-night="${n}"></div>
+                <div class="p-4 rounded-2xl border border-slate-200/80 dark:border-night-border bg-white dark:bg-night-card">
+                    <h3 class="font-extrabold text-lg text-slate-900 dark:text-white pb-2">تحضير الليلة ${n} <span class="text-sm font-bold text-slate-500">(${doneCount} من 3)</span></h3>
+                    ${grp(before, data ? `<div class="flex flex-wrap gap-2">${jb(before.jumps)}</div>` : '<p class="text-sm text-slate-500">لا بطاقة مفصّلة لهذه الليلة بعد.</p>')}
+                    ${grp(mosque, data ? `<div class="flex flex-wrap gap-2">${jb(mosque.jumps)}</div>` : '')}
+                    ${after}
+                </div>
             </div>`;
+        }
+        function focusNightError() {
+            if (state.quickPrep) { state.quickPrep = false; saveState(); renderApp(); }
+            openNightGroup('read');
+            const f = document.getElementById('quick-ret-surah');
+            if (f) { f.scrollIntoView({ block: 'center' }); f.focus(); }
         }
 
         function renderFullNightCard(d) {
@@ -166,25 +228,11 @@
                 : ['تلاوة متأنية مع استحضار معاني المقاطع الموضوعية وغريب الألفاظ.'];
             const quiz = Array.isArray(d.quiz) ? d.quiz : [];
 
-            const fScale = state.nightFontScale || 'md';
-            return `
-            <div class="space-y-4 night-scale-${fScale}">
+            const share = (part, label) => `<button type="button" onclick="openShareDialog(${d.nightNumber}, '${part}')" class="min-h-[44px] px-3 rounded-xl border border-slate-200 dark:border-night-border text-sm font-bold text-slate-700 dark:text-slate-200" aria-label="مشاركة ${label}">مشاركة</button>`;
+            const tafsir = `
                 <!-- ترويسة الليلة ومقاصد السور -->
-                <div class="bg-white dark:bg-night-card rounded-2xl border border-slate-200/80 dark:border-night-border p-5 space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-night-border pb-3">
-                        <div>
-                            <h3 class="text-xl font-extrabold text-brand-700 dark:text-brand-200">${d.title}</h3>
-                            <p class="text-xs font-bold text-slate-500 dark:text-slate-400 mt-0.5">السور: ${d.surahs}</p>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <div class="flex items-center bg-slate-100 dark:bg-night-soft rounded-xl p-0.5 border border-slate-200/70 dark:border-night-border" title="حجم خط القراءة">
-                                <button onclick="setNightFontScale('sm')" class="px-2 py-1 rounded-lg text-[11px] font-bold ${fScale === 'sm' ? 'bg-white dark:bg-night-card text-brand-700 dark:text-brand-200 shadow-sm' : 'text-slate-500'}">أ-</button>
-                                <button onclick="setNightFontScale('md')" class="px-2 py-1 rounded-lg text-xs font-bold ${fScale === 'md' ? 'bg-white dark:bg-night-card text-brand-700 dark:text-brand-200 shadow-sm' : 'text-slate-500'}">أ</button>
-                                <button onclick="setNightFontScale('lg')" class="px-2 py-1 rounded-lg text-sm font-bold ${fScale === 'lg' ? 'bg-white dark:bg-night-card text-brand-700 dark:text-brand-200 shadow-sm' : 'text-slate-500'}">أ+</button>
-                            </div>
-                            <button onclick="markMihrabNightDone(${d.nightNumber})" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold">تسجيل إتمام قراءة الليلة ✓</button>
-                        </div>
-                    </div>
+                <div class="space-y-4">
+                    <h3 class="text-lg font-extrabold text-brand-700 dark:text-brand-200">${d.title}</h3>
 
                     ${objectives.length ? `
                     <div class="grid sm:grid-cols-2 gap-3">
@@ -198,16 +246,20 @@
 
                     <!-- خلاصة التفسير الميسر -->
                     <div>
-                        <h4 class="font-extrabold text-sm text-slate-900 dark:text-white mb-2">
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                        <h4 class="font-extrabold text-sm text-slate-900 dark:text-white">
                             ${d.tafsirSections ? 'المقاطع الموضوعية للتفسير الميسر' : 'خلاصة التفسير الميسر (مجمع الملك فهد وتفسير السعدي)'}
                         </h4>
+                        ${share('tafsir', 'ملخص التفسير')}
+                        </div>
                         ${d.tafsirSections ? `
                             <div class="space-y-2">
-                                ${d.tafsirSections.map(sec => `
-                                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-night-soft border border-slate-100 dark:border-night-border">
+                                ${d.tafsirSections.map((sec, i) => `
+                                    <div id="night-sec-${i}" class="night-sec p-3 rounded-xl bg-slate-50 dark:bg-night-soft border border-slate-100 dark:border-night-border">
                                         <div class="flex flex-wrap items-center gap-2 mb-1">
                                             <span class="px-2 py-0.5 rounded-lg bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-200 text-[11px] font-extrabold">${sec.range}</span>
                                             <strong class="text-xs sm:text-sm text-slate-900 dark:text-white">${sec.topic}</strong>
+                                            <span data-za-range="${esc(sec.range)}" data-za-night="${d.nightNumber}" data-za-key="${d.nightNumber}-${i}"></span>
                                         </div>
                                         <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${sec.summary}</p>
                                     </div>
@@ -250,7 +302,7 @@
                             `).join('') : '<p class="text-xs text-slate-400">لا توجد أسباب نزول مسجلة لهذا الجزء.</p>'}
                         </div>
                         <div class="space-y-2">
-                            <h4 class="font-extrabold text-sm text-slate-900 dark:text-white">مواطن التدبر والتأني في التلاوة</h4>
+                            <div class="flex items-center justify-between gap-2"><h4 class="font-extrabold text-sm text-slate-900 dark:text-white">مواطن التدبر والتأني في التلاوة</h4>${share('reflections', 'مواطن التدبر')}</div>
                             <ul class="space-y-2">
                                 ${reflections.map(r => `
                                     <li class="p-3 rounded-xl bg-goldsoft-50/60 dark:bg-night-soft border border-goldsoft-200/60 dark:border-night-border text-xs text-slate-700 dark:text-slate-300 leading-relaxed">✦ ${r}</li>
@@ -258,8 +310,9 @@
                             </ul>
                         </div>
                     </div>
-                </div>
+                </div>`;
 
+            const ethic = `
                 <!-- خُلُق الليلة من التبيان في آداب حملة القرآن -->
                 ${IMAM_ETHICS_30[d.nightNumber] ? (() => {
                     const eth = IMAM_ETHICS_30[d.nightNumber];
@@ -272,6 +325,7 @@
                             <h4 class="font-extrabold text-lg text-slate-900 dark:text-white mt-0.5">${eth.title}</h4>
                         </div>
                         <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/80 dark:bg-night-soft text-slate-600 dark:text-slate-300 border border-goldsoft-200/80 dark:border-night-border">${eth.source}</span>
+                        ${share('ethic', 'خُلُق الليلة')}
                     </div>
                     <blockquote class="font-quran p-3.5 rounded-xl bg-white/90 dark:bg-night-soft border-r-4 border-brand-500 text-slate-800 dark:text-slate-100 text-base sm:text-lg leading-loose">${eth.quote}</blockquote>
                     <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${eth.meaning}</p>
@@ -289,8 +343,9 @@
                         ${ethDone ? 'جاهدتُ نفسي على هذا الخُلق اليوم ✓ (تقبّل الله منك)' : 'تحديد: جاهدتُ نفسي على هذا الخُلق اليوم ✓'}
                     </button>
                 </div>`;
-                })() : ''}
+                })() : ''}`;
 
+            const khutbah = `
                 <!-- خاطرة التراويح الجاهزة -->
                 ${hasKhutbah ? `
                 <div class="bg-white dark:bg-night-card rounded-2xl border border-slate-200/80 dark:border-night-border p-5 space-y-3">
@@ -299,10 +354,11 @@
                             <span class="text-xs font-bold text-brand-600 dark:text-brand-200">خاطرة التراويح الجاهزة</span>
                             <h4 class="font-extrabold text-lg text-slate-900 dark:text-white">${d.khutbah.title}</h4>
                         </div>
-                        <div class="flex items-center gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            ${share('khutbah', 'الخاطرة')}
                             <button onclick="setKhutbahMode('short')" class="px-3 py-1.5 rounded-xl text-xs font-bold ${state.khutbahMode === 'short' ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-night-soft'}">خاطفة (دقيقتان)</button>
                             <button onclick="setKhutbahMode('full')" class="px-3 py-1.5 rounded-xl text-xs font-bold ${state.khutbahMode === 'full' ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-night-soft'}">كاملة (5 دقائق)</button>
-                            <button onclick="openDeliveryModal(${d.nightNumber})" class="px-3.5 py-1.5 rounded-xl bg-skysoft-600 hover:bg-skysoft-500 text-white text-xs font-bold">وضع الإلقاء السريع</button>
+                            <button onclick="openDeliveryModal(${d.nightNumber})" class="px-3.5 py-1.5 rounded-xl bg-skysoft-600 hover:bg-skysoft-500 text-white text-xs font-bold">وضع الإلقاء في المحراب</button>
                         </div>
                     </div>
                     <p class="font-quran p-4 rounded-xl bg-brand-50 dark:bg-brand-900/20 text-brand-800 dark:text-brand-200 font-bold text-center text-lg sm:text-xl leading-loose">${d.khutbah.ayah}</p>
@@ -318,7 +374,8 @@
                 <div class="bg-white dark:bg-night-card rounded-2xl border border-slate-200/80 dark:border-night-border p-5 space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <h4 class="font-extrabold text-lg text-slate-900 dark:text-white">بنك مسابقة الليلة ${d.nightNumber}</h4>
-                        <div class="flex gap-2">
+                        <div class="flex flex-wrap gap-2">
+                            ${share('quiz', 'أسئلة المسابقة')}
                             <button onclick="copyNightQuiz(${d.nightNumber})" class="px-3.5 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 dark:bg-brand-900/30 text-brand-700 dark:text-brand-200 text-xs font-bold border border-brand-200 dark:border-brand-700/50">نسخ جاهز للمشاركة</button>
                             <button onclick="printNightQuiz(${d.nightNumber})" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-night-soft text-slate-700 dark:text-slate-200 text-xs font-bold">تجهيز للطباعة</button>
                         </div>
@@ -336,8 +393,8 @@
                             </div>
                         `).join('')}
                     </div>
-                </div>` : ''}
-            </div>`;
+                </div>` : ''}`;
+            return { tafsir, ethic: IMAM_ETHICS_30[d.nightNumber] ? ethic : '', khutbah: (hasKhutbah || quiz.length) ? khutbah : '' };
         }
 
         function renderTahajjudTab() {
@@ -346,7 +403,7 @@
                 <div class="bg-white dark:bg-night-card rounded-2xl border border-slate-200/80 dark:border-night-border p-5 space-y-3">
                     <h3 class="font-extrabold text-lg text-slate-900 dark:text-white">مخطط ورد التهجد المرن (بما تيسّر)</h3>
                     <div class="flex gap-2">
-                        <input aria-label="أضف سورة أو مقطعاً لورد التهجد الليلة" id="tahajjud-input" type="text" placeholder="أضف سورة أو مقطعاً لورد التهجد الليلة..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft text-xs">
+                        <input aria-label="أضف سورة أو مقطعاً لورد التهجد الليلة" id="tahajjud-input" type="text" placeholder="أضف سورة أو مقطعاً لورد التهجد الليلة..." class="flex-1 min-w-0 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-night-border bg-slate-50 dark:bg-night-soft text-xs">
                         <button onclick="addTahajjudSurah()" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold">إضافة +</button>
                     </div>
                     <div class="flex flex-wrap gap-2">
@@ -441,34 +498,17 @@
             });
         }
         function addQuickNightAlert(juz) {
-            const s = (document.getElementById('quick-ret-surah')?.value || '').trim();
+            const num = Number(document.getElementById('quick-ret-surah')?.value || 0);
+            const s = num ? QURAN_SURAHS[num - 1] : '';
+            const ayah = document.getElementById('quick-ret-ayah')?.value || '';
             const h = (document.getElementById('quick-ret-hint')?.value || '').trim();
-            if (!s || !h) { showToast('أدخل السورة والتنبيه أولاً', 'warn'); return; }
-            state.retentionItems.unshift({ id: 'ret_' + Date.now(), juz, surah: s, ayah: '', category: 'hifz', hint: h, stage: 1, nextDate: todayKey() });
+            if (!s || !h) { showToast('اختر السورة واكتب التنبيه أولاً', 'warn'); return; }
+            state.retentionItems.unshift({ id: 'ret_' + Date.now(), juz, surah: s, ayah, category: 'hifz', hint: h, stage: 1, nextDate: todayKey() });
             saveState(); renderApp(); showToast('تمت إضافة التنبيه لليلة ولدفتر التثبيت');
         }
         function setKhutbahMode(m) { state.khutbahMode = m; saveState(); renderApp(); }
         function saveCustomKhutbah(n, v) { state.customKhutbahs[n] = v; saveState(); showToast('تم حفظ تعديلك على الخاطرة'); }
         function saveCustomNightNote(n, v) { state.customNightNotes[n] = v; saveState(); showToast('تم حفظ ملاحظتك للجزء'); }
-        function openDeliveryModal(n) {
-            const d = NIGHTS_DATA[n];
-            if (!d) return;
-            const pts = state.khutbahMode === 'short' ? d.khutbah.shortPoints : d.khutbah.fullPoints;
-            document.getElementById('delivery-content').innerHTML = `
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-200">${d.khutbah.title}</h2>
-                <p class="font-quran text-2xl sm:text-3xl font-bold text-goldsoft-400 leading-loose bg-night-soft p-5 rounded-2xl text-center">${d.khutbah.ayah}</p>
-                <ul class="space-y-4 text-lg sm:text-xl leading-relaxed">
-                    ${pts.map((p, i) => `<li class="flex gap-3"><span class="text-brand-400 font-extrabold">${i + 1}.</span><span>${p}</span></li>`).join('')}
-                </ul>
-                <p class="text-base text-skysoft-100 border-t border-night-border pt-4"><strong>الخاتمة:</strong> ${d.khutbah.dua}</p>
-            `;
-            document.getElementById('delivery-modal').classList.remove('hidden');
-            document.getElementById('delivery-modal').classList.add('flex');
-        }
-        function closeDeliveryModal() {
-            document.getElementById('delivery-modal').classList.add('hidden');
-            document.getElementById('delivery-modal').classList.remove('flex');
-        }
         function copyNightQuiz(n) {
             const d = NIGHTS_DATA[n];
             if (!d) return;

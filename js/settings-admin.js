@@ -19,6 +19,7 @@
             const sc = document.getElementById('settings-scroll'); if (sc) sc.scrollTop = 0;
             m.querySelectorAll('details').forEach(d => { d.open = false; }); // مطوية افتراضياً عند كل فتح
             settingsDirty = false;
+            if (audioEnabled()) ensureAudioModule().then((ok) => { if (ok) window.ZadAudioUI.renderSettings(); });
             m.classList.remove('hidden');
             m.classList.add('flex');
             fitSettingsToViewport();
@@ -87,7 +88,9 @@
             if (!confirm('سيتم حذف كل بياناتك المحفوظة على هذا الجهاز (الخطة والمراجعة والأوراد والإعدادات) ولا يمكن التراجع.\n\nهل صدّرت نسخة احتياطية؟ اضغط «موافق» للحذف أو «إلغاء» للتراجع.')) return;
             const devId = state.deviceId;
             if (window.cloudBridge && window.cloudBridge.deleteTelemetry && state.telemetryConsent === 'granted') window.cloudBridge.deleteTelemetry(devId);
-            try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(STORAGE_KEY + '_prev'); } catch (e) {}
+            // المشغّل أولاً: كي لا يعيد حفظ موضع الاستماع أثناء إعادة تحميل الصفحة
+            if (window.ZadAudio) { window.ZadAudio.setPrefs({ follow: false }); window.ZadAudio.close(); }
+            try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(STORAGE_KEY + '_prev'); localStorage.removeItem('zad_audio_v1'); } catch (e) {}
             location.hash = '';
             location.reload();
         }

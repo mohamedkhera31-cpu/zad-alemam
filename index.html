@@ -262,12 +262,16 @@
 
     <!-- نافذة وضع الإلقاء السريع للخاطرة -->
     <div id="delivery-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-night-bg/95 backdrop-blur-md p-4 overflow-y-auto">
-        <div class="max-w-2xl w-full bg-night-card border border-night-border rounded-3xl p-6 sm:p-8 text-slate-100 shadow-2xl space-y-6 my-auto">
-            <div class="flex items-center justify-between border-b border-night-border pb-4">
-                <span class="px-3 py-1 rounded-full bg-brand-600/20 text-brand-200 text-xs font-bold">وضع الإلقاء السريع</span>
-                <button onclick="closeDeliveryModal()" class="px-3 py-1.5 rounded-xl bg-night-soft hover:bg-slate-700 text-slate-300 text-sm font-bold">إغلاق ✕</button>
+        <div id="mihrab-box" class="mihrab-box">
+            <div class="mihrab-bar">
+                <button type="button" onclick="closeDeliveryModal()" class="mihrab-btn">إغلاق ✕</button>
+                <button type="button" onclick="mihrabFont(-1)" class="mihrab-btn" aria-label="تصغير الخط">أ−</button>
+                <button type="button" onclick="mihrabFont(1)" class="mihrab-btn" aria-label="تكبير الخط">أ+</button>
+                <button type="button" id="mihrab-theme" onclick="mihrabTheme()" class="mihrab-btn">ليلي / نهاري</button>
+                <button type="button" id="mihrab-fullscreen" onclick="mihrabFullscreen()" class="mihrab-btn">ملء الشاشة</button>
+                <button type="button" id="mihrab-audio" onclick="mihrabAudio()" class="mihrab-btn" hidden></button>
             </div>
-            <div id="delivery-content" class="space-y-5"></div>
+            <div id="delivery-content"></div>
         </div>
     </div>
 
@@ -505,7 +509,7 @@
                         <article class="ld-card ld-reveal">
                             <span class="ld-card-ico"><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-night" /></svg></span>
                             <h3>ليالي رمضان</h3>
-                            <p>حضّر لكل ليلة من ليالي التراويح من خلال التفسير وغريب الكلمات وأسباب النزول والخواطر والمسابقات وتنبيهات الحفظ.</p>
+                            <p>حضّر لكل ليلة من ليالي التراويح من خلال التفسير وغريب الكلمات وأسباب النزول والخواطر والمسابقات وتنبيهات الحفظ، مع الاستماع إلى ورد الليلة.</p>
                             <a class="ld-link" href="#ramadan" data-ld-go="ramadan"><span>استكشف الليالي</span><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-arrow" /></svg></a>
                         </article>
                         <article class="ld-card ld-reveal">
@@ -521,6 +525,24 @@
                             <a class="ld-link" href="#awrad" data-ld-go="awrad"><span>استكشف الأوراد</span><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-arrow" /></svg></a>
                         </article>
                     </div>
+                </div>
+            </section>
+
+            <!-- ===== الاستماع والمراجعة ===== -->
+            <section class="ld-section ld-listen" id="ld-listen" aria-labelledby="ld-h-listen" data-ld-audio>
+                <div class="ld-container">
+                    <header class="ld-sec-head ld-center">
+                        <h2 id="ld-h-listen" class="ld-h2">جديد: استمع وراجع</h2>
+                        <p class="ld-sub">أضفنا الاستماع إلى التلاوة داخل المنصة، بأصوات الحصري والمنشاوي والشريم ومحمد أيوب والعفاسي، برواية حفص عن عاصم.</p>
+                    </header>
+                    <ol class="ld-steps ld-steps-4">
+                        <li class="ld-step ld-reveal"><span class="ld-step-ico"><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-night" /></svg></span><h3>افتح ورد ليلتك</h3><p>ادخل «ليالي رمضان»، واختر الليلة، ثم اضغط «استمع إلى ورد الليلة».</p></li>
+                        <li class="ld-step ld-reveal"><span class="ld-step-ico"><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-user" /></svg></span><h3>اختر القارئ والمقطع</h3><p>افتح «القارئ والتكرار وتحديد مقطع» لتبدّل القارئ، أو تحدد من أي آية إلى أي آية.</p></li>
+                        <li class="ld-step ld-reveal"><span class="ld-step-ico"><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-review" /></svg></span><h3>كرّر وثبّت</h3><p>أعد الآية أو المقطع، أو اختر عدد مرات التكرار مع وقفة تسمّع فيها.</p></li>
+                        <li class="ld-step ld-reveal"><span class="ld-step-ico"><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-book" /></svg></span><h3>راجع مواضعك</h3><p>اضغط «استمع للمقطع» بجوار مقاطع التفسير، أو استمع من دفتر التثبيت وقارن الموضع بما يشابهه.</p></li>
+                    </ol>
+                    <p class="ld-note ld-center">التلاوة لا تبدأ من نفسها، وتحتاج إلى الإنترنت لأنها تُشغَّل من مصادر صوتية خارجية، ويُحفظ موضع استماعك على جهازك لتتابع منه.</p>
+                    <p class="ld-center"><a class="ld-btn ld-btn-primary ld-btn-lg" href="#ramadan" data-ld-go="ramadan"><span>جرّب الاستماع</span><svg class="ld-ico" aria-hidden="true"><use href="#ld-i-arrow" /></svg></a></p>
                 </div>
             </section>
 
@@ -605,7 +627,7 @@
                         <details class="ld-q"><summary>هل منصة زاد الإمام مجانية؟</summary><div class="ld-a"><p>نعم، يمكنك الاستفادة من المنصة ومحتواها دون اشتراكات أو رسوم.</p></div></details>
                         <details class="ld-q"><summary>هل أحتاج إلى إنشاء حساب؟</summary><div class="ld-a"><p>يمكنك البدء باستخدام المنصة مباشرة دون الحاجة إلى إنشاء حساب شخصي.</p></div></details>
                         <details class="ld-q"><summary>هل يمكنني استخدام المنصة على الهاتف؟</summary><div class="ld-a"><p>نعم، تعمل المنصة على الهواتف والأجهزة اللوحية وأجهزة الكمبيوتر.</p></div></details>
-                        <details class="ld-q"><summary>هل تعمل المنصة دون اتصال بالإنترنت؟</summary><div class="ld-a"><p>يمكن الاستفادة من المحتوى المحفوظ بعد تحميله على الجهاز، بينما تحتاج بعض الخدمات مثل الفيديوهات والوظائف السحابية إلى اتصال بالإنترنت.</p></div></details>
+                        <details class="ld-q"><summary>هل تعمل المنصة دون اتصال بالإنترنت؟</summary><div class="ld-a"><p>يمكن الاستفادة من المحتوى المحفوظ بعد تحميله على الجهاز، بينما تحتاج بعض الخدمات مثل التلاوة الصوتية والفيديوهات والوظائف السحابية إلى اتصال بالإنترنت.</p></div></details>
                         <details class="ld-q"><summary>هل يمكنني البدء بعد انطلاق خطة الخمسين يومًا؟</summary><div class="ld-a"><p>نعم، يمكنك تصفح أيام الخطة والعودة إلى الأيام السابقة والاستفادة من المحتوى بحسب احتياجك.</p></div></details>
                         <details class="ld-q"><summary>هل بياناتي الشخصية محفوظة؟</summary><div class="ld-a">
                             <p>تقدّمك في الخطة والمراجعة والأوراد والختمات والملاحظات ودفتر التثبيت يُحفظ على جهازك أنت (في تخزين المتصفح)، ولا يُرسل إلى أي خادم.</p>
@@ -661,6 +683,7 @@
     <script defer src="./version.js"></script>
     <script defer src="./calendar.js"></script>
     <script defer src="./js/data.js"></script>
+    <script defer src="./js/quran-meta.js"></script>
     <script defer src="./js/state.js"></script>
     <script defer src="./js/ui-core.js"></script>
     <script defer src="./js/pages-today-plan-academy.js"></script>

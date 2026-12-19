@@ -197,7 +197,8 @@
             window.addEventListener('hashchange', applyRoute);
             applyRoute();
             loadExternalJsonBatches();
-            if (!state.onboardingDone && !window.__zadSkipOnboarding) showOnboarding();
+            // من وصل برابط مباشر لمحتوى معيّن (مشاركة) لا نحجبه بالمقدمة؛ تظهر في زيارته العادية التالية
+            if (!state.onboardingDone && !window.__zadSkipOnboarding && location.hash.split('/').length < 3) showOnboarding();
         }
         window.__zadStartApp = startApp;
         // أثناء عرض الصفحة التعريفية لا يبدأ التطبيق (فلا تُكتب أي بيانات ولا يُنشأ اتصال سحابي) حتى يدخل الزائر

@@ -70,6 +70,7 @@
         const HASH_TO_PAGE = { today: 'home', plan: 'plan50', academy: 'academy', review: 'review', ramadan: 'ramadan', awrad: 'awrad' };
         const PAGE_TO_HASH = { home: 'today', plan50: 'plan', academy: 'academy', review: 'review', ramadan: 'ramadan', awrad: 'awrad' };
         let adminMenuRevealed = false;
+        let nightTarget = null; // جزء من بطاقة الليلة طُلب بالرابط (#ramadan/night/6/khutbah)
 
         // تغيير الصفحة = تغيير الـ hash؛ والعرض الفعلي يتم في مستمع hashchange (فيُسجَّل في سجل المتصفح)
         function navigateTo(page) {
@@ -96,6 +97,7 @@
                 state.selectedNight = getCurrentNight();
                 state.lastNightBrowseDate = todayKey();
             }
+            if (page !== 'ramadan') nightTarget = null;
             stopActiveVideo();
             closeMenu();
             state.page = page;
@@ -115,7 +117,10 @@
             const [, kind, val] = parts;
             if (!kind || !val) return;
             if (kind === 'juz') { const j = parseInt(val, 10); if (j >= 1 && j <= 30) state.reviewFocusJuz = j; }
-            else if (kind === 'night') { const n = parseInt(val, 10); if (n >= 1 && n <= 30) { state.selectedNight = n; state.lastNightBrowseDate = todayKey(); state.ramadanSubTab = 'nights'; } }
+            else if (kind === 'night') { const n = parseInt(val, 10); if (n >= 1 && n <= 30) { state.selectedNight = n; state.lastNightBrowseDate = todayKey(); state.ramadanSubTab = 'nights';
+                const part = parts[3];
+                if (/^(tafsir|reflections|rare|asbab|khutbah|quiz|ethic|read|sec-\d{1,2})$/.test(part || '')) { nightTarget = part; state.quickPrep = false; }
+            } }
             else if (kind === 'day') { const d = parseInt(val, 10); if (d >= 1 && d <= 50) { state.plan50SelectedDay = d; state.plan50LastVisit = todayKey(); } }
             else if (kind === 'card' && /^[A-Za-z0-9_-]{1,40}$/.test(val)) {
                 const c = findAcademyCardById(val);
@@ -161,6 +166,7 @@
             const items = [
                 navEntry('academy', 'بطاقات الصوت والقلوب والفقه'),
                 navEntry('awrad', 'أورادك الخاصة والختمات والأذكار'),
+                { fn: 'openSearch()', label: 'البحث', sub: 'السور والتفسير والخواطر وبطاقات التأهيل', ic: '<circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path>' },
                 { fn: 'openLanding()', label: 'الصفحة الرئيسية — عن زاد الإمام', sub: 'تعريف بالمنصة ومميزاتها وكيف تبدأ', ic: '<circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path>' },
                 { fn: 'reopenOnboarding()', label: 'دليل الاستخدام', sub: 'مقدمة سريعة عن التطبيق', ic: '<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>' },
                 { fn: 'openPrivacyInfo()', label: 'الخصوصية', sub: 'ما الذي يُخزَّن وأين', ic: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>' },
@@ -279,14 +285,15 @@
             plan50: { title: 'ما هذه الصفحة؟', text: 'خطة من 50 يوماً قبل رمضان، لكل يوم مهمة صغيرة (درس مرئي أو بطاقة تأهيل مع مراجعة). افتح اليوم المميّز بلون «اليوم النشط»، أنجز مهمته، ثم اضغط «إتمام اليوم». إن فاتك يوم فارجع إليه من المربعات.' },
             academy: { title: 'ما هذه الصفحة؟', text: 'بطاقات قصيرة تقرؤها لتتهيأ للإمامة (الصوت، القلوب، الفقه). اختر بطاقة، اقرأها، ثم اضغط «تمت القراءة» ليزيد تقدمك.' },
             review: { title: 'ما هذه الصفحة؟', text: 'هنا تتابع حفظك: «خريطة الإتقان» تُظهر الأجزاء الثلاثين وما أتقنته منها، و«دفتر التثبيت» تسجّل فيه المواضع التي تتفلّت منك لتظهر لك للمراجعة في أوقاتها، و«المتشابهات» تقارن فيها الآيات المتشابهة.' },
-            ramadan: { title: 'كيف أستخدم ليالي رمضان؟', text: 'كل ليلة = جزء من القرآن. اقرأ «ملخص التفسير» أولاً، وافتح بقية الأقسام (غريب الألفاظ، أسباب النزول، الخاطرة، المسابقة) متى احتجتها. وعند الانتهاء اضغط «تسجيل إتمام قراءة الليلة».' },
+            ramadan: { title: 'كيف أستخدم ليالي رمضان؟', text: 'كل ليلة = جزء من القرآن. ابدأ بمقدار القراءة والتحضير السريع، ثم استمع إلى ورد الليلة إن أحببت، وافتح من الأقسام ما تحتاجه. وعند الانتهاء اضغط «تسجيل إتمام القراءة».' },
             awrad: { title: 'ما هذه الصفحة؟', text: 'ميزانك الخاص: أذكارك وورد يومك (سرّي ومحفوظ على جهازك فقط)، وعدّاد أذكار سريع، وتتبّع ختمتك الشخصية وختمة المحراب، وحلقة الأئمة الجماعية.' }
         };
 
         function introHtml(page) {
             const cfg = PAGE_INTROS[page];
             if (!cfg) return '';
-            const dismissed = !!(state.dismissedIntros && state.dismissedIntros[page]);
+            const saved = state.dismissedIntros ? state.dismissedIntros[page] : undefined;
+            const dismissed = saved === undefined ? page === 'ramadan' : !!saved;
             if (dismissed) {
                 return `<div class="mb-3"><button onclick="showIntro('${page}')" class="text-xs font-bold text-skysoft-600 dark:text-skysoft-100 hover:underline">؟ ما هذه الصفحة؟</button></div>`;
             }
@@ -309,13 +316,6 @@
         const SECTION_CONFIG = [
             // ليالي رمضان
             { match: 'البحث وشبكة الليالي الثلاثين', key: 'nightPicker', title: 'اختيار ليلة أخرى', hint: 'الانتقال بين الليالي الثلاثين أو البحث باسم السورة', open: false, hideSelector: 'h3' },
-            { match: 'صندوق تنبيهات دفتر التثبيت', key: 'nightAlerts', title: 'تنبيهاتك لهذه الليلة', hint: 'مواضع تتفلّت منك في هذا الجزء، ويمكنك إضافة تنبيه جديد', open: false, hideSelector: 'h4' },
-            { match: 'خلاصة التفسير الميسر', key: 'nightTafsir', title: 'ملخص التفسير', hint: 'معاني مقاطع هذا الجزء باختصار', open: true, hideSelector: 'h4' },
-            { match: 'غريب الكلمات مع بحث سريع', key: 'nightRare', title: 'غريب الألفاظ', hint: 'معاني الكلمات الصعبة، مع بحث سريع', open: false, hideSelector: 'h4' },
-            { match: 'أسباب النزول الصحيحة ومواطن التدبر', key: 'nightAsbab', title: 'أسباب النزول ومواطن التدبر', hint: 'سبب نزول الآيات، وأين تتأنّى في التلاوة', open: false },
-            { match: 'خُلُق الليلة', key: 'nightEthic', title: 'خُلُق الليلة', hint: 'خُلُق من آداب حملة القرآن تتأمله وتطبّقه', open: false },
-            { match: 'خاطرة التراويح الجاهزة', key: 'nightKhutbah', title: 'خاطرة التراويح', hint: 'كلمة قصيرة جاهزة تلقيها على المصلين', open: false },
-            { match: 'بنك مسابقة الليلة', key: 'nightQuiz', title: 'مسابقة الليلة', hint: 'أسئلة جاهزة تطرحها على المصلين', open: false },
             // المراجعة
             { match: 'حاسبة ميزان الإتقان الذاتي', key: 'revCalc', title: 'تقييم جزء (حاسبة الإتقان)', hint: 'سجّل عدد أخطائك في جزء معيّن ليُحسب مستوى إتقانك له', open: false },
             { match: 'نموذج الإضافة السريعة', key: 'revAdd', title: 'إضافة موضع جديد للتثبيت', hint: 'سجّل موضعاً تتفلّت منه ليظهر لك للمراجعة', open: false },
@@ -380,19 +380,55 @@
 
         /* وحدة رمضان والأوراد (≈60KB): تُحمَّل عند أول فتح لإحدى الصفحتين، وتُخزَّن في SW فتعمل دون اتصال */
         let _ramadanModulePromise = null, _ramadanModuleLoaded = false;
+        function loadScript(src) {
+            return new Promise((res) => { const s = document.createElement('script'); s.src = src; s.onload = () => res(true); s.onerror = () => { s.remove(); res(false); }; document.head.appendChild(s); });
+        }
         function ensureRamadanModule() {
             if (_ramadanModuleLoaded) return Promise.resolve(true);
             if (_ramadanModulePromise) return _ramadanModulePromise;
             _ramadanModulePromise = new Promise((resolve) => {
-                const load = (src) => new Promise((res) => { const s = document.createElement('script'); s.src = src; s.onload = () => res(true); s.onerror = () => res(false); document.head.appendChild(s); });
                 // بالترتيب: البيانات أولاً ثم الصفحات، ثم إعادة دمج الملفات الخارجية/المستوردة لتتقدم على المدمج
-                load('./js/ramadan-data.js').then((ok) => ok && load('./js/pages-ramadan-awrad.js')).then((ok) => {
+                loadScript('./js/ramadan-data.js').then((ok) => ok && loadScript('./js/pages-ramadan-awrad.js')).then((ok) => ok && loadScript('./js/night-tools.js')).then((ok) => {
                     if (ok) { _externalMerged.slice().forEach((b) => mergeNightBatchJson(b, true)); _ramadanModuleLoaded = true; }
                     else _ramadanModulePromise = null;
                     resolve(!!ok);
                 });
             });
             return _ramadanModulePromise;
+        }
+
+        /* التلاوة: ملفاتها لا تُطلب إلا في صفحتي رمضان والمراجعة أو عند فتح الإعدادات. ZAD_FEATURES.audio يعطّلها كلها */
+        const audioEnabled = () => !!(window.ZAD_FEATURES && window.ZAD_FEATURES.audio);
+        let _audioScripts = null;
+        function ensureAudioModule() {
+            if (!audioEnabled()) return Promise.resolve(false);
+            if (!_audioScripts) {
+                const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = './css/audio-player.css'; document.head.appendChild(css);
+                _audioScripts = ['audio-data', 'audio-player', 'audio-ui']
+                    .reduce((p, name) => p.then((ok) => ok && loadScript('./js/audio/' + name + '.js')), Promise.resolve(true))
+                    .then((ok) => { if (!ok) { _audioScripts = null; css.remove(); } return ok; });
+            }
+            return _audioScripts.then((ok) => (ok ? window.ZadAudioUI.init() : false));
+        }
+
+        function openSearch() {
+            (window.zadSearch ? Promise.resolve(true) : loadScript('./js/search.js')).then((ok) => {
+                if (ok) window.zadSearch.open(); else showToast('تعذّر تحميل البحث. تحقق من الاتصال.', 'warn');
+            });
+        }
+
+        function focusNightTarget() {
+            if (!nightTarget || state.page !== 'ramadan' || !_ramadanModuleLoaded || !NIGHTS_DATA[state.selectedNight]) return;
+            const part = nightTarget;
+            const group = /^(khutbah|quiz)$/.test(part) ? 'khutbah' : (part === 'ethic' || part === 'read') ? part : 'tafsir';
+            const det = openNightGroup(group);
+            if (!det) return;
+            nightTarget = null;
+            let target = null;
+            if (part.indexOf('sec-') === 0) target = document.getElementById('night-' + part);
+            const heading = { reflections: 'مواطن التدبر', rare: 'غريب الألفاظ', asbab: 'أسباب النزول', quiz: 'بنك مسابقة' }[part];
+            if (heading) target = Array.from(det.querySelectorAll('h4')).find((h) => h.textContent.includes(heading));
+            setTimeout(() => (target || det).scrollIntoView({ block: 'start' }), 0);
         }
 
         /* وحدة الخطة والأكاديمية: تُحمَّل عند أول فتح لإحدى الصفحتين */
@@ -448,6 +484,9 @@
             else if (state.page === 'ramadan') container.innerHTML = introHtml('ramadan') + renderRamadanPage();
             else if (state.page === 'awrad') container.innerHTML = introHtml('awrad') + renderAwradPage();
             enhanceSections(container);
+            if (state.page === 'ramadan' || state.page === 'review') {
+                ensureAudioModule().then((ok) => { if (ok) window.ZadAudioUI.afterRender(); focusNightTarget(); });
+            } else if (window.ZadAudioUI) window.ZadAudioUI.afterRender();
             if (state.page === 'review' && state.reviewFocusJuz && state._scrollFocus) scrollToFocus('juz-focus');
             if (state.page === 'academy' && state.academyFocusCard && state._scrollFocus) { scrollToFocus('card-' + state.academyFocusCard); }
             if (state._scrollFocus && state.page === 'academy') state.academyFocusCard = null;

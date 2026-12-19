@@ -1,0 +1,26 @@
+{
+  "note": "يظهر للمستخدمين كل تسجيل حالته enabled (قرار صاحب المشروع 2026-12-20). لإخفاء تسجيل اجعلها disabled. madd: qasr فقط لما وصفه ناشره بقصر المنفصل.",
+  "timingsApi": "https://www.mp3quran.net/api/v3/ayat_timing?surah={surah}&read={read}",
+  "defaultRecording": "husary-mp3quran-118",
+  "reciters": [
+    {"id":"husary","name":"الشيخ محمود خليل الحصري"},
+    {"id":"minshawi","name":"الشيخ محمد صديق المنشاوي"},
+    {"id":"shuraim","name":"الشيخ سعود بن إبراهيم الشريم"},
+    {"id":"ayyub","name":"الشيخ محمد أيوب"},
+    {"id":"alafasy","name":"الشيخ مشاري راشد العفاسي"}
+  ],
+  "recordings": [
+    {"id":"husary-mp3quran-118","reciterId":"husary","title":"المرتل","rewaya":"حفص عن عاصم","madd":"undocumented","status":"enabled","type":"surah","baseUrl":"https://cdn.mp3quran.net/audio/mahmoud-husary/r1/","timings":{"read":118},"sourceName":"mp3quran.net"},
+    {"id":"husary-everyayah","reciterId":"husary","title":"المرتل (آية بآية)","rewaya":"حفص عن عاصم","madd":"undocumented","status":"enabled","type":"ayah","baseUrl":"https://everyayah.com/data/Husary_128kbps/","sourceName":"everyayah.com"},
+    {"id":"husary-radio-qasr","reciterId":"husary","title":"تسجيلات الإذاعة المصرية","rewaya":"حفص عن عاصم","madd":"qasr","status":"enabled","type":"surah","baseUrl":"https://download.quranicaudio.com/quran/mahmood_khaleel_al-husaree_iza3a/","timings":null,"sourceName":"quranicaudio.com"},
+    {"id":"minshawi-mp3quran-112","reciterId":"minshawi","title":"المرتل","rewaya":"حفص عن عاصم","madd":"undocumented","status":"enabled","type":"surah","baseUrl":"https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/","timings":{"read":112},"timingExclude":[53],"sourceName":"mp3quran.net"},
+    {"id":"minshawi-everyayah","reciterId":"minshawi","title":"المرتل (آية بآية)","rewaya":"حفص عن عاصم","madd":"undocumented","status":"enabled","type":"ayah","baseUrl":"https://everyayah.com/data/Minshawy_Murattal_128kbps/","sourceName":"everyayah.com"},
+    {"id":"shuraim-mp3quran-31","reciterId":"shuraim","title":"المرتل","rewaya":"حفص عن عاصم","madd":"undocumented","status":"enabled","type":"surah","baseUrl":"https://cdn.mp3quran.net/audio/saud-shuraim/r1/","timings":{"read":31},"timingExclude":[12,65,91],"sourceName":"mp3quran.net"},
+    {"id":"shuraim-everyayah","reciterId":"shuraim","title":"المرتل (آية بآية)","rewaya":"حفص عن عاصم","madd":"undocumented","status":"enabled","type":"ayah","baseUrl":"https://everyayah.com/data/Saood_ash-Shuraym_128kbps/","sourceName":"everyayah.com"},
+    {"id":"ayyub-mp3quran-109","reciterId":"ayyub","title":"المرتل","rewaya":"حفص عن عاصم","madd":"undocumented","status":"enabled","type":"surah","baseUrl":"https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/","timings":{"read":109},"sourceName":"mp3quran.net"},
+    {"id":"ayyub-everyayah","reciterId":"ayyub","title":"المرتل (آية بآية)","rewaya":"حفص عن عاصم","madd":"undocumented","status":"enabled","type":"ayah","baseUrl":"https://everyayah.com/data/Muhammad_Ayyoub_128kbps/","sourceName":"everyayah.com"},
+    {"id":"alafasy-mp3quran-123","reciterId":"alafasy","title":"المرتل","rewaya":"حفص عن عاصم","madd":"undocumented","status":"enabled","type":"surah","baseUrl":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/","timings":{"read":123},"sourceName":"mp3quran.net"},
+    {"id":"alafasy-everyayah","reciterId":"alafasy","title":"المرتل (آية بآية)","rewaya":"حفص عن عاصم","madd":"undocumented","status":"enabled","type":"ayah","baseUrl":"https://everyayah.com/data/Alafasy_128kbps/","sourceName":"everyayah.com"},
+    {"id":"alafasy-california-qasr","reciterId":"alafasy","title":"تراويح 1430هـ","rewaya":"حفص عن عاصم","madd":"qasr","status":"enabled","type":"surah","baseUrl":"https://download.quranicaudio.com/quran/mishaari_california/","timings":null,"sourceName":"quranicaudio.com"}
+  ]
+}
